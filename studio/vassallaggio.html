@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Il vassallaggio</title>
+<meta name="claude:search" content="Animazione spiegativa a scene sul vassallaggio nel Medioevo, per ragazzi di scuola media. Si sfoglia con Avanti e Indietro: signore, cavaliere, imperatore e vescovo mostrano beneficio, feudo, Capitolare di Quierzy, diritto teorico e pratico, investitura con prova, omaggio e bacio, privilegi, Ottone I e vescovi-conti. Chiude con parole chiave, frasi da ricordare, vocabolario a sezioni, domande stile metodo Feynman e quiz. Stile libro illustrato con colori araldici.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700&display=swap">
+<style>
+/* VOICE everyday learning for a 12-year-old: bright, friendly, one idea per scene
+   IDEA an illustrated history picture-book, flipped page by page, in heraldic colours
+   PICTURE each scene is one large drawn moment: lord (red, crown) and vassal (blue knight) acting it out
+   COLOUR sky and green hills; heraldic red, royal blue and gold; header band in royal blue
+   TYPE Baloo 2 for titles and labels + Nunito for reading
+   LAYOUT picture on top, short text below; side by side on wide screens; buttons fixed at the bottom */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1530);--ink:light-dark(#14213d,#eef2ff);--mute:light-dark(#5b6785,#a9b4d6);--card:light-dark(#eef3ff,#1a2550);--line:light-dark(#d5ddf0,#2c3a6e);--sky:light-dark(#bfe3ff,#1c2c57);--sun:light-dark(#ffd23f,#f3f0d6);--hill:light-dark(#8ad367,#2f5d3e);--hill2:light-dark(#62b649,#244b32);--blue:#2a5fd0;--gold:#f5b301;--red:#d93a2f}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+h1,h2,.btn,.lb,.num,.chip,.word{font-family:"Baloo 2",system-ui,sans-serif}
+header{background:var(--blue);color:#fff;display:flex;align-items:center;gap:12px;padding:8px max(16px,3vw);min-height:54px}
+header b{font:800 20px/1 "Baloo 2",sans-serif}
+header span{opacity:.85;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header .count{margin-left:auto;font:700 16px "Baloo 2",sans-serif;background:rgba(255,255,255,.18);padding:4px 12px;border-radius:999px;white-space:nowrap}
+.track{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.scene{flex:0 0 100%;scroll-snap-align:start;overflow-y:auto;display:grid;grid-template-rows:minmax(210px,58%) auto;align-content:start}
+.pic{position:relative;overflow:hidden;background:var(--sky)}
+.pic>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.txt{padding:18px max(16px,5vw) 26px;max-width:820px}
+h1{font-size:clamp(38px,6vw,56px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+.txt p{margin:0 0 10px;max-width:62ch}
+.txt ol{margin:0 0 10px;padding-left:1.3em}
+.txt li{margin-bottom:4px}
+.k{font-weight:700;background:color-mix(in srgb,var(--gold) 35%,transparent);padding:0 4px;border-radius:4px}
+.tip{display:flex;gap:10px;align-items:flex-start;background:var(--card);border-radius:14px;padding:10px 14px;margin-top:14px;font-size:16px}
+.tip svg{flex:none;width:36px;height:36px}
+@media(min-width:900px) and (min-aspect-ratio:13/10){.scene:not(.full){grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-template-rows:100%}.scene:not(.full) .txt{align-self:center}}
+.full{grid-template-rows:auto;padding:22px max(16px,5vw) 30px}
+.full .in{max-width:1000px;margin:0 auto;width:100%}
+.lb{font-weight:700;font-size:24px;fill:var(--ink);stroke:var(--sky);stroke-width:6px;paint-order:stroke;stroke-linejoin:round;text-anchor:middle}
+.num{font-weight:800;font-size:30px;fill:#14213d;text-anchor:middle}
+.bub{font:700 24px "Baloo 2",sans-serif;fill:#14213d;text-anchor:middle}
+.sky{fill:var(--sky)}.sun{fill:var(--sun)}.h1{fill:var(--hill)}.h2{fill:var(--hill2)}.ink{fill:var(--ink)}
+footer{display:flex;align-items:center;gap:10px;padding:10px max(16px,3vw);border-top:1px solid var(--line);background:var(--bg)}
+.btn{min-height:46px;padding:0 20px;border-radius:999px;border:0;font-weight:700;font-size:18px;background:var(--card);color:var(--ink);cursor:pointer}
+.btn:hover{filter:brightness(.96)}
+.btn:focus-visible,.dot:focus-visible,.vc:focus-visible,.opt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.pri{background:var(--gold);color:#14213d}
+.dots{display:flex;gap:2px;flex-wrap:wrap;justify-content:center;flex:1}
+.dot{width:20px;height:34px;border:0;background:none;cursor:pointer;padding:0;display:grid;place-items:center}
+.dot::after{content:"";width:11px;height:11px;border-radius:50%;background:var(--line)}
+.dot[aria-current=true]::after{background:var(--gold);transform:scale(1.35)}
+.sp{flex:1}
+@media(max-width:620px){.dots{display:none}.btn{padding:0 14px}header span{display:none}}
+.chain{position:absolute;inset:0;display:flex;flex-wrap:wrap;gap:10px 6px;align-content:center;justify-content:center;padding:20px max(16px,4vw)}
+.chip{background:var(--gold);color:#14213d;font-weight:700;font-size:clamp(17px,2.2vw,22px);padding:8px 14px;border-radius:12px;box-shadow:0 3px 0 rgba(0,0,0,.18);white-space:nowrap}
+.arr{align-self:center;font-weight:800;color:var(--ink);font-size:20px}
+.quote{position:absolute;inset:clamp(14px,4vw,40px);background:var(--bg);border:4px solid var(--blue);border-radius:22px;display:grid;place-items:center;padding:clamp(16px,3vw,36px);overflow:auto}
+.quote p{margin:0;font:700 clamp(18px,2.5vw,27px)/1.35 "Baloo 2",sans-serif;text-wrap:pretty;max-width:34ch}
+.quote mark{background:color-mix(in srgb,var(--gold) 45%,transparent);color:inherit;border-radius:4px;padding:0 3px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:14px}
+.vc{min-height:104px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);text-align:left;padding:12px 14px;cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:4px;justify-content:center}
+.vc .word{font-size:21px;font-weight:700;line-height:1.1}
+.vc .mean{display:none;font-size:15px;line-height:1.35}
+.vc .hint{font-size:13px;color:var(--mute)}
+.vc.open{background:var(--bg);border-color:var(--gold)}
+.vc.open .mean{display:block}
+.vc.open .hint{display:none}
+.bar{height:12px;background:var(--card);border-radius:99px;overflow:hidden;margin-top:6px;max-width:360px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.quiz{max-width:680px;margin:14px auto 0}
+.qcard{background:var(--card);border-radius:20px;padding:clamp(16px,3vw,28px)}
+.qn{font:700 15px Nunito,sans-serif;color:var(--mute)}
+.qq{font:700 clamp(21px,2.8vw,27px)/1.2 "Baloo 2",sans-serif;margin:4px 0 14px}
+.opt{display:block;width:100%;text-align:left;min-height:52px;padding:10px 16px;margin-bottom:8px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 17px Nunito,sans-serif;cursor:pointer}
+.opt.ok{border-color:#1f9d55;background:color-mix(in srgb,#1f9d55 18%,var(--bg))}
+.opt.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,var(--bg))}
+.fb{min-height:1.5em;font-weight:700;margin:6px 0 10px}
+.pop{transform-box:fill-box;transform-origin:center}
+.on .pop{animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.2)}}
+.on .fade{animation:fade .8s ease both}
+@keyframes fade{from{opacity:0}}
+.on .rise{animation:rise .8s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}}
+.beat{transform-box:fill-box;transform-origin:center;animation:beat 1.3s ease-in-out infinite}
+@keyframes beat{50%{transform:scale(1.15)}}
+.on .rope{animation:draw 1.3s ease both .3s}
+@keyframes draw{from{stroke-dashoffset:1}}
+.on .give{animation:give 1.6s ease-in-out both .5s}
+@keyframes give{from{transform:translateX(200px)}}
+.q{transform:translate(var(--dx),var(--dy))}
+.on .q{animation:split 1.2s ease both .6s}
+@keyframes split{from{transform:none}}
+.swing{transform:rotate(6deg)}
+.on .swing{animation:swing 1.6s ease-in-out both .6s}
+@keyframes swing{from{transform:rotate(70deg)}}
+.on .vh{animation:vh 1.2s ease both .2s}
+@keyframes vh{from{transform:translateX(-170px)}}
+.on .lt{animation:lt 1s ease both 1.4s}
+@keyframes lt{from{transform:translateY(-80px)}}
+.on .lbh{animation:lbh 1s ease both 1.4s}
+@keyframes lbh{from{transform:translateY(80px)}}
+.kl{transform:translateX(18px)}
+.on .kl{animation:kl 1.5s ease both .3s}
+@keyframes kl{from{transform:translateX(-50px)}}
+.kr{transform:translateX(-18px)}
+.on .kr{animation:kr 1.5s ease both .3s}
+@keyframes kr{from{transform:translateX(50px)}}
+.on .chip{animation:lit .5s ease both}
+@keyframes lit{from{background:var(--card);color:var(--mute);transform:scale(.85)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:1100px){.dots{display:none}}
+.txt{font-size:18px}
+.simple{display:block;margin-top:12px;padding:10px 14px;border-left:5px solid var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent);border-radius:0 12px 12px 0;font-size:17px}
+.simple b:first-child{display:block;font:700 15px "Baloo 2",sans-serif;color:var(--mute)}
+.vsec{margin-top:22px}
+.vsec h3{font:700 22px/1.2 "Baloo 2",sans-serif;margin:0}
+.fey{display:grid;gap:12px;margin-top:14px}
+.fq{background:var(--card);border-radius:18px;padding:14px 16px}
+.fq p{margin:0 0 8px;font:700 19px/1.3 "Baloo 2",sans-serif}
+.fq .help{display:none;margin:8px 0 0;font:600 16px/1.45 Nunito,sans-serif;background:var(--bg);border-radius:12px;padding:10px 12px}
+.fq.show .help{display:block}
+.fq .row{display:flex;gap:8px;flex-wrap:wrap}
+.fq .btn{min-height:44px;font-size:16px;background:var(--bg)}
+.fq.done{outline:3px solid #1f9d55}
+.fq.done .ok{background:#1f9d55;color:#fff}
+.quote ol{margin:0;padding-left:1.4em;font:700 clamp(17px,2.3vw,25px)/1.35 "Baloo 2",sans-serif;max-width:36ch}
+.quote li{margin-bottom:10px}
+@keyframes march{from{transform:translateX(-170px)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<marker id="ab" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#2a5fd0"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#f5b301"/></marker>
+<marker id="ai" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#d93a2f"/></marker>
+<symbol id="bg" viewBox="0 0 640 360" overflow="visible">
+<rect class="sky" x="-1200" y="-800" width="3040" height="1960"/>
+<circle class="sun" cx="560" cy="62" r="30"/>
+<g fill="#fff" opacity=".75"><ellipse cx="120" cy="70" rx="40" ry="14"/><ellipse cx="146" cy="60" rx="26" ry="16"/><ellipse cx="400" cy="44" rx="30" ry="10"/></g>
+<path class="h1" d="M-1200 268H0Q160 222 320 262T640 250H1840V1160H-1200Z"/>
+<path class="h2" d="M-1200 300H0Q200 278 400 298T640 292H1840V1160H-1200Z"/>
+</symbol>
+<symbol id="lo" viewBox="0 0 100 200">
+<ellipse cx="50" cy="196" rx="34" ry="5" fill="#000" opacity=".15"/>
+<rect x="38" y="150" width="10" height="44" rx="4" fill="#5b3a1e"/><rect x="52" y="150" width="10" height="44" rx="4" fill="#4a2f17"/>
+<path d="M50 62L86 170Q50 180 14 170Z" fill="#d93a2f"/><path d="M50 62L86 170Q68 176 50 177Z" fill="#a8251d"/>
+<path d="M34 64Q50 74 66 64L62 74Q50 82 38 74Z" fill="#fff"/>
+<rect x="33" y="112" width="34" height="7" fill="#f5b301"/>
+<circle cx="50" cy="44" r="20" fill="#f6c9a0"/>
+<path d="M32 46Q50 82 68 46Q50 58 32 46Z" fill="#8a5a2b"/>
+<circle cx="43" cy="40" r="2.3" fill="#14213d"/><circle cx="57" cy="40" r="2.3" fill="#14213d"/>
+<path d="M31 30V14l9 8 10-12 10 12 9-8v16Z" fill="#f5b301"/><circle cx="50" cy="24" r="2.5" fill="#d93a2f"/>
+</symbol>
+<symbol id="kn" viewBox="0 0 100 200">
+<ellipse cx="50" cy="196" rx="32" ry="5" fill="#000" opacity=".15"/>
+<rect x="37" y="140" width="11" height="54" rx="5" fill="#6b7280"/><rect x="52" y="140" width="11" height="54" rx="5" fill="#4b5563"/>
+<rect x="17" y="74" width="13" height="52" rx="6.5" fill="#1c428f"/><rect x="70" y="74" width="13" height="52" rx="6.5" fill="#1c428f"/>
+<path d="M30 70H70L77 150H23Z" fill="#2a5fd0"/><path d="M50 70H70L77 150H50Z" fill="#1c428f" opacity=".5"/>
+<rect x="26" y="112" width="48" height="7" fill="#7a4a24"/>
+<path d="M50 80l7 10-7 10-7-10z" fill="#f5b301"/>
+<circle cx="23" cy="128" r="6" fill="#f6c9a0"/><circle cx="77" cy="128" r="6" fill="#f6c9a0"/>
+<circle cx="50" cy="44" r="23" fill="#a3acb9"/><circle cx="50" cy="47" r="15" fill="#f6c9a0"/>
+<circle cx="44.5" cy="45" r="2.2" fill="#14213d"/><circle cx="55.5" cy="45" r="2.2" fill="#14213d"/>
+<path d="M45 52q5 4 10 0" stroke="#14213d" stroke-width="2" fill="none" stroke-linecap="round"/>
+</symbol>
+<symbol id="kk" viewBox="0 0 120 160">
+<ellipse cx="60" cy="156" rx="50" ry="5" fill="#000" opacity=".15"/>
+<rect x="14" y="138" width="52" height="14" rx="7" fill="#4b5563"/>
+<rect x="46" y="108" width="16" height="42" rx="7" fill="#4b5563"/>
+<rect x="56" y="106" width="42" height="15" rx="7" fill="#6b7280"/><rect x="84" y="108" width="14" height="46" rx="7" fill="#6b7280"/>
+<path d="M38 52H78L84 120H32Z" fill="#2a5fd0"/><path d="M58 52H78L84 120H58Z" fill="#1c428f" opacity=".5"/>
+<rect x="34" y="92" width="50" height="6" fill="#7a4a24"/>
+<rect x="64" y="56" width="12" height="42" rx="6" fill="#1c428f"/><circle cx="70" cy="100" r="6" fill="#f6c9a0"/>
+<circle cx="58" cy="30" r="21" fill="#a3acb9"/><circle cx="63" cy="33" r="14" fill="#f6c9a0"/>
+<circle cx="69" cy="32" r="2.2" fill="#14213d"/><path d="M66 39q4 3 7 0" stroke="#14213d" stroke-width="2" fill="none" stroke-linecap="round"/>
+</symbol>
+<symbol id="ch" viewBox="0 0 60 120">
+<ellipse cx="30" cy="117" rx="18" ry="3" fill="#000" opacity=".15"/>
+<rect x="22" y="88" width="7" height="28" rx="3" fill="#6b7280"/><rect x="31" y="88" width="7" height="28" rx="3" fill="#4b5563"/>
+<path d="M16 50H44L48 92H12Z" fill="#5b8def"/>
+<circle cx="30" cy="34" r="14" fill="#f6c9a0"/><path d="M16 32Q30 12 44 32Q30 24 16 32Z" fill="#7a4a24"/>
+<circle cx="25" cy="35" r="1.8" fill="#14213d"/><circle cx="35" cy="35" r="1.8" fill="#14213d"/>
+<path d="M26 41q4 3 8 0" stroke="#14213d" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+</symbol>
+<symbol id="fd" viewBox="0 0 120 80">
+<path d="M4 62Q60 34 116 56L112 78H8Z" fill="#6cbf4a"/>
+<path d="M14 70Q60 50 108 66M22 76Q60 60 104 74" stroke="#4e9a33" stroke-width="3" fill="none"/>
+<rect x="66" y="26" width="28" height="24" fill="#f1e2c4"/><path d="M62 28L80 12 98 28Z" fill="#d93a2f"/>
+<rect x="76" y="36" width="8" height="14" fill="#7a4a24"/>
+</symbol>
+<symbol id="sh" viewBox="0 0 40 48"><path d="M4 4H36V22Q36 40 20 46Q4 40 4 22Z"/><path d="M20 6V44" stroke="#fff" stroke-opacity=".55" stroke-width="5"/></symbol>
+<symbol id="ca" viewBox="0 0 200 200">
+<rect x="40" y="80" width="120" height="120" fill="#cfc7bb"/><rect x="110" y="80" width="50" height="120" fill="#b5ad9f"/>
+<path d="M40 80v-12h12v12h12v-12h12v12h12v-12h12v12h12v-12h12v12h12v-12h12v12h12v-12h12v12z" fill="#cfc7bb"/>
+<rect x="18" y="52" width="40" height="148" fill="#dcd5ca"/><rect x="142" y="52" width="40" height="148" fill="#c4bcaf"/>
+<path d="M12 54L38 10 64 54Z" fill="#d93a2f"/><path d="M136 54L162 10 188 54Z" fill="#a8251d"/>
+<path d="M84 200V162Q100 142 116 162V200Z" fill="#6b4a2b"/>
+<rect x="32" y="84" width="12" height="20" rx="6" fill="#4a3a2a"/><rect x="156" y="84" width="12" height="20" rx="6" fill="#4a3a2a"/>
+<rect x="99" y="30" width="3" height="40" fill="#6b4a2b"/><path d="M102 32L132 40 102 48Z" fill="#f5b301"/>
+</symbol>
+<symbol id="ow" viewBox="0 0 40 40"><path d="M8 14L12 4 18 10H22L28 4 32 14Q36 36 20 38Q4 36 8 14Z" fill="#9a6b3f"/><circle cx="15" cy="18" r="6" fill="#fff"/><circle cx="25" cy="18" r="6" fill="#fff"/><circle cx="15" cy="18" r="2.6" fill="#14213d"/><circle cx="25" cy="18" r="2.6" fill="#14213d"/><path d="M18 23h4l-2 4z" fill="#f5b301"/><path d="M12 31Q20 35 28 31" stroke="#6e4826" stroke-width="2" fill="none"/></symbol>
+<path id="ht" d="M0 16C-29-6-16-35 0-19C16-35 29-6 0 16Z"/>
+<symbol id="em" viewBox="0 0 100 200">
+<ellipse cx="50" cy="196" rx="34" ry="5" fill="#000" opacity=".15"/>
+<rect x="38" y="150" width="10" height="44" rx="4" fill="#3b2a4a"/><rect x="52" y="150" width="10" height="44" rx="4" fill="#2c1f38"/>
+<path d="M50 62L88 172Q50 182 12 172Z" fill="#7a46b8"/><path d="M50 62L88 172Q68 178 50 179Z" fill="#56308a"/>
+<path d="M32 64Q50 76 68 64L64 76Q50 84 36 76Z" fill="#fff"/><circle cx="44" cy="72" r="1.6" fill="#14213d"/><circle cx="56" cy="72" r="1.6" fill="#14213d"/>
+<rect x="33" y="114" width="34" height="7" fill="#f5b301"/>
+<circle cx="50" cy="44" r="20" fill="#f6c9a0"/>
+<path d="M32 46Q50 82 68 46Q50 58 32 46Z" fill="#c9c9c9"/>
+<circle cx="43" cy="40" r="2.3" fill="#14213d"/><circle cx="57" cy="40" r="2.3" fill="#14213d"/>
+<path d="M29 30V10l8 9 13-15 13 15 8-9v20Z" fill="#f5b301"/><circle cx="50" cy="20" r="3" fill="#2a5fd0"/><circle cx="38" cy="25" r="2" fill="#d93a2f"/><circle cx="62" cy="25" r="2" fill="#d93a2f"/>
+</symbol>
+<symbol id="ve" viewBox="0 0 100 200">
+<ellipse cx="50" cy="196" rx="34" ry="5" fill="#000" opacity=".15"/>
+<path d="M28 70H72L82 192H18Z" fill="#f4f1ea"/><path d="M50 70H72L82 192H50Z" fill="#dcd6ca"/>
+<rect x="45" y="70" width="10" height="122" fill="#f5b301"/>
+<path d="M24 72Q50 60 76 72L80 112Q50 122 20 112Z" fill="#7a46b8"/>
+<rect x="84" y="40" width="5" height="152" fill="#f5b301"/><path d="M86 44q0-24-16-20q-9 4 0 11" stroke="#f5b301" stroke-width="5" fill="none"/>
+<circle cx="50" cy="48" r="18" fill="#f6c9a0"/>
+<circle cx="44" cy="47" r="2.2" fill="#14213d"/><circle cx="56" cy="47" r="2.2" fill="#14213d"/><path d="M45 54q5 3 10 0" stroke="#14213d" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M34 36V12L50 2 66 12V36Z" fill="#fff" stroke="#f5b301" stroke-width="2"/><path d="M50 10v18M43 18h14" stroke="#f5b301" stroke-width="3"/>
+</symbol>
+<symbol id="ab" viewBox="0 0 100 200">
+<ellipse cx="50" cy="196" rx="34" ry="5" fill="#000" opacity=".15"/>
+<path d="M30 66H70L80 192H20Z" fill="#7a4a24"/><path d="M50 66H70L80 192H50Z" fill="#5e3519"/>
+<rect x="26" y="116" width="48" height="6" fill="#efe3c6"/>
+<ellipse cx="50" cy="70" rx="26" ry="12" fill="#5e3519"/>
+<circle cx="50" cy="104" r="7" fill="#f6c9a0"/>
+<circle cx="50" cy="46" r="18" fill="#f6c9a0"/>
+<path d="M33 44A17 17 0 0 1 67 44" stroke="#5e3519" stroke-width="6" fill="none"/>
+<circle cx="44" cy="48" r="2.2" fill="#14213d"/><circle cx="56" cy="48" r="2.2" fill="#14213d"/><path d="M45 55q5 3 10 0" stroke="#14213d" stroke-width="2" fill="none" stroke-linecap="round"/>
+</symbol>
+<symbol id="ba" viewBox="0 0 100 200">
+<ellipse cx="50" cy="196" rx="34" ry="5" fill="#000" opacity=".15"/>
+<path d="M30 68H70L80 192H20Z" fill="#1f2937"/><path d="M50 68H70L80 192H50Z" fill="#111827"/>
+<path d="M24 54Q24 20 50 20Q76 20 76 54L80 92H20Z" fill="#1f2937"/>
+<circle cx="50" cy="48" r="21" fill="#fff"/>
+<path d="M34 62Q50 78 66 62L68 76Q50 86 32 76Z" fill="#fff"/>
+<circle cx="50" cy="49" r="14" fill="#f6c9a0"/>
+<circle cx="45" cy="48" r="2" fill="#14213d"/><circle cx="55" cy="48" r="2" fill="#14213d"/><path d="M46 54q4 3 8 0" stroke="#14213d" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<path d="M50 96v16M44 102h12" stroke="#f5b301" stroke-width="3"/>
+</symbol>
+</defs>
+</svg>
+
+<header><b>Il vassallaggio</b><span id="stitle">Copertina</span><div class="count" id="count">1</div></header>
+
+<main class="track" id="track" tabindex="0" aria-label="Scene dell'animazione">
+
+<!-- copertina -->
+<section class="scene" data-t="Copertina">
+<div class="pic"><svg viewBox="0 0 640 360" role="img" aria-label="Un castello con davanti un signore con la corona e un cavaliere">
+<use href="#bg" width="640" height="360"/>
+<use href="#ca" x="200" y="60" width="240" height="240" class="fade"/>
+<use href="#kn" x="120" y="140" width="85" height="170" class="rise" style="animation-delay:.4s"/>
+<use href="#lo" x="435" y="140" width="85" height="170" class="rise" style="animation-delay:.7s"/>
+</svg></div>
+<div class="txt"><h1>Il vassallaggio</h1>
+<p>Capitolo 2 del "Mutamento feudale". Scopriamo il patto tra un <span class="k">signore</span> e il suo <span class="k">vassallo</span>.</p>
+<p class="tip"><svg viewBox="0 0 40 40"><use href="#ow"/></svg><span>Ciao, sono il Gufo! Premi <b>Avanti</b> o usa le frecce. Con <b>Riproduci</b> le scene vanno da sole. Alla fine ci sono vocabolario, "spiegalo tu" e quiz.</span></p></div>
+</section>
+
+<!-- cos'è -->
+<section class="scene" data-t="Un patto di fedeltà">
+<div class="pic"><svg viewBox="0 0 640 360" role="img" aria-label="Il vassallo e il signore legati da una corda dorata con un cuore">
+<use href="#bg" width="640" height="360"/>
+<use href="#kn" x="95" y="140" width="85" height="170"/>
+<use href="#lo" x="460" y="140" width="85" height="170"/>
+<path class="rope" pathLength="1" stroke-dasharray="1" d="M160 249Q320 300 478 249" stroke="#f5b301" stroke-width="8" fill="none" stroke-linecap="round"/>
+<g transform="translate(320 270)"><g class="pop" style="animation-delay:1.4s"><use href="#ht" class="beat" fill="#d93a2f"/></g></g>
+<text class="lb fade" x="320" y="226" style="animation-delay:1.6s">fedeltà</text>
+<text class="lb" x="137" y="346">vassallo</text><text class="lb" x="502" y="346">signore</text>
+</svg></div>
+<div class="txt"><h2>Un patto di fedeltà</h2>
+<p>Il vassallaggio era un <span class="k">rapporto personale di fedeltà</span> tra un <b>signore</b> e un <b>vassallo</b>.</p>
+<p>Il signore dava una terra. Il vassallo prometteva di essergli fedele e di aiutarlo.</p>
+<p class="simple"><b>In parole semplici</b>Uno scambio: io ti do una terra, tu mi sei fedele.</p></div>
+</section>
+
+<!-- quando -->
+<section class="scene" data-t="Quando nasce">
+<div class="pic"><svg id="tl" viewBox="0 0 640 360" role="img" aria-label="Linea del tempo: pochi scudi ai tempi di Carlo Magno, tantissimi tra l'XI e il XII secolo"></svg></div>
+<div class="txt"><h2>Da pochi a tantissimi</h2>
+<p>Ai tempi di <span class="k">Carlo Magno</span> (intorno all'800) questi patti riguardavano <b>poche persone</b>.</p>
+<p>Il <span class="k">feudalesimo</span>, cioè una fitta rete di vassalli, si sviluppò solo <b>tra l'XI e il XII secolo</b>.</p>
+<p class="tip"><svg viewBox="0 0 40 40"><use href="#ow"/></svg><span>Ogni scudo è un patto. XI secolo = anni 1000–1099, XII secolo = anni 1100–1199.</span></p></div>
+</section>
+
+<!-- beneficio -->
+<section class="scene" data-t="Il beneficio">
+<div class="pic"><svg viewBox="0 0 640 360" role="img" aria-label="Il signore passa un terreno al vassallo; una freccia tratteggiata mostra che può riprenderlo">
+<use href="#bg" width="640" height="360"/>
+<use href="#kn" x="60" y="140" width="85" height="170"/>
+<use href="#lo" x="495" y="140" width="85" height="170"/>
+<g class="give"><use href="#fd" x="165" y="240" width="120" height="80"/><text class="lb" x="225" y="234">beneficio</text></g>
+<g class="fade" style="animation-delay:2.3s"><path d="M300 222Q390 150 480 214" stroke="#d93a2f" stroke-width="5" stroke-dasharray="12 9" fill="none" marker-end="url(#ai)"/>
+<text class="lb" x="390" y="112">revocabile:</text><text class="lb" x="390" y="140">si può riprendere</text></g>
+</svg></div>
+<div class="txt"><h2>All'inizio: un prestito</h2>
+<p>Durante l'Impero di Carlo Magno il signore dava ai suoi fedeli un <span class="k">beneficio</span>: un territorio.</p>
+<p>Ma il beneficio era <span class="k">revocabile</span>: il signore poteva riprenderlo <b>in qualsiasi momento</b>.</p>
+<p class="simple"><b>In parole semplici</b>Era un prestito, non un regalo per sempre.</p></div>
+</section>
+
+<!-- disgregazione -->
+<section class="scene" data-t="L'Impero si divide">
+<div class="pic"><svg viewBox="0 0 640 360" role="img" aria-label="Un cerchio che rappresenta l'Impero si divide in quattro pezzi; un vassallo dice che lascerà il feudo al figlio">
+<use href="#bg" width="640" height="360"/>
+<text class="lb" x="170" y="86">l'Impero si divide</text>
+<g stroke="#fff" stroke-width="3">
+<path class="q" style="--dx:14px;--dy:-14px" d="M170 205L170 115A90 90 0 0 1 260 205Z" fill="#f5b301"/>
+<path class="q" style="--dx:14px;--dy:14px" d="M170 205L260 205A90 90 0 0 1 170 295Z" fill="#2a5fd0"/>
+<path class="q" style="--dx:-14px;--dy:14px" d="M170 205L170 295A90 90 0 0 1 80 205Z" fill="#d93a2f"/>
+<path class="q" style="--dx:-14px;--dy:-14px" d="M170 205L80 205A90 90 0 0 1 170 115Z" fill="#6cbf4a"/>
+</g>
+<use href="#kn" x="330" y="160" width="75" height="150"/>
+<use href="#ch" x="440" y="200" width="55" height="110" class="pop" style="animation-delay:2.2s"/>
+<use href="#fd" x="505" y="238" width="110" height="73"/>
+<g class="fade" style="animation-delay:1.6s"><rect x="300" y="36" width="330" height="88" rx="16" fill="#fff" stroke="#14213d" stroke-width="2"/><path d="M360 123L372 168 392 123" fill="#fff" stroke="#14213d" stroke-width="2"/><rect x="358" y="118" width="36" height="8" fill="#fff"/>
+<text class="bub" x="465" y="72">Questo feudo è mio</text><text class="bub" x="465" y="104">e lo lascio a mio figlio!</text></g>
+</svg></div>
+<div class="txt"><h2>L'Impero si divide</h2>
+<p>Con la <span class="k">disgregazione</span> dell'Impero (si divise e perse la sua unità), i vassalli cambiarono idea.</p>
+<p>Consideravano il territorio, ormai chiamato <span class="k">feudo</span>, <b>una loro proprietà</b>. E volevano lasciarlo <b>in eredità</b> ai figli.</p></div>
+</section>
+
+<!-- Quierzy -->
+<section class="scene" data-t="877: Quierzy">
+<div class="pic"><svg viewBox="0 0 640 360" role="img" aria-label="Il documento Capitolare di Quierzy dell'877: i feudi maggiori passano ai figli">
+<use href="#bg" width="640" height="360"/><circle class="sky" cx="560" cy="62" r="33"/>
+<g class="pop"><rect x="52" y="62" width="186" height="226" rx="6" fill="#fff8e6"/><rect x="40" y="50" width="210" height="20" rx="10" fill="#e5cf9d"/><rect x="40" y="280" width="210" height="20" rx="10" fill="#e5cf9d"/>
+<text class="bub" x="145" y="118">Capitolare</text><text class="bub" x="145" y="150">di Quierzy</text>
+<text x="145" y="222" text-anchor="middle" style="font:800 56px 'Baloo 2',sans-serif;fill:#a8251d">877</text>
+<circle cx="206" cy="258" r="17" fill="#d93a2f"/><path d="M198 272l-6 22 10-6 4 8 4-22z" fill="#a8251d"/></g>
+<g class="fade" style="animation-delay:.9s"><text class="lb" x="430" y="96">feudi maggiori</text>
+<use href="#fd" x="282" y="140" width="150" height="100"/><path d="M445 196H500" stroke="#f5b301" stroke-width="7" marker-end="url(#ag)"/>
+<use href="#ch" x="515" y="150" width="70" height="140" class="pop" style="animation-delay:1.8s"/>
+<text class="lb" x="550" y="320">ai figli</text></g>
+</svg></div>
+<div class="txt"><h2>877: il Capitolare di Quierzy</h2>
+<p>Nell'877, con il <span class="k">Capitolare di Quierzy</span>, l'imperatore <b>concesse</b> che i <b>feudi maggiori</b> passassero ai figli.</p>
+<p>Così i grandi vassalli diventarono, a poco a poco, <b>veri signori</b>.</p>
+<p class="tip"><svg viewBox="0 0 40 40"><use href="#ow"/></svg><span><b>Capitolare</b> = documento con le regole del sovrano. <b>Quierzy</b> è un luogo in Francia.</span></p></div>
+</section>
+
+<!-- vassalli minori -->
+<section class="scene" data-t="I vassalli minori">
+<div class="pic"><svg viewBox="0 0 640 360" role="img" aria-label="Una scala: l'imperatore dà un feudo al vassallo maggiore, che a sua volta dà un feudo al vassallo minore">
+<use href="#bg" width="640" height="360"/><circle class="sky" cx="560" cy="62" r="33"/>
+<rect x="20" y="200" width="200" height="200" fill="#cfc7bb"/><rect x="220" y="250" width="210" height="150" fill="#bdb4a6"/><rect x="430" y="300" width="220" height="100" fill="#aaa192"/>
+<use href="#em" x="75" y="30" width="85" height="170" class="pop"/>
+<use href="#kn" x="282" y="80" width="85" height="170" class="pop" style="animation-delay:1s"/>
+<use href="#kn" x="503" y="150" width="75" height="150" class="pop" style="animation-delay:2.2s"/>
+<g class="fade" style="animation-delay:.6s"><path d="M168 96Q226 50 284 104" stroke="#f5b301" stroke-width="6" fill="none" marker-end="url(#ag)"/><use href="#fd" x="200" y="38" width="54" height="36"/></g>
+<g class="fade" style="animation-delay:1.8s"><path d="M372 150Q436 108 500 172" stroke="#f5b301" stroke-width="6" fill="none" marker-end="url(#ag)"/><use href="#fd" x="408" y="94" width="54" height="36"/></g>
+<text class="lb" x="120" y="240">imperatore</text><text class="lb" x="325" y="290">vassallo maggiore</text><text class="lb" x="540" y="338">vassallo minore</text>
+</svg></div>
+<div class="txt"><h2>Anche i vassalli minori</h2>
+<p>I vassalli maggiori davano a loro volta dei feudi ad altri vassalli più piccoli: i <span class="k">vassalli minori</span>.</p>
+<p>Anche loro fecero lo stesso: diventarono <b>piccoli signori</b> nei feudi che avevano ricevuto.</p>
+<p class="simple"><b>In parole semplici</b>Una catena: chi riceve un feudo può darne un pezzo a qualcun altro.</p></div>
+</section>
+
+<!-- diritto teorico e pratico -->
+<section class="scene" data-t="Chi è il padrone?">
+<div class="pic"><svg viewBox="0 0 640 360" role="img" aria-label="A sinistra il signore con un documento: diritto teorico. A destra il vassallo nel suo campo: diritto pratico">
+<use href="#bg" width="640" height="360"/><circle class="sky" cx="560" cy="62" r="33"/>
+<line x1="320" y1="20" x2="320" y2="350" stroke="#fff" stroke-width="4" stroke-dasharray="10 10"/>
+<text class="lb" x="160" y="52">diritto teorico</text><text class="lb" x="480" y="52">diritto pratico</text>
+<use href="#lo" x="50" y="140" width="85" height="170"/>
+<g class="pop" style="animation-delay:.4s"><rect x="150" y="120" width="140" height="110" rx="6" fill="#fff8e6" stroke="#e5cf9d" stroke-width="4"/><text class="bub" x="220" y="160">feudo:</text><text class="bub" x="220" y="192">è mio!</text><circle cx="268" cy="212" r="10" fill="#d93a2f"/></g>
+<use href="#fd" x="420" y="196" width="200" height="133"/>
+<use href="#kn" x="350" y="145" width="80" height="160" class="pop" style="animation-delay:1.2s"/>
+<g class="fade" style="animation-delay:1.8s"><rect x="420" y="86" width="190" height="52" rx="14" fill="#fff" stroke="#14213d" stroke-width="2"/><path d="M430 137L412 160 452 137" fill="#fff" stroke="#14213d" stroke-width="2"/><rect x="428" y="132" width="26" height="8" fill="#fff"/><text class="bub" x="515" y="120">Ci vivo io!</text></g>
+<text class="lb" x="160" y="346">sulla carta</text><text class="lb" x="480" y="346">nei fatti</text>
+</svg></div>
+<div class="txt"><h2>Chi è il vero padrone?</h2>
+<p>Il <b>signore</b> ha un <span class="k">diritto teorico</span>: sulla carta il feudo è suo.</p>
+<p>Il <b>vassallo</b> ha un <span class="k">diritto pratico</span>: è lui che lo usa. Di fatto ne diventa il proprietario.</p>
+<p class="simple"><b>In parole semplici</b>Il signore è padrone "sulla carta", il vassallo è padrone "nei fatti".</p></div>
+</section>
+
+<!-- investitura intro -->
+<section class="scene" data-t="L'investitura">
+<div class="pic"><svg viewBox="0 0 640 360" role="img" aria-label="Un cavaliere, un abate e una badessa davanti al signore; in alto i tre gesti della cerimonia">
+<use href="#bg" width="640" height="360"/><circle class="sky" cx="560" cy="62" r="33"/>
+<g class="fade"><circle cx="190" cy="60" r="20" fill="#f5b301"/><text class="num" x="190" y="70" style="font-size:24px">1</text><text class="lb" x="216" y="69" style="text-anchor:start">prova</text>
+<circle cx="320" cy="60" r="20" fill="#f5b301"/><text class="num" x="320" y="70" style="font-size:24px">2</text><text class="lb" x="346" y="69" style="text-anchor:start">omaggio</text>
+<circle cx="470" cy="60" r="20" fill="#f5b301"/><text class="num" x="470" y="70" style="font-size:24px">3</text><text class="lb" x="496" y="69" style="text-anchor:start">bacio</text></g>
+<use href="#kn" x="50" y="160" width="75" height="150" class="pop" style="animation-delay:.6s"/>
+<use href="#ab" x="160" y="160" width="75" height="150" class="pop" style="animation-delay:1.1s"/>
+<use href="#ba" x="270" y="160" width="75" height="150" class="pop" style="animation-delay:1.6s"/>
+<use href="#lo" x="470" y="140" width="85" height="170"/>
+<path class="fade" style="animation-delay:2.2s" d="M360 230H455" stroke="#f5b301" stroke-width="6" marker-start="url(#ag)"/>
+<text class="lb" x="88" y="346">cavaliere</text><text class="lb" x="198" y="346">abate</text><text class="lb" x="308" y="346">badessa</text><text class="lb" x="512" y="346">signore</text>
+</svg></div>
+<div class="txt"><h2>La cerimonia di investitura</h2>
+<p>Il feudo veniva dato con una cerimonia <b>solenne</b>: l'<span class="k">investitura</span>.</p>
+<p>Il cavaliere diventava vassallo e riceveva il feudo: era un <span class="k">feudatario</span>. Il vassallo poteva essere anche un <b>abate</b> o una <b>badessa</b>.</p>
+<p class="tip"><svg viewBox="0 0 40 40"><use href="#ow"/></svg><span>La cerimonia ha <b>3 gesti</b>: prova, omaggio, bacio. Vediamoli uno per uno!</span></p></div>
+</section>
+
+<!-- prova -->
+<section class="scene" data-t="1. La prova">
+<div class="pic"><svg viewBox="0 0 640 360" role="img" aria-label="Il vassallo inginocchiato; il signore gli appoggia la spada sulla spalla">
+<use href="#bg" width="640" height="360"/>
+<circle cx="52" cy="52" r="26" fill="#f5b301"/><text class="num" x="52" y="62">1</text><text class="lb" x="88" y="61" style="text-anchor:start">la prova</text>
+<use href="#kk" x="150" y="130" width="135" height="180"/>
+<use href="#lo" x="400" y="140" width="85" height="170"/>
+<g class="swing" style="transform-origin:402px 214px"><rect x="236" y="211" width="150" height="6" rx="3" fill="#d4dae3"/><rect x="384" y="198" width="7" height="32" rx="3" fill="#f5b301"/><rect x="390" y="210" width="18" height="8" rx="3" fill="#6b4a2b"/><circle cx="411" cy="214" r="6" fill="#f5b301"/></g>
+<rect x="404" y="206" width="46" height="16" rx="8" fill="#a8251d"/><circle cx="402" cy="214" r="9" fill="#f6c9a0"/>
+<text class="lb fade" x="200" y="346" style="animation-delay:2.2s">senza armi, con fiducia</text>
+</svg></div>
+<div class="txt"><h2>Gesto 1: la prova</h2>
+<p>Il vassallo si <b>inginocchia</b>. Il signore gli appoggia la <b>spada sulla spalla</b>.</p>
+<p>Il gesto vuol dire due cose: il vassallo <b>sa resistere ai colpi</b> in battaglia, e si mette <b>disarmato e pieno di fiducia</b> davanti al suo signore.</p></div>
+</section>
+
+<!-- omaggio -->
+<section class="scene" data-t="2. L'omaggio">
+<div class="pic"><svg viewBox="0 0 640 360" role="img" aria-label="Le mani unite del vassallo vengono strette tra le mani del signore; sotto, le Sacre Scritture">
+<use href="#bg" width="640" height="360"/><circle class="sky" cx="560" cy="62" r="33"/>
+<circle cx="52" cy="52" r="26" fill="#f5b301"/><text class="num" x="52" y="62">2</text><text class="lb" x="88" y="61" style="text-anchor:start">l'omaggio</text>
+<text class="lb" x="100" y="146">vassallo</text><text class="lb" x="540" y="96">signore</text>
+<g class="vh"><rect x="-40" y="158" width="240" height="64" rx="20" fill="#2a5fd0"/><rect x="180" y="154" width="26" height="72" rx="8" fill="#1c428f"/>
+<rect x="200" y="160" width="130" height="29" rx="14" fill="#f6c9a0" stroke="#d9a77f" stroke-width="2"/><rect x="200" y="191" width="130" height="29" rx="14" fill="#f6c9a0" stroke="#d9a77f" stroke-width="2"/></g>
+<g class="lt"><rect x="420" y="108" width="260" height="60" rx="20" fill="#d93a2f"/><rect x="414" y="104" width="24" height="68" rx="8" fill="#f5b301"/><rect x="262" y="146" width="162" height="26" rx="13" fill="#f6c9a0" stroke="#d9a77f" stroke-width="2"/></g>
+<g class="lbh"><rect x="420" y="212" width="260" height="60" rx="20" fill="#d93a2f"/><rect x="414" y="208" width="24" height="68" rx="8" fill="#f5b301"/><rect x="262" y="208" width="162" height="26" rx="13" fill="#f6c9a0" stroke="#d9a77f" stroke-width="2"/></g>
+<g class="pop" style="animation-delay:.4s"><rect x="452" y="290" width="136" height="42" rx="5" fill="#a8251d"/><rect x="458" y="294" width="124" height="34" rx="3" fill="#d93a2f"/><path d="M520 300v22M511 308h18" stroke="#f5b301" stroke-width="4"/></g>
+<text class="lb" x="520" y="355" style="font-size:20px">Sacre Scritture</text>
+<g class="fade" style="animation-delay:2.4s"><rect x="30" y="270" width="290" height="56" rx="16" fill="#fff" stroke="#14213d" stroke-width="2"/><path d="M130 271L150 232 170 271" fill="#fff" stroke="#14213d" stroke-width="2"/><rect x="128" y="266" width="44" height="8" fill="#fff"/><text class="bub" x="175" y="306">Giuro fedeltà!</text></g>
+</svg></div>
+<div class="txt"><h2>Gesto 2: l'omaggio</h2>
+<p>Il vassallo dice il <span class="k">giuramento</span> di fedeltà sulle <b>Sacre Scritture</b> (la Bibbia).</p>
+<p>Intanto mette le sue <b>mani nelle mani del signore</b>. Vuol dire: "da adesso la mia vita è nelle tue mani".</p></div>
+</section>
+
+<!-- bacio -->
+<section class="scene" data-t="3. Il bacio">
+<div class="pic"><svg viewBox="0 0 640 360" role="img" aria-label="Il vassallo e il signore si avvicinano per scambiarsi il bacio; appare un cuore">
+<use href="#bg" width="640" height="360"/>
+<circle cx="52" cy="52" r="26" fill="#f5b301"/><text class="num" x="52" y="62">3</text><text class="lb" x="88" y="61" style="text-anchor:start">il bacio</text>
+<g class="kl"><circle cx="230" cy="205" r="72" fill="#a3acb9"/><circle cx="246" cy="213" r="50" fill="#f6c9a0"/><circle cx="264" cy="204" r="5" fill="#14213d"/><circle cx="272" cy="228" r="8" fill="#ff9aa2" opacity=".6"/><path d="M262 238q9 5 17-2" stroke="#14213d" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+<g class="kr"><circle cx="410" cy="210" r="56" fill="#f6c9a0"/><path d="M356 218Q410 304 464 218Q410 250 356 218Z" fill="#8a5a2b"/><circle cx="390" cy="200" r="5" fill="#14213d"/><circle cx="380" cy="224" r="8" fill="#ff9aa2" opacity=".6"/><path d="M362 164V132l18 16 30-26 30 26 18-16v32Z" fill="#f5b301"/></g>
+<g transform="translate(320 96)"><g class="pop" style="animation-delay:1.8s"><use href="#ht" class="beat" fill="#d93a2f"/></g></g>
+<text class="lb fade" x="320" y="340" style="animation-delay:2.2s">il patto è suggellato</text>
+</svg></div>
+<div class="txt"><h2>Gesto 3: il bacio</h2>
+<p>Il vassallo viene invitato ad <b>alzarsi al livello del signore</b> e riceve il bacio.</p>
+<p>Il bacio <span class="k">suggella</span> (chiude e rende sicuro) il <b>patto reciproco</b>. Nel Medioevo si pensava che mettesse in contatto l'anima delle due persone.</p>
+<p class="tip"><svg viewBox="0 0 40 40"><use href="#ow"/></svg><span>Ricorda l'ordine: <b>prova, omaggio, bacio</b>.</span></p></div>
+</section>
+
+<!-- aiuto militare -->
+<section class="scene" data-t="L'aiuto militare">
+<div class="pic"><svg viewBox="0 0 640 360" role="img" aria-label="Il vassallo lascia le sue terre e parte per la guerra con i suoi soldati">
+<use href="#bg" width="640" height="360"/><circle class="sky" cx="560" cy="62" r="33"/>
+<use href="#fd" x="20" y="214" width="160" height="107"/>
+<text class="lb" x="100" y="200">le sue terre</text>
+<g class="give" style="animation-name:march"><use href="#kn" x="230" y="150" width="80" height="160"/>
+<use href="#kn" x="315" y="210" width="45" height="90"/><use href="#kn" x="355" y="210" width="45" height="90"/><use href="#kn" x="395" y="210" width="45" height="90"/>
+<text class="lb" x="378" y="198">soldati</text></g>
+<rect x="545" y="130" width="6" height="180" fill="#6b4a2b"/><path class="beat" d="M551 134L615 150 551 168Z" fill="#d93a2f"/>
+<text class="lb" x="560" y="346">guerra</text>
+<g class="pop" style="animation-delay:2s"><text x="320" y="84" text-anchor="middle" style="font:800 40px 'Baloo 2',sans-serif;fill:#d93a2f;stroke:var(--sky);stroke-width:6px;paint-order:stroke">costoso!</text></g>
+</svg></div>
+<div class="txt"><h2>Il vassallo deve aiutare in guerra</h2>
+<p>All'inizio il vassallo doveva <span class="k">aiutare militarmente</span> il suo signore.</p>
+<p>Era molto <b>costoso</b>, perché doveva fare due cose insieme: <b>lasciare le sue terre</b> per un po' di tempo <b>e</b> portare con sé <b>un certo numero di soldati</b>.</p></div>
+</section>
+
+<!-- privilegi -->
+<section class="scene" data-t="I tre privilegi">
+<div class="pic"><svg viewBox="0 0 640 360" role="img" aria-label="Tre privilegi: portare le armi, riscuotere le tasse, amministrare la giustizia">
+<use href="#bg" width="640" height="360"/><circle class="sky" cx="560" cy="62" r="33"/>
+<g class="pop" style="animation-delay:.3s"><circle cx="120" cy="160" r="72" fill="#fff"/>
+<g transform="translate(120 160) rotate(-40)"><rect x="-56" y="-4" width="96" height="8" rx="4" fill="#8d96a3"/><rect x="36" y="-16" width="8" height="32" rx="3" fill="#f5b301"/><rect x="44" y="-4" width="16" height="8" fill="#6b4a2b"/></g>
+<use href="#sh" x="96" y="140" width="48" height="58" fill="#2a5fd0"/></g>
+<g class="pop" style="animation-delay:1.1s"><circle cx="320" cy="160" r="72" fill="#fff"/>
+<path d="M292 140Q320 124 348 140L362 200Q320 216 278 200Z" fill="#b0773f"/><path d="M300 136l20 -16 20 16" stroke="#7a4a24" stroke-width="6" fill="none"/>
+<g fill="#f5b301" stroke="#c48a00" stroke-width="2"><ellipse cx="350" cy="206" rx="16" ry="6"/><ellipse cx="350" cy="198" rx="16" ry="6"/><ellipse cx="290" cy="208" rx="16" ry="6"/></g>
+<g fill="#f5b301" stroke="#c48a00" stroke-width="2"><circle cx="320" cy="172" r="14"/></g></g>
+<g class="pop" style="animation-delay:1.9s"><circle cx="520" cy="160" r="72" fill="#fff"/>
+<rect x="516" y="114" width="8" height="90" fill="#6b4a2b"/><rect x="490" y="200" width="60" height="10" rx="4" fill="#6b4a2b"/>
+<rect x="472" y="122" width="96" height="6" rx="3" fill="#6b4a2b"/>
+<path d="M480 126L466 168M480 126L494 168M560 126L546 168M560 126L574 168" stroke="#8d96a3" stroke-width="2"/>
+<path d="M460 168H500Q480 186 460 168Z" fill="#f5b301"/><path d="M540 168H580Q560 186 540 168Z" fill="#f5b301"/></g>
+<text class="lb" x="120" y="272">portare</text><text class="lb" x="120" y="298">le armi</text>
+<text class="lb" x="320" y="272">riscuotere</text><text class="lb" x="320" y="298">le tasse</text>
+<text class="lb" x="520" y="272">amministrare</text><text class="lb" x="520" y="298">la giustizia</text>
+</svg></div>
+<div class="txt"><h2>In cambio: feudo e privilegi</h2>
+<p>Oltre al feudo, il vassallo riceveva tre <span class="k">privilegi</span>:</p>
+<ol><li>portare le armi per <b>mantenere l'ordine pubblico</b>;</li><li><b>riscuotere le tasse</b>;</li><li><b>amministrare la giustizia</b> (giudicare e punire).</li></ol>
+</div>
+</section>
+
+<!-- XVI secolo -->
+<section class="scene" data-t="Dal XVI secolo">
+<div class="pic"><svg viewBox="0 0 640 360" role="img" aria-label="Prima il vassallo andava in guerra con i soldati; dal XVI secolo basta promettere di non fare danno al signore">
+<use href="#bg" width="640" height="360"/><circle class="sky" cx="560" cy="62" r="33"/>
+<use href="#kn" x="50" y="140" width="80" height="160"/><use href="#kn" x="135" y="210" width="45" height="90"/><use href="#kn" x="175" y="210" width="45" height="90"/>
+<g class="fade" style="animation-delay:.8s"><path d="M245 200H335" stroke="#f5b301" stroke-width="10" marker-end="url(#ag)"/><text class="lb" x="290" y="172">dal XVI secolo</text></g>
+<g class="pop" style="animation-delay:1.6s"><use href="#kn" x="380" y="140" width="80" height="160"/><use href="#lo" x="500" y="140" width="80" height="160"/></g>
+<g class="fade" style="animation-delay:2.4s"><rect x="370" y="40" width="250" height="56" rx="16" fill="#fff" stroke="#14213d" stroke-width="2"/><path d="M410 95L420 140 440 95" fill="#fff" stroke="#14213d" stroke-width="2"/><rect x="408" y="90" width="34" height="8" fill="#fff"/><text class="bub" x="495" y="76">Non ti farò danno!</text></g>
+<text class="lb" x="135" y="346">prima</text><text class="lb" x="480" y="346">dopo</text>
+</svg></div>
+<div class="txt"><h2>Dal XVI secolo cambia tutto</h2>
+<p>Dal <b>XVI secolo</b> (anni 1500–1599) il servizio militare fu sostituito, a poco a poco, da una richiesta semplice: <span class="k">non arrecare danno</span> al signore.</p>
+<p>Ricevere un feudo diventò quasi come <b>comprare un terreno</b>: restava solo un gesto <b>simbolico</b>.</p></div>
+</section>
+
+<!-- Ottone I -->
+<section class="scene" data-t="Ottone I, 962">
+<div class="pic"><svg viewBox="0 0 640 360" role="img" aria-label="Ottone I e una fascia del tempo dal 962 al 1806: il Sacro Romano Impero">
+<use href="#bg" width="640" height="360"/><circle class="sky" cx="560" cy="62" r="33"/>
+<use href="#em" x="40" y="130" width="90" height="180" class="pop"/>
+<text class="lb" x="85" y="118">Ottone I</text>
+<g class="fade" style="animation-delay:.8s"><rect x="170" y="196" width="440" height="50" rx="25" fill="#7a46b8"/><rect x="170" y="196" width="440" height="12" rx="6" fill="#9a6bd6"/>
+<text x="390" y="230" text-anchor="middle" style="font:700 24px 'Baloo 2',sans-serif;fill:#fff">Sacro Romano Impero</text>
+<text class="lb" x="195" y="182">962</text><text class="lb" x="585" y="182">1806</text></g>
+<text class="lb pop" x="390" y="296" style="animation-delay:1.8s">dura 844 anni!</text>
+</svg></div>
+<div class="txt"><h2>962: Ottone I e il nuovo impero</h2>
+<p>Dopo un periodo di <span class="k">anarchia</span> (nessuno comandava davvero), nel <b>962</b> l'impero rinacque con <b>Ottone I</b>.</p>
+<p>Al centro c'erano le terre tedesche, quindi si chiamò <span class="k">Sacro Romano Impero</span> della Nazione Germanica. Durò <b>fino al 1806</b>.</p></div>
+</section>
+
+<!-- vescovi-conti -->
+<section class="scene" data-t="I vescovi-conti">
+<div class="pic"><svg viewBox="0 0 640 360" role="img" aria-label="Ottone dà il feudo a un vescovo; il vescovo non ha figli, così il feudo torna all'imperatore">
+<use href="#bg" width="640" height="360"/><circle class="sky" cx="560" cy="62" r="33"/>
+<use href="#em" x="40" y="130" width="90" height="180"/>
+<use href="#ve" x="280" y="130" width="90" height="180" class="pop" style="animation-delay:.4s"/>
+<g class="fade" style="animation-delay:.8s"><path d="M140 240H268" stroke="#f5b301" stroke-width="6" marker-end="url(#ag)"/><use href="#fd" x="170" y="190" width="70" height="47"/><text class="lb" x="205" y="275">feudo</text></g>
+<g class="fade" style="animation-delay:1.6s"><use href="#ch" x="440" y="200" width="55" height="110" opacity=".3"/><path d="M430 210L505 305M505 210L430 305" stroke="#d93a2f" stroke-width="8" stroke-linecap="round"/><text class="lb" x="467" y="190">niente figli</text></g>
+<g class="fade" style="animation-delay:2.6s"><path d="M318 136Q200 50 92 122" stroke="#d93a2f" stroke-width="5" stroke-dasharray="12 9" fill="none" marker-end="url(#ai)"/><text class="lb" x="205" y="56">torna all'imperatore</text></g>
+<text class="lb" x="85" y="346">Ottone I</text><text class="lb" x="325" y="346">vescovo-conte</text>
+</svg></div>
+<div class="txt"><h2>Perché i feudi ai vescovi?</h2>
+<p>Ottone I voleva <b>limitare il potere dei feudatari</b>. Così diede i feudi ai <b>vescovi</b>, a volte scelti da lui: erano i <span class="k">vescovi-conti</span>.</p>
+<p>Il trucco: il vescovo <b>non poteva avere figli legittimi</b>, quindi non poteva lasciare il feudo in eredità. Alla sua morte il feudo <b>tornava all'imperatore</b>.</p></div>
+</section>
+
+<!-- collegamento -->
+<section class="scene" data-t="Il collegamento">
+<div class="pic"><svg id="cy" viewBox="0 0 640 360" role="img" aria-label="Un ciclo: il signore concede un feudo, il vassallo promette fedeltà e aiuto, si crea un legame reciproco"></svg></div>
+<div class="txt"><h2>Il collegamento da ricordare</h2>
+<ol><li>Il signore <b>concede un feudo</b>.</li><li>Il vassallo <b>promette fedeltà e aiuto</b>.</li><li>Nasce un <span class="k">legame reciproco</span>.</li></ol>
+<p>Poi, col tempo: il feudo <b>passa ai figli</b> (Quierzy, 877) e Ottone I lo dà ai <b>vescovi</b> per frenare i feudatari.</p></div>
+</section>
+
+<!-- parole chiave -->
+<section class="scene" data-t="Parole chiave">
+<div class="pic"><div class="chain" id="chain"></div></div>
+<div class="txt"><h2>Le parole chiave in fila</h2>
+<p>Leggile da sinistra a destra: raccontano tutto il capitolo, dall'inizio alla fine.</p>
+<p class="tip"><svg viewBox="0 0 40 40"><use href="#ow"/></svg><span>Sfida: copri lo schermo e prova a ripeterle nello stesso ordine.</span></p></div>
+</section>
+
+<!-- frase -->
+<section class="scene" data-t="Da ricordare">
+<div class="pic"><div class="quote"><ol>
+<li>Il vassallaggio era un <mark>patto di fedeltà</mark>: il signore dava un feudo, il vassallo prometteva fedeltà e <mark>aiuto militare</mark>.</li>
+<li>Il patto nasceva con l'<mark>investitura</mark>, in tre gesti: prova, omaggio e bacio.</li>
+<li>I feudi diventarono <mark>ereditari</mark> (Quierzy, 877) e Ottone I li affidò ai <mark>vescovi-conti</mark>.</li></ol></div></div>
+<div class="txt"><h2>Le frasi da ricordare</h2>
+<p>Leggile ad alta voce. Poi prova a ripeterle senza guardare, anche con parole tue.</p></div>
+</section>
+
+<!-- vocabolario -->
+<section class="scene full" data-t="Vocabolario" data-stop><div class="in">
+<h2>Vocabolario</h2>
+<p>Tocca solo le parole che <b>non conosci</b> per scoprire il significato. Poi usale in una frase tua. Una sezione alla volta: non serve impararle tutte insieme.</p>
+<div><b id="vn">0</b> parole scoperte su <span id="vt">0</span></div><div class="bar"><i id="vb"></i></div>
+<div id="vgrid"></div>
+<p style="margin-top:16px"><button class="btn" id="vreset" type="button">Copri di nuovo tutte</button></p>
+</div></section>
+
+<!-- spiegalo tu -->
+<section class="scene full" data-t="Ora spiegalo tu!"><div class="in">
+<h2>Ora spiegalo tu!</h2>
+<p>Rispondi <b>a voce</b>, con parole tue, come se lo spiegassi a un amico. Se ti blocchi, apri l'aiuto. Quando ci riesci senza aiuto, premi "Ce l'ho fatta".</p>
+<div class="fey" id="fey"></div>
+</div></section>
+
+<!-- quiz -->
+<section class="scene full" data-t="Quiz"><div class="in">
+<h2>Mettiti alla prova</h2>
+<div class="quiz" id="quiz"></div>
+</div></section>
+
+</main>
+
+<footer>
+<button class="btn" id="prev" type="button">Indietro</button>
+<div class="dots" id="dots"></div>
+<span class="sp"></span>
+<button class="btn" id="play" type="button" aria-pressed="false">Riproduci</button>
+<button class="btn pri" id="next" type="button">Avanti</button>
+</footer>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const track = $('#track');
+const scenes = [...document.querySelectorAll('.scene')];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* linea del tempo */
+{
+  const X = y => 50 + (y - 750) / 450 * 540;
+  let seed = 11;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const pts = [[96, 214], [140, 240], [250, 200]];
+  let tries = 0;
+  while (pts.length < 33 && tries++ < 4000) {
+    const x = X(1000) + 10 + rnd() * 225, y = 150 + rnd() * 105;
+    if (pts.every(([a, b]) => (a - x) ** 2 + (b - y) ** 2 > 31 ** 2)) pts.push([x, y]);
+  }
+  pts.sort((a, b) => a[0] - b[0]);
+  const ticks = [800, 900, 1000, 1100, 1200].map(y => `<line x1="${X(y)}" y1="272" x2="${X(y)}" y2="292" style="stroke:var(--ink)" stroke-width="3"/><text class="lb" x="${X(y)}" y="320">${y}</text>`).join('');
+  const sh = pts.map(([x, y], k) => `<use href="#sh" class="pop" x="${(x - 12).toFixed(1)}" y="${(y - 14).toFixed(1)}" width="24" height="29" fill="${k % 2 ? '#d93a2f' : '#2a5fd0'}" style="animation-delay:${(.4 + (x - 80) / 500 * 2.6).toFixed(2)}s"/>`).join('');
+  $('#tl').innerHTML = `<use href="#bg" width="640" height="360"/><circle class="sky" cx="560" cy="62" r="33"/>
+  <path d="M${X(1000)} 104V94H${X(1200)}V104" stroke="#f5b301" stroke-width="5" fill="none"/>
+  <text class="lb" x="${(X(1000) + X(1200)) / 2}" y="54">XI–XII secolo:</text>
+  <text class="lb" x="${(X(1000) + X(1200)) / 2}" y="82">nasce il feudalesimo</text>
+  <path d="M96 106V92l7 6 7-9 7 9 7-6v14Z" fill="#f5b301" transform="translate(-14 0)"/>
+  <text class="lb" x="110" y="132">Carlo Magno</text>
+  <line x1="110" y1="140" x2="110" y2="272" stroke="#f5b301" stroke-width="3" stroke-dasharray="6 6"/>
+  <rect x="50" y="276" width="540" height="12" rx="6" fill="#7a4a24"/>${ticks}${sh}`;
+}
+
+/* ciclo */
+{
+  const N = [[320, 80, '#f5b301', '1. feudo', 160], [510, 250, '#2a5fd0', '2. fedeltà e aiuto', 332], [130, 250, '#d93a2f', '3. legame reciproco', 332]];
+  const r = 50;
+  const edge = (a, b) => {
+    const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy), ux = dx / d, uy = dy / d;
+    return `M${(a[0] + ux * (r + 8)).toFixed(1)} ${(a[1] + uy * (r + 8)).toFixed(1)}L${(b[0] - ux * (r + 14)).toFixed(1)} ${(b[1] - uy * (r + 14)).toFixed(1)}`;
+  };
+  const lines = [[0, 1], [1, 2], [2, 0]].map(([i, j], k) => `<path class="fade" style="animation-delay:${.6 + k * .8}s" d="${edge(N[i], N[j])}" stroke="#2a5fd0" stroke-width="6" stroke-linecap="round" marker-end="url(#ab)"/>`).join('');
+  const icons = [
+    `<use href="#fd" x="290" y="60" width="60" height="40"/>`,
+    `<g transform="translate(510 252) scale(.8)"><use href="#ht" fill="#fff"/></g>`,
+    `<g fill="none" stroke="#fff" stroke-width="6"><ellipse cx="118" cy="250" rx="18" ry="11"/><ellipse cx="142" cy="250" rx="18" ry="11"/></g>`
+  ];
+  const nodes = N.map((n, k) => `<g class="pop" style="animation-delay:${.2 + k * .8}s"><circle cx="${n[0]}" cy="${n[1]}" r="${r}" fill="${n[2]}" stroke="#fff" stroke-width="4"/>${icons[k]}</g><text class="lb fade" style="animation-delay:${.3 + k * .8}s" x="${n[0]}" y="${n[4]}">${n[3]}</text>`).join('');
+  const motion = reduce ? '' : `<circle r="9" fill="#f5b301" stroke="#14213d" stroke-width="2"><animateMotion dur="4.5s" repeatCount="indefinite" path="M320 80L510 250L130 250Z"/></circle>`;
+  $('#cy').innerHTML = `<use href="#bg" width="640" height="360"/><circle class="sky" cx="560" cy="62" r="33"/>${lines}${motion}${nodes}`;
+}
+
+/* parole chiave */
+{
+  const W = ['Carlo Magno', 'Beneficio', 'Disgregazione', 'Feudo', 'Quierzy (877)', 'Diritto teorico e pratico', 'Investitura', 'Prova, omaggio, bacio', 'Aiuto militare', 'Privilegi', 'Ottone I (962)', 'Vescovi-conti'];
+  $('#chain').innerHTML = W.map((w, i) => `<span class="chip" style="animation-delay:${(.3 + i * .4).toFixed(2)}s">${w}</span>${i < W.length - 1 ? '<span class="arr" aria-hidden="true">→</span>' : ''}`).join('');
+}
+
+/* vocabolario */
+{
+  const S = [
+    ['Le persone e il periodo', [
+      ['Vassallaggio', 'Rapporto di fedeltà tra signore e vassallo.'],
+      ['Signore', 'Chi dà un feudo e riceve fedeltà.'],
+      ['Vassallo', 'Chi promette fedeltà e aiuto a un signore.'],
+      ['Feudalesimo', 'Il sistema di feudi e vassalli, diffuso tra l’XI e il XII secolo.'],
+      ['Carolingio', 'Che riguarda Carlo Magno e i suoi discendenti (Carolus = Carlo in latino).'],
+      ['Rete di vassalli', 'Tanti vassalli collegati tra loro e ai loro signori, come i fili di una rete.']]],
+    ['1. Il feudo diventa ereditario', [
+      ['Beneficio', 'Territorio dato dal signore ai suoi fedeli, che poteva essere ripreso.'],
+      ['Revocabile', 'Che può essere ripreso o tolto.'],
+      ['Disgregazione', 'Quando qualcosa si divide e perde la sua unità.'],
+      ['Feudo', 'Il nome che prese il territorio dato al vassallo.'],
+      ['Proprietà', 'Una cosa che appartiene a qualcuno.'],
+      ['Eredità', 'Ciò che i genitori lasciano ai figli dopo la morte.'],
+      ['Ereditario', 'Che passa dai genitori ai figli.'],
+      ['Capitolare', 'Documento con le regole decise dal sovrano.'],
+      ['Quierzy', 'Località in Francia dove fu fatto il capitolare dell’877.'],
+      ['Imperatore', 'Il capo di un impero, più importante di un re.'],
+      ['Trasmissibilità', 'La possibilità di passare qualcosa a un’altra persona.'],
+      ['Feudi maggiori e minori', 'Feudi grandi (dei vassalli potenti) e feudi piccoli (dei vassalli meno potenti).'],
+      ['Diritto teorico', 'Essere padrone “sulla carta”.'],
+      ['Diritto pratico', 'Essere padrone “nei fatti”, perché si usa la cosa.']]],
+    ['2. La cerimonia di investitura', [
+      ['Solenne', 'Importante e fatto con serietà, davanti a tutti.'],
+      ['Investitura', 'Cerimonia in cui il vassallo riceve il feudo.'],
+      ['Cavaliere', 'Guerriero a cavallo, armato.'],
+      ['Feudatario', 'Chi ha ricevuto un feudo.'],
+      ['Abate e badessa', 'Il capo di un monastero di monaci (abate) o di suore (badessa).'],
+      ['Simboleggiare', 'Rappresentare un’idea con un gesto o un oggetto.'],
+      ['Fiduciosamente', 'Con fiducia, senza paura.'],
+      ['Disarmato', 'Senza armi.'],
+      ['Omaggio', 'Gesto con cui il vassallo riconosce il suo signore.'],
+      ['Giuramento', 'Promessa solenne.'],
+      ['Formula', 'Frase fissa che si ripete sempre uguale.'],
+      ['Sacre Scritture', 'La Bibbia.'],
+      ['Suggellare', 'Chiudere e rendere sicuro un patto.'],
+      ['Reciproco', 'Che vale in tutte e due le direzioni: ognuno dà qualcosa all’altro.']]],
+    ['3. Obblighi e privilegi', [
+      ['Aiuto militare', 'Combattere per il signore e dargli soldati.'],
+      ['Costoso', 'Che costa molto, in soldi o in fatica.'],
+      ['Privilegio', 'Diritto o vantaggio speciale.'],
+      ['Ordine pubblico', 'La tranquillità e la sicurezza delle persone in un luogo.'],
+      ['Riscuotere', 'Farsi pagare, per esempio le tasse.'],
+      ['Amministrare la giustizia', 'Giudicare chi ha sbagliato e decidere la punizione.'],
+      ['Contropartita', 'Ciò che si dà in cambio.'],
+      ['Arrecare danno', 'Fare del male, causare un danno.'],
+      ['Prestazione simbolica', 'Un piccolo gesto fatto per tradizione, non perché serve davvero.']]],
+    ['4. Ottone I e i vescovi-conti', [
+      ['Anarchia', 'Periodo senza un governo che comanda.'],
+      ['Sacro Romano Impero', 'L’impero rinato con Ottone I nel 962, durato fino al 1806.'],
+      ['Nazione Germanica', 'I popoli e le terre tedesche.'],
+      ['Limitare', 'Mettere un confine, non far crescere troppo.'],
+      ['Vescovo', 'Capo della Chiesa in una città e nel suo territorio.'],
+      ['Vescovo-conte', 'Vescovo che riceve un feudo dall’imperatore.'],
+      ['Figli legittimi', 'Figli nati da un matrimonio riconosciuto. I vescovi non potevano averne.']]]
+  ];
+  const total = S.reduce((n, s) => n + s[1].length, 0);
+  $('#vt').textContent = total;
+  const KEY = 'vass-vocab2';
+  let open = new Set();
+  try { open = new Set(JSON.parse(localStorage.getItem(KEY) || '[]')); } catch (e) {}
+  const grid = $('#vgrid');
+  grid.innerHTML = S.map(([t, ws]) => `<div class="vsec"><h3>${t}</h3><div class="vgrid">${ws.map(([w, m]) => `<button type="button" class="vc" data-w="${w}" aria-expanded="false"><span class="word">${w}</span><span class="mean">${m}</span><span class="hint">Tocca per scoprire</span></button>`).join('')}</div></div>`).join('');
+  const sync = () => {
+    grid.querySelectorAll('.vc').forEach(b => { const on = open.has(b.dataset.w); b.classList.toggle('open', on); b.setAttribute('aria-expanded', on); });
+    $('#vn').textContent = open.size;
+    $('#vb').style.width = (open.size / total * 100) + '%';
+    try { localStorage.setItem(KEY, JSON.stringify([...open])); } catch (e) {}
+  };
+  grid.addEventListener('click', e => {
+    const b = e.target.closest('.vc'); if (!b) return;
+    const w = b.dataset.w; open.has(w) ? open.delete(w) : open.add(w); sync();
+  });
+  $('#vreset').addEventListener('click', () => { open.clear(); sync(); });
+  sync();
+}
+
+/* spiegalo tu */
+{
+  const F = [
+    ['Perché i vassalli volevano lasciare il feudo ai figli?', 'L’Impero si era disgregato. I vassalli consideravano il feudo una loro proprietà, quindi volevano lasciarlo in eredità.'],
+    ['Chi era il vero padrone del feudo: il signore o il vassallo?', 'Il signore aveva il diritto teorico (sulla carta). Il vassallo il diritto pratico (nei fatti): lo usava ed era quasi il proprietario.'],
+    ['Racconta i tre gesti dell’investitura e cosa vuol dire ognuno.', 'Prova: spada sulla spalla, resiste ai colpi e si fida. Omaggio: giuramento sulle Sacre Scritture e mani nelle mani. Bacio: si alza al livello del signore, patto reciproco.'],
+    ['Perché l’aiuto militare costava tanto al vassallo?', 'Doveva lasciare le sue terre per un po’ e anche portare un certo numero di soldati.'],
+    ['Quali erano i tre privilegi del vassallo?', 'Portare le armi per l’ordine pubblico, riscuotere le tasse, amministrare la giustizia.'],
+    ['Perché a Ottone I conveniva dare i feudi ai vescovi?', 'Il vescovo non aveva figli legittimi: niente eredità, quindi alla sua morte il feudo tornava all’imperatore. Così Ottone limitava il potere dei feudatari.']
+  ];
+  const box = $('#fey');
+  box.innerHTML = F.map(([q, h], i) => `<div class="fq" data-i="${i}"><p>${i + 1}. ${q}</p><div class="row"><button type="button" class="btn hb">Mostra un aiuto</button><button type="button" class="btn ok">Ce l’ho fatta</button></div><div class="help">${h}</div></div>`).join('');
+  box.addEventListener('click', e => {
+    const c = e.target.closest('.fq'); if (!c) return;
+    if (e.target.closest('.hb')) { c.classList.toggle('show'); e.target.textContent = c.classList.contains('show') ? 'Nascondi l’aiuto' : 'Mostra un aiuto'; }
+    if (e.target.closest('.ok')) c.classList.toggle('done');
+  });
+}
+
+/* quiz */
+{
+  const Q = [
+    ['Quando si sviluppò il feudalesimo?', ['Tra il IX e il X secolo', 'Tra l’XI e il XII secolo', 'Nel XVI secolo'], 1, 'Ai tempi di Carlo Magno i vassalli erano ancora pochi.'],
+    ['All’inizio il beneficio...', ['si poteva riprendere in qualsiasi momento', 'era per sempre', 'si comprava al mercato'], 0, 'Era revocabile: un prestito, non un regalo.'],
+    ['Che cosa concesse l’imperatore a Quierzy, nell’877?', ['Abolì tutti i feudi', 'Che i feudi maggiori passassero ai figli', 'Incoronò Carlo Magno'], 1, 'Così i grandi vassalli diventarono veri signori.'],
+    ['Chi aveva il diritto pratico sul feudo?', ['Il signore', 'L’imperatore', 'Il vassallo'], 2, 'Il vassallo usava il feudo: era padrone nei fatti.'],
+    ['Nell’omaggio il vassallo...', ['riceve la spada sulla spalla', 'giura sulle Sacre Scritture e mette le mani in quelle del signore', 'riceve il bacio'], 1, 'Vuol dire: la mia vita è nelle tue mani.'],
+    ['Qual è l’ordine giusto dei tre gesti?', ['Prova, omaggio, bacio', 'Bacio, prova, omaggio', 'Omaggio, bacio, prova'], 0, 'Spada, mani nelle mani, bacio.'],
+    ['Quale NON era un privilegio del vassallo?', ['Riscuotere le tasse', 'Amministrare la giustizia', 'Scegliere l’imperatore'], 2, 'I privilegi erano: armi per l’ordine pubblico, tasse, giustizia.'],
+    ['Perché l’aiuto militare era costoso?', ['Doveva comprare un castello', 'Doveva lasciare le sue terre e fornire soldati', 'Doveva pagare il re in oro'], 1, 'Le due cose andavano insieme.'],
+    ['Dal XVI secolo al vassallo bastava...', ['non arrecare danno al signore', 'combattere ogni anno', 'costruire una chiesa'], 0, 'Il feudo diventò quasi come comprare un terreno.'],
+    ['Perché Ottone I diede i feudi ai vescovi?', ['Erano bravi soldati', 'Erano suoi parenti', 'Non avevano figli legittimi, così il feudo tornava a lui'], 2, 'Così limitava il potere dei feudatari.']
+  ];
+  const box = $('#quiz');
+  let i = 0, score = 0, done = false;
+  const render = () => {
+    if (i >= Q.length) {
+      box.innerHTML = `<div class="qcard"><div class="qq">Hai fatto ${score} su ${Q.length}!</div><p>${score === Q.length ? 'Perfetto, sei un vero esperto del vassallaggio.' : score >= 7 ? 'Molto bene! Rivedi le scene delle risposte sbagliate.' : 'Riguarda l’animazione e poi riprova: ce la fai.'}</p><button class="btn pri" type="button" id="qr">Ricomincia</button></div>`;
+      $('#qr').addEventListener('click', () => { i = 0; score = 0; render(); });
+      return;
+    }
+    const [q, opts] = Q[i];
+    done = false;
+    box.innerHTML = `<div class="qcard"><div class="qn">Domanda ${i + 1} di ${Q.length}</div><div class="qq">${q}</div>${opts.map((o, k) => `<button type="button" class="opt" data-k="${k}">${o}</button>`).join('')}<div class="fb" id="fb" aria-live="polite"></div><button class="btn pri" type="button" id="qn" hidden>${i < Q.length - 1 ? 'Prossima domanda' : 'Vedi il risultato'}</button></div>`;
+    box.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
+      if (done) return; done = true;
+      const k = +b.dataset.k, ok = k === Q[i][2];
+      if (ok) score++;
+      box.querySelectorAll('.opt').forEach(x => { if (+x.dataset.k === Q[i][2]) x.classList.add('ok'); });
+      if (!ok) b.classList.add('no');
+      $('#fb').textContent = (ok ? 'Giusto! ' : 'Non proprio. ') + Q[i][3];
+      const n = $('#qn'); n.hidden = false; n.focus();
+      n.addEventListener('click', () => { i++; render(); });
+    }));
+  };
+  render();
+}
+
+/* navigazione */
+const dots = $('#dots');
+const stopAt = scenes.findIndex(s => s.hasAttribute('data-stop'));
+dots.innerHTML = scenes.map((s, i) => `<button type="button" class="dot" data-i="${i}" aria-label="Scena ${i + 1}: ${s.dataset.t}"></button>`).join('');
+let cur = -1, lock = 0, timer = null;
+const activate = i => {
+  if (i === cur) return;
+  cur = i;
+  scenes.forEach(s => s.classList.remove('on'));
+  void track.offsetWidth;
+  scenes[i].classList.add('on');
+  scenes[i].scrollTop = 0;
+  $('#count').textContent = `${i + 1} / ${scenes.length}`;
+  $('#stitle').textContent = scenes[i].dataset.t;
+  dots.querySelectorAll('.dot').forEach((d, k) => d.setAttribute('aria-current', k === i));
+  $('#prev').disabled = i === 0;
+  $('#next').disabled = i === scenes.length - 1;
+};
+const go = (i, smooth = true) => {
+  i = Math.max(0, Math.min(scenes.length - 1, i));
+  lock = Date.now() + 800;
+  track.scrollTo({ left: i * track.clientWidth, behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  activate(i);
+};
+let raf = 0;
+track.addEventListener('scroll', () => {
+  cancelAnimationFrame(raf);
+  raf = requestAnimationFrame(() => {
+    if (Date.now() < lock) return;
+    activate(Math.round(track.scrollLeft / track.clientWidth));
+  });
+});
+track.addEventListener('scrollend', () => { lock = 0; activate(Math.round(track.scrollLeft / track.clientWidth)); });
+const stop = () => { clearInterval(timer); timer = null; $('#play').textContent = 'Riproduci'; $('#play').setAttribute('aria-pressed', 'false'); };
+$('#prev').addEventListener('click', () => go(cur - 1));
+$('#next').addEventListener('click', () => go(cur + 1));
+dots.addEventListener('click', e => { const d = e.target.closest('.dot'); if (d) go(+d.dataset.i); });
+$('#play').addEventListener('click', () => {
+  if (timer) { stop(); return; }
+  if (cur >= stopAt - 1) go(0);
+  $('#play').textContent = 'Pausa'; $('#play').setAttribute('aria-pressed', 'true');
+  timer = setInterval(() => { if (cur >= stopAt - 1) { stop(); return; } go(cur + 1); }, 10000);
+});
+document.addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+});
+addEventListener('resize', () => track.scrollTo({ left: cur * track.clientWidth }));
+activate(0);
+}
+</script>
+</body>
+</html>

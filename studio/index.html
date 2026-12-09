@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Il mutamento feudale</title>
+<meta name="claude:search" content="Quaderno di studio interattivo sul mutamento feudale per ragazzi di scuola media, diviso in quattro capitoli: signoria di banno, vassallaggio, castelli e assedio, cavalieri. Ogni capitolo ha riassunto semplice, vocabolario da scoprire, domande stile metodo Feynman e quiz. Una sezione giochi propone abbinamenti, memory, indovina la parola e metti in ordine. Stile libro illustrato medievale con colori araldici.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700&display=swap">
+<style>
+/* VOICE everyday learning for a 12-year-old: friendly, bright, very clear
+   IDEA an illustrated study notebook of the Middle Ages, one coloured chapter tab per chapter, games at the back
+   PICTURE each chapter opens with a drawn scene (invasions, lord and vassal, three castle stages, knight's career)
+   COLOUR sky and hills; heraldic red, royal blue, castle green, royal purple per chapter; gold accent
+   TYPE Baloo 2 for titles and game cards + Nunito for reading
+   LAYOUT top tabs; chapter = picture band, sub-tabs, one calm column of content; games as big tappable cards */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1530);--ink:light-dark(#14213d,#eef2ff);--mute:light-dark(#56627f,#a9b4d6);--card:light-dark(#eef3ff,#1a2550);--line:light-dark(#d5ddf0,#2c3a6e);--sky:light-dark(#bfe3ff,#1c2c57);--sun:light-dark(#ffd23f,#f3f0d6);--hill:light-dark(#8ad367,#2f5d3e);--hill2:light-dark(#62b649,#244b32);--blue:#2a5fd0;--gold:#f5b301;--red:#d93a2f;--ok:#1f9d55;--c:#2a5fd0}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn,.lb,.num,.bub,.chip,.word,.gcard,.tile{font-family:"Baloo 2",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff}
+.hrow{display:flex;align-items:center;gap:12px;padding:8px max(16px,4vw) 0}
+.hrow b{font:800 21px/1.1 "Baloo 2",sans-serif}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:8px max(16px,4vw) 0;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:0;background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:17px;padding:8px 14px 10px;border-radius:12px 12px 0 0;cursor:pointer;min-height:44px;text-decoration:none;display:flex;align-items:center}
+.tab[aria-current=page]{background:var(--bg);color:var(--ink)}
+main{max-width:1000px;margin:0 auto;padding:0 max(16px,4vw) 60px}
+.pic{position:relative;height:clamp(190px,30vw,300px);margin:0 calc(50% - 50vw);background:var(--sky);overflow:hidden}
+.pic svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lb{font-weight:700;font-size:22px;fill:var(--ink);stroke:var(--sky);stroke-width:6px;paint-order:stroke;stroke-linejoin:round;text-anchor:middle}
+.num{font-weight:800;font-size:24px;fill:#14213d;text-anchor:middle}
+.bub{font-weight:700;font-size:22px;fill:#14213d;text-anchor:middle}
+.sky{fill:var(--sky)}.sun{fill:var(--sun)}.h1{fill:var(--hill)}.h2{fill:var(--hill2)}
+h1{font-size:clamp(34px,5.5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:22px 0 6px;text-wrap:balance}
+h2{font-size:clamp(25px,3.4vw,32px);line-height:1.15;margin:28px 0 8px;text-wrap:balance}
+h3{font-size:22px;line-height:1.2;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:19px;color:var(--mute)}
+.k{font-weight:700;background:color-mix(in srgb,var(--gold) 35%,transparent);padding:0 4px;border-radius:4px}
+.simple{margin:12px 0 18px;padding:10px 14px;border-left:5px solid var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent);border-radius:0 12px 12px 0;max-width:68ch}
+.simple b:first-child{display:block;font:700 15px "Baloo 2",sans-serif;color:var(--mute)}
+.sec{border-top:2px solid var(--line);padding-top:4px;margin-top:26px}
+.sec ol,.sec ul{padding-left:1.3em;max-width:66ch}
+.sec li{margin-bottom:6px}
+.subtabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px;position:sticky;top:100px;z-index:3;background:var(--bg);padding:8px 0}
+.st{border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 17px "Baloo 2",sans-serif;border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
+.st[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.btn{min-height:46px;padding:0 20px;border-radius:999px;border:0;font-weight:700;font-size:17px;background:var(--card);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--gold);color:#14213d}
+.btn:focus-visible,.st:focus-visible,.tab:focus-visible,.vc:focus-visible,.opt:focus-visible,.tile:focus-visible,.gcard:focus-visible,.key:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px 6px;align-items:center;margin:8px 0 14px}
+.chip{background:var(--gold);color:#14213d;font-weight:700;font-size:17px;padding:6px 12px;border-radius:10px;white-space:nowrap}
+.arr{font-weight:800}
+.frasi{background:var(--card);border-radius:18px;padding:16px 18px 6px 40px;margin:10px 0;max-width:70ch}
+.frasi li{font:700 19px/1.4 "Baloo 2",sans-serif;margin-bottom:10px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:10px}
+.vc{min-height:96px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);text-align:left;padding:10px 14px;cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:4px;justify-content:center}
+.vc .word{font-size:20px;font-weight:700;line-height:1.15}
+.vc .mean{display:none;font-size:15px;line-height:1.35}
+.vc .hint{font-size:13px;color:var(--mute)}
+.vc.open{background:var(--bg);border-color:var(--gold)}
+.vc.open .mean{display:block}
+.vc.open .hint{display:none}
+.bar{height:12px;background:var(--card);border-radius:99px;overflow:hidden;margin:6px 0 4px;max-width:360px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.fq{background:var(--card);border-radius:18px;padding:14px 16px;margin-bottom:12px;max-width:760px}
+.fq p{margin:0 0 8px;font:700 19px/1.3 "Baloo 2",sans-serif}
+.fq .help{display:none;margin:8px 0 0;font-size:16px;background:var(--bg);border-radius:12px;padding:10px 12px}
+.fq.show .help{display:block}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fq .btn{min-height:44px;font-size:16px;background:var(--bg)}
+.fq.done{outline:3px solid var(--ok)}
+.fq.done .ok{background:var(--ok);color:#fff}
+.qcard{background:var(--card);border-radius:20px;padding:clamp(16px,3vw,26px);max-width:700px}
+.qn{font:700 15px Nunito,sans-serif;color:var(--mute)}
+.qq{font:700 clamp(21px,2.8vw,26px)/1.2 "Baloo 2",sans-serif;margin:4px 0 14px}
+.opt{display:block;width:100%;text-align:left;min-height:52px;padding:10px 16px;margin-bottom:8px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 17px Nunito,sans-serif;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--bg))}
+.opt.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,var(--bg))}
+.fb{min-height:1.5em;font-weight:700;margin:6px 0 10px}
+.home{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:16px}
+.ccard{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--card);border-radius:20px;overflow:hidden;border-top:10px solid var(--c);padding:16px 18px 18px}
+.ccard .n{font:800 15px "Baloo 2",sans-serif;color:var(--c)}
+.ccard h3{margin:0;font-size:24px}
+.ccard p{margin:0;font-size:16px;color:var(--mute)}
+.ccard .bar{max-width:none}
+.ccard small{font-size:14px;color:var(--mute)}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:14px 0}
+.gcard{border:0;border-radius:20px;padding:16px;text-align:left;cursor:pointer;background:var(--card);color:var(--ink);font-size:22px;font-weight:700;line-height:1.15;min-height:110px;display:flex;flex-direction:column;justify-content:space-between;border-bottom:6px solid var(--gold)}
+.gcard span{font:600 15px/1.35 Nunito,sans-serif;color:var(--mute)}
+.gcard[aria-pressed=true]{outline:3px solid var(--gold)}
+.filt{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.stage{margin-top:12px}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:10px;max-width:820px}
+.col{display:grid;gap:8px;align-content:start}
+.tile{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:10px 12px;min-height:54px;text-align:left;font-size:18px;font-weight:700;cursor:pointer;line-height:1.2}
+.tile.m{font:600 15px/1.35 Nunito,sans-serif}
+.tile.sel{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,var(--bg))}
+.tile.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--bg));cursor:default}
+.tile.no{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:760px}
+@media(max-width:560px){.mem{grid-template-columns:repeat(3,minmax(0,1fr))}.match{grid-template-columns:minmax(0,1fr)}}
+.mc{aspect-ratio:1/1.05;border:0;border-radius:14px;background:var(--c);color:#fff;cursor:pointer;padding:6px;display:grid;place-items:center;font:700 15px/1.2 "Baloo 2",sans-serif;text-align:center}
+.mc .f{display:none}
+.mc.up,.mc.done{background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+.mc.up .f,.mc.done .f{display:block}
+.mc.up .b,.mc.done .b{display:none}
+.mc.done{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.mc .f.m{font:600 12.5px/1.25 Nunito,sans-serif}
+.mc .b{font-size:30px}
+.hang{max-width:760px}
+.defn{background:var(--card);border-radius:18px;padding:14px 16px;font:700 20px/1.35 "Baloo 2",sans-serif}
+.slots{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0;font:800 clamp(24px,5vw,34px) "Baloo 2",sans-serif}
+.slots span{min-width:1.1em;border-bottom:4px solid var(--ink);text-align:center;line-height:1.2}
+.slots span.sp{border:0;min-width:.6em}
+.keys{display:flex;flex-wrap:wrap;gap:6px}
+.key{width:44px;height:46px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 19px "Baloo 2",sans-serif;cursor:pointer}
+.key:disabled{opacity:.35;cursor:default}
+.key.hit{background:color-mix(in srgb,var(--ok) 25%,var(--bg));opacity:1}
+.lives{font:700 18px "Baloo 2",sans-serif;margin:8px 0}
+.lives i{display:inline-block;width:22px;height:26px;margin-right:4px;background:var(--red);clip-path:path("M2 2H20V12Q20 22 11 25Q2 22 2 12Z")}
+.lives i.off{background:var(--line)}
+.ord{display:grid;gap:8px;max-width:700px}
+.ans{counter-reset:o;display:grid;gap:8px;margin-bottom:14px;max-width:700px}
+.ans div{counter-increment:o;background:color-mix(in srgb,var(--ok) 14%,var(--bg));border:2px solid var(--ok);border-radius:14px;padding:10px 12px;font-weight:700}
+.ans div::before{content:counter(o)". ";color:var(--ok)}
+.score{font:700 18px "Baloo 2",sans-serif;margin:8px 0}
+.link{display:inline-flex;align-items:center;gap:8px;background:var(--c);color:#fff;text-decoration:none;font:700 18px "Baloo 2",sans-serif;padding:10px 18px;border-radius:999px;min-height:46px}
+.note{font-size:15px;color:var(--mute)}
+@media(max-width:600px){.subtabs{top:96px}body{font-size:17px}.ggrid{grid-template-columns:repeat(2,minmax(0,1fr))}.gcard{min-height:64px;font-size:18px;padding:12px}.gcard span{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ab" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#2a5fd0"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#f5b301"/></marker>
+<marker id="ai" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#d93a2f"/></marker>
+
+<symbol id="bg" viewBox="0 0 640 360" overflow="visible">
+<rect class="sky" x="-1200" y="-800" width="3040" height="1960"/>
+<circle class="sun" cx="560" cy="62" r="30"/>
+<g fill="#fff" opacity=".75"><ellipse cx="120" cy="70" rx="40" ry="14"/><ellipse cx="146" cy="60" rx="26" ry="16"/><ellipse cx="400" cy="44" rx="30" ry="10"/></g>
+<path class="h1" d="M-1200 268H0Q160 222 320 262T640 250H1840V1160H-1200Z"/>
+<path class="h2" d="M-1200 300H0Q200 278 400 298T640 292H1840V1160H-1200Z"/>
+</symbol>
+<symbol id="lo" viewBox="0 0 100 200">
+<ellipse cx="50" cy="196" rx="34" ry="5" fill="#000" opacity=".15"/>
+<rect x="38" y="150" width="10" height="44" rx="4" fill="#5b3a1e"/><rect x="52" y="150" width="10" height="44" rx="4" fill="#4a2f17"/>
+<path d="M50 62L86 170Q50 180 14 170Z" fill="#d93a2f"/><path d="M50 62L86 170Q68 176 50 177Z" fill="#a8251d"/>
+<path d="M34 64Q50 74 66 64L62 74Q50 82 38 74Z" fill="#fff"/>
+<rect x="33" y="112" width="34" height="7" fill="#f5b301"/>
+<circle cx="50" cy="44" r="20" fill="#f6c9a0"/>
+<path d="M32 46Q50 82 68 46Q50 58 32 46Z" fill="#8a5a2b"/>
+<circle cx="43" cy="40" r="2.3" fill="#14213d"/><circle cx="57" cy="40" r="2.3" fill="#14213d"/>
+<path d="M31 30V14l9 8 10-12 10 12 9-8v16Z" fill="#f5b301"/><circle cx="50" cy="24" r="2.5" fill="#d93a2f"/>
+</symbol>
+<symbol id="kn" viewBox="0 0 100 200">
+<ellipse cx="50" cy="196" rx="32" ry="5" fill="#000" opacity=".15"/>
+<rect x="37" y="140" width="11" height="54" rx="5" fill="#6b7280"/><rect x="52" y="140" width="11" height="54" rx="5" fill="#4b5563"/>
+<rect x="17" y="74" width="13" height="52" rx="6.5" fill="#1c428f"/><rect x="70" y="74" width="13" height="52" rx="6.5" fill="#1c428f"/>
+<path d="M30 70H70L77 150H23Z" fill="#2a5fd0"/><path d="M50 70H70L77 150H50Z" fill="#1c428f" opacity=".5"/>
+<rect x="26" y="112" width="48" height="7" fill="#7a4a24"/>
+<path d="M50 80l7 10-7 10-7-10z" fill="#f5b301"/>
+<circle cx="23" cy="128" r="6" fill="#f6c9a0"/><circle cx="77" cy="128" r="6" fill="#f6c9a0"/>
+<circle cx="50" cy="44" r="23" fill="#a3acb9"/><circle cx="50" cy="47" r="15" fill="#f6c9a0"/>
+<circle cx="44.5" cy="45" r="2.2" fill="#14213d"/><circle cx="55.5" cy="45" r="2.2" fill="#14213d"/>
+<path d="M45 52q5 4 10 0" stroke="#14213d" stroke-width="2" fill="none" stroke-linecap="round"/>
+</symbol>
+<symbol id="kk" viewBox="0 0 120 160">
+<ellipse cx="60" cy="156" rx="50" ry="5" fill="#000" opacity=".15"/>
+<rect x="14" y="138" width="52" height="14" rx="7" fill="#4b5563"/>
+<rect x="46" y="108" width="16" height="42" rx="7" fill="#4b5563"/>
+<rect x="56" y="106" width="42" height="15" rx="7" fill="#6b7280"/><rect x="84" y="108" width="14" height="46" rx="7" fill="#6b7280"/>
+<path d="M38 52H78L84 120H32Z" fill="#2a5fd0"/><path d="M58 52H78L84 120H58Z" fill="#1c428f" opacity=".5"/>
+<rect x="34" y="92" width="50" height="6" fill="#7a4a24"/>
+<rect x="64" y="56" width="12" height="42" rx="6" fill="#1c428f"/><circle cx="70" cy="100" r="6" fill="#f6c9a0"/>
+<circle cx="58" cy="30" r="21" fill="#a3acb9"/><circle cx="63" cy="33" r="14" fill="#f6c9a0"/>
+<circle cx="69" cy="32" r="2.2" fill="#14213d"/><path d="M66 39q4 3 7 0" stroke="#14213d" stroke-width="2" fill="none" stroke-linecap="round"/>
+</symbol>
+<symbol id="ch" viewBox="0 0 60 120">
+<ellipse cx="30" cy="117" rx="18" ry="3" fill="#000" opacity=".15"/>
+<rect x="22" y="88" width="7" height="28" rx="3" fill="#6b7280"/><rect x="31" y="88" width="7" height="28" rx="3" fill="#4b5563"/>
+<path d="M16 50H44L48 92H12Z" fill="#5b8def"/>
+<circle cx="30" cy="34" r="14" fill="#f6c9a0"/><path d="M16 32Q30 12 44 32Q30 24 16 32Z" fill="#7a4a24"/>
+<circle cx="25" cy="35" r="1.8" fill="#14213d"/><circle cx="35" cy="35" r="1.8" fill="#14213d"/>
+<path d="M26 41q4 3 8 0" stroke="#14213d" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+</symbol>
+<symbol id="fd" viewBox="0 0 120 80">
+<path d="M4 62Q60 34 116 56L112 78H8Z" fill="#6cbf4a"/>
+<path d="M14 70Q60 50 108 66M22 76Q60 60 104 74" stroke="#4e9a33" stroke-width="3" fill="none"/>
+<rect x="66" y="26" width="28" height="24" fill="#f1e2c4"/><path d="M62 28L80 12 98 28Z" fill="#d93a2f"/>
+<rect x="76" y="36" width="8" height="14" fill="#7a4a24"/>
+</symbol>
+<symbol id="sh" viewBox="0 0 40 48"><path d="M4 4H36V22Q36 40 20 46Q4 40 4 22Z"/><path d="M20 6V44" stroke="#fff" stroke-opacity=".55" stroke-width="5"/></symbol>
+<symbol id="ca" viewBox="0 0 200 200">
+<rect x="40" y="80" width="120" height="120" fill="#cfc7bb"/><rect x="110" y="80" width="50" height="120" fill="#b5ad9f"/>
+<path d="M40 80v-12h12v12h12v-12h12v12h12v-12h12v12h12v-12h12v12h12v-12h12v12h12v-12h12v12z" fill="#cfc7bb"/>
+<rect x="18" y="52" width="40" height="148" fill="#dcd5ca"/><rect x="142" y="52" width="40" height="148" fill="#c4bcaf"/>
+<path d="M12 54L38 10 64 54Z" fill="#d93a2f"/><path d="M136 54L162 10 188 54Z" fill="#a8251d"/>
+<path d="M84 200V162Q100 142 116 162V200Z" fill="#6b4a2b"/>
+<rect x="32" y="84" width="12" height="20" rx="6" fill="#4a3a2a"/><rect x="156" y="84" width="12" height="20" rx="6" fill="#4a3a2a"/>
+<rect x="99" y="30" width="3" height="40" fill="#6b4a2b"/><path d="M102 32L132 40 102 48Z" fill="#f5b301"/>
+</symbol>
+<symbol id="ow" viewBox="0 0 40 40"><path d="M8 14L12 4 18 10H22L28 4 32 14Q36 36 20 38Q4 36 8 14Z" fill="#9a6b3f"/><circle cx="15" cy="18" r="6" fill="#fff"/><circle cx="25" cy="18" r="6" fill="#fff"/><circle cx="15" cy="18" r="2.6" fill="#14213d"/><circle cx="25" cy="18" r="2.6" fill="#14213d"/><path d="M18 23h4l-2 4z" fill="#f5b301"/><path d="M12 31Q20 35 28 31" stroke="#6e4826" stroke-width="2" fill="none"/></symbol>
+<path id="ht" d="M0 16C-29-6-16-35 0-19C16-35 29-6 0 16Z"/>
+<symbol id="em" viewBox="0 0 100 200">
+<ellipse cx="50" cy="196" rx="34" ry="5" fill="#000" opacity=".15"/>
+<rect x="38" y="150" width="10" height="44" rx="4" fill="#3b2a4a"/><rect x="52" y="150" width="10" height="44" rx="4" fill="#2c1f38"/>
+<path d="M50 62L88 172Q50 182 12 172Z" fill="#7a46b8"/><path d="M50 62L88 172Q68 178 50 179Z" fill="#56308a"/>
+<path d="M32 64Q50 76 68 64L64 76Q50 84 36 76Z" fill="#fff"/><circle cx="44" cy="72" r="1.6" fill="#14213d"/><circle cx="56" cy="72" r="1.6" fill="#14213d"/>
+<rect x="33" y="114" width="34" height="7" fill="#f5b301"/>
+<circle cx="50" cy="44" r="20" fill="#f6c9a0"/>
+<path d="M32 46Q50 82 68 46Q50 58 32 46Z" fill="#c9c9c9"/>
+<circle cx="43" cy="40" r="2.3" fill="#14213d"/><circle cx="57" cy="40" r="2.3" fill="#14213d"/>
+<path d="M29 30V10l8 9 13-15 13 15 8-9v20Z" fill="#f5b301"/><circle cx="50" cy="20" r="3" fill="#2a5fd0"/><circle cx="38" cy="25" r="2" fill="#d93a2f"/><circle cx="62" cy="25" r="2" fill="#d93a2f"/>
+</symbol>
+<symbol id="ve" viewBox="0 0 100 200">
+<ellipse cx="50" cy="196" rx="34" ry="5" fill="#000" opacity=".15"/>
+<path d="M28 70H72L82 192H18Z" fill="#f4f1ea"/><path d="M50 70H72L82 192H50Z" fill="#dcd6ca"/>
+<rect x="45" y="70" width="10" height="122" fill="#f5b301"/>
+<path d="M24 72Q50 60 76 72L80 112Q50 122 20 112Z" fill="#7a46b8"/>
+<rect x="84" y="40" width="5" height="152" fill="#f5b301"/><path d="M86 44q0-24-16-20q-9 4 0 11" stroke="#f5b301" stroke-width="5" fill="none"/>
+<circle cx="50" cy="48" r="18" fill="#f6c9a0"/>
+<circle cx="44" cy="47" r="2.2" fill="#14213d"/><circle cx="56" cy="47" r="2.2" fill="#14213d"/><path d="M45 54q5 3 10 0" stroke="#14213d" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M34 36V12L50 2 66 12V36Z" fill="#fff" stroke="#f5b301" stroke-width="2"/><path d="M50 10v18M43 18h14" stroke="#f5b301" stroke-width="3"/>
+</symbol>
+<symbol id="ab" viewBox="0 0 100 200">
+<ellipse cx="50" cy="196" rx="34" ry="5" fill="#000" opacity=".15"/>
+<path d="M30 66H70L80 192H20Z" fill="#7a4a24"/><path d="M50 66H70L80 192H50Z" fill="#5e3519"/>
+<rect x="26" y="116" width="48" height="6" fill="#efe3c6"/>
+<ellipse cx="50" cy="70" rx="26" ry="12" fill="#5e3519"/>
+<circle cx="50" cy="104" r="7" fill="#f6c9a0"/>
+<circle cx="50" cy="46" r="18" fill="#f6c9a0"/>
+<path d="M33 44A17 17 0 0 1 67 44" stroke="#5e3519" stroke-width="6" fill="none"/>
+<circle cx="44" cy="48" r="2.2" fill="#14213d"/><circle cx="56" cy="48" r="2.2" fill="#14213d"/><path d="M45 55q5 3 10 0" stroke="#14213d" stroke-width="2" fill="none" stroke-linecap="round"/>
+</symbol>
+<symbol id="ba" viewBox="0 0 100 200">
+<ellipse cx="50" cy="196" rx="34" ry="5" fill="#000" opacity=".15"/>
+<path d="M30 68H70L80 192H20Z" fill="#1f2937"/><path d="M50 68H70L80 192H50Z" fill="#111827"/>
+<path d="M24 54Q24 20 50 20Q76 20 76 54L80 92H20Z" fill="#1f2937"/>
+<circle cx="50" cy="48" r="21" fill="#fff"/>
+<path d="M34 62Q50 78 66 62L68 76Q50 86 32 76Z" fill="#fff"/>
+<circle cx="50" cy="49" r="14" fill="#f6c9a0"/>
+<circle cx="45" cy="48" r="2" fill="#14213d"/><circle cx="55" cy="48" r="2" fill="#14213d"/><path d="M46 54q4 3 8 0" stroke="#14213d" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+<path d="M50 96v16M44 102h12" stroke="#f5b301" stroke-width="3"/>
+</symbol>
+
+<symbol id="wt" viewBox="0 0 200 200">
+<path d="M0 200V150Q50 96 100 92Q150 96 200 150V200Z" fill="#7fae52"/>
+<rect x="76" y="36" width="48" height="76" fill="#9c6b3c"/><path d="M76 52h48M76 68h48M76 84h48M76 100h48" stroke="#7a4f2b" stroke-width="3"/>
+<path d="M70 38L100 10 130 38Z" fill="#7a4a24"/>
+<g fill="#a87543" stroke="#7a4f2b" stroke-width="2"><path d="M30 150v-26l6-8 6 8v26z"/><path d="M44 150v-30l6-8 6 8v30z"/><path d="M58 150v-32l6-8 6 8v32z"/><path d="M130 150v-32l6-8 6 8v32z"/><path d="M144 150v-30l6-8 6 8v30z"/><path d="M158 150v-26l6-8 6 8v26z"/></g>
+<path d="M88 112L70 150" stroke="#7a4f2b" stroke-width="5"/>
+</symbol>
+<symbol id="mk" viewBox="0 0 200 200">
+<path d="M0 200V160Q50 120 100 116Q150 120 200 160V200Z" fill="#7fae52"/>
+<rect x="60" y="34" width="80" height="140" fill="#d8d1c6"/><rect x="104" y="34" width="36" height="140" fill="#bfb7aa"/>
+<path d="M60 34v-12h12v12h12v-12h12v12h12v-12h12v12h12v-12h8v12z" fill="#d8d1c6"/>
+<rect x="74" y="56" width="8" height="14" rx="4" fill="#4a3a2a"/><rect x="118" y="56" width="8" height="14" rx="4" fill="#4a3a2a"/><rect x="96" y="80" width="8" height="12" rx="4" fill="#4a3a2a"/>
+<rect x="72" y="104" width="18" height="26" fill="#6b4a2b"/>
+<path d="M90 130L150 176" stroke="#8a8174" stroke-width="7"/>
+</symbol>
+</defs></svg>
+
+<header>
+<div class="hrow"><b>Il mutamento feudale</b></div>
+<nav class="tabs" id="tabs" aria-label="Capitoli"></nav>
+</header>
+<main id="app"></main>
+
+<script>
+{
+const ANIM = 'vassallaggio.html';
+const BG = '<use href="#bg" width="640" height="360"/><circle class="sky" cx="560" cy="62" r="33"/>';
+const CH = [
+{
+id: 'cap1', n: 1, c: '#d93a2f', title: 'La signoria di banno',
+sub: 'Perché i signori diventano padroni del territorio e delle persone.',
+pic: `<svg viewBox="0 70 640 260" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Un castello al centro; frecce da nord, est e sud per Vichinghi, Ungari e Saraceni">${BG}
+<use href="#ca" x="230" y="90" width="180" height="180"/>
+<path d="M40 110Q130 120 210 170" stroke="#d93a2f" stroke-width="7" fill="none" marker-end="url(#ai)"/><text class="lb" x="96" y="100">Vichinghi</text>
+<path d="M620 130Q520 140 430 180" stroke="#d93a2f" stroke-width="7" fill="none" marker-end="url(#ai)"/><text class="lb" x="560" y="116">Ungari</text>
+<path d="M120 320Q170 270 220 250" stroke="#d93a2f" stroke-width="7" fill="none" marker-end="url(#ai)"/><text class="lb" x="96" y="318">Saraceni</text>
+<use href="#lo" x="450" y="170" width="60" height="120"/></svg>`,
+sections: [
+['Due grandi problemi', `<p>Tra il <b>IX e il X secolo</b> (anni 800–999) succedono due cose che cambiano tutto il <span class="k">sistema curtense</span>, cioè il modo di organizzare le campagne.</p>
+<ol><li>L'impero si <b>sfalda</b> (si rompe in pezzi): il potere dell'imperatore diventa <b>debole</b> e i <b>poteri locali</b> diventano più forti.</li>
+<li>L'Europa viene attaccata da terribili <span class="k">invasioni barbariche</span>: <b>Saraceni</b> (da sud, dal mare), <b>Ungari</b> (da est) e <b>Vichinghi</b> (da nord).</li></ol>
+<p>Si vede bene che l'imperatore <b>non riesce a difendere</b> il territorio.</p>`, 'L’imperatore è debole e arrivano i nemici: la gente deve difendersi da sola.'],
+['I nobili costruiscono castelli', `<p>Allora i <b>nobili</b> e i proprietari più ricchi <span class="k">fortificano</span> le loro grandi aziende agricole: costruiscono <b>castelli</b> e rinforzano gli edifici che c'erano già.</p>
+<p>Con la <b>forza</b> questi signori diventano <b>padroni del territorio</b> e delle <b>persone</b> che ci vivono. Nasce così una cosa nuova: la <span class="k">signoria di banno</span>.</p>`, 'Chi ha il castello comanda su tutta la zona intorno.'],
+['Che cos’è il banno', `<p>Il <span class="k">banno</span> era il potere di <b>costringere</b> (obbligare), <b>giudicare</b> e <b>punire</b>.</p>
+<p>Il signore lo usava su <b>tutti</b>: schiavi o liberi, proprietari o no. Così tutti diventavano uguali davanti al signore, e piano piano l'idea di "schiavo" sparisce.</p>`, 'Banno = obbligare, giudicare, punire. Vale per tutti allo stesso modo.'],
+['Nuove tasse e monopoli', `<p>I signori inventano <b>nuovi modi per avere soldi</b>:</p>
+<ul><li>la <span class="k">taglia</span>: una tassa molto odiata. Il signore decideva <b>quando</b> farla pagare e <b>quanto</b>;</li>
+<li>la <span class="k">manomorta</span>: se un contadino moriva <b>senza figli maschi</b>, i suoi beni andavano al signore;</li>
+<li>il <span class="k">monopolio</span>: solo il signore poteva avere <b>forni, mulini e frantoi</b>. Chi li voleva usare doveva <b>pagare</b>. E il vino si poteva vendere solo <b>dopo</b> che il signore aveva venduto il suo.</li></ul>`, 'Il signore guadagna su tutto: tasse quando vuole, eredità, forni e mulini.'],
+['Chi si salva e come finisce', `<p>Solo i <b>contadini più ricchi</b> riescono a non finire sotto il signore: diventano suoi <b>vassalli</b> e <b>cavalieri</b>.</p>
+<p>Nei secoli dopo, città e villaggi ottengono le <span class="k">carte di franchigia</span>: documenti scritti con diritti e garanzie che <b>limitano l'arbitrio</b> del signore (cioè il suo potere di pretendere quello che voleva).</p>
+<p>Restano senza protezione solo i più <b>poveri</b>, che non potevano pagare per queste "libertà". In Italia, alla fine, i <span class="k">Comuni</span> prendono il potere sul <b>contado</b> (la campagna intorno alla città) e mandano via i signori.</p>`, 'Col tempo le persone comprano diritti scritti, e in Italia comandano i Comuni.']
+],
+keywords: ['IX–X secolo', 'Impero debole', 'Invasioni', 'Castelli', 'Signoria di banno', 'Costringere, giudicare, punire', 'Taglia', 'Manomorta', 'Monopolio', 'Carte di franchigia', 'Comuni'],
+frasi: ['Tra il IX e il X secolo l’impero si indebolisce e arrivano le invasioni di Saraceni, Ungari e Vichinghi.', 'I nobili costruiscono castelli e diventano padroni del territorio e delle persone: nasce la signoria di banno.', 'Il banno è il potere di costringere, giudicare e punire; i signori impongono nuove tasse come la taglia e la manomorta.', 'Col tempo città e villaggi ottengono le carte di franchigia, e in Italia i Comuni cacciano i signori.'],
+vocab: [
+['Il periodo', [['Sistema curtense', 'Modo di organizzare le campagne in grandi aziende agricole.'], ['Sfaldamento', 'Quando una cosa si rompe in tanti pezzi.'], ['Indebolimento', 'Quando qualcosa perde forza.'], ['Poteri locali', 'I signori che comandano in una zona piccola, vicino a casa.'], ['Invasione', 'Quando un popolo entra con la forza nel territorio di un altro.'], ['Saraceni', 'Pirati e guerrieri arabi che arrivavano dal mare, da sud.'], ['Ungari', 'Popolo di cavalieri arrivato da est, che poi si fermò nell’attuale Ungheria.'], ['Vichinghi', 'Guerrieri navigatori arrivati dal nord Europa.']]],
+['I signori e il banno', [['Nobili', 'Le famiglie ricche e importanti.'], ['Fortificare', 'Rendere un posto più forte e difficile da attaccare.'], ['Signoria di banno', 'Territorio dove un signore comanda su tutti con il banno.'], ['Banno', 'Il potere di costringere, giudicare e punire.'], ['Costringere', 'Obbligare qualcuno a fare una cosa.'], ['Livellare', 'Rendere tutti allo stesso livello, uguali.'], ['Schiavo', 'Persona che non è libera e appartiene a un padrone.']]],
+['Tasse e monopoli', [['Prestazione', 'Un lavoro o un pagamento che si deve dare.'], ['Imposta diretta', 'Una tassa pagata direttamente al signore.'], ['Taglia', 'Tassa decisa dal signore: quando e quanto voleva lui.'], ['Prerogativa', 'Un diritto speciale che ha solo una persona.'], ['Manomorta', 'I beni di un contadino morto senza figli maschi vanno al signore.'], ['Monopolio', 'Quando una cosa può averla o venderla una sola persona.'], ['Frantoio', 'Il posto dove si spremono le olive per fare l’olio.']]],
+['Come finisce', [['Asservimento', 'Diventare servi, sottomessi a un padrone.'], ['Comunità rurale', 'Un gruppo di persone che vive in un villaggio di campagna.'], ['Carta di franchigia', 'Documento scritto con diritti che limitano il potere del signore.'], ['Garanzia', 'Una promessa sicura, messa per iscritto.'], ['Arbitrio', 'Fare quello che si vuole, senza regole.'], ['Misericordia', 'La pietà, la bontà di chi comanda.'], ['Comune', 'Città che si governa da sola.'], ['Contado', 'La campagna intorno a una città.'], ['Estromettere', 'Mandare via, escludere.']]]
+],
+fey: [
+['Quali due problemi ci furono tra il IX e il X secolo?', 'L’impero si sfaldò e l’imperatore diventò debole; arrivarono le invasioni di Saraceni, Ungari e Vichinghi.'],
+['Come nacque la signoria di banno?', 'I nobili fortificarono le loro aziende e costruirono castelli; con la forza diventarono padroni del territorio e delle persone.'],
+['Che cosa poteva fare un signore con il banno?', 'Costringere, giudicare e punire tutti: liberi e schiavi, proprietari e no.'],
+['Spiega la taglia e la manomorta con un esempio.', 'Taglia: il signore decide quando e quanto farti pagare. Manomorta: se un contadino muore senza figli maschi, i suoi beni vanno al signore.'],
+['Che cos’era il monopolio del signore?', 'Solo lui aveva forni, mulini e frantoi: per usarli si pagava. E il suo vino si vendeva per primo.'],
+['Come fecero le persone a limitare il potere dei signori?', 'Ottennero le carte di franchigia, documenti con diritti scritti. In Italia i Comuni presero il potere sul contado.']
+],
+quiz: [
+['Quando nasce la signoria di banno?', ['Tra il IX e il X secolo', 'Nel 1806', 'Ai tempi dei Romani'], 0, 'L’impero era debole e c’erano le invasioni.'],
+['Quali popoli invasero l’Europa?', ['Romani, Greci ed Egizi', 'Saraceni, Ungari e Vichinghi', 'Franchi e Longobardi'], 1, 'Da sud, da est e da nord.'],
+['Che cos’era il banno?', ['Una festa del castello', 'Il potere di costringere, giudicare e punire', 'Un tipo di pane'], 1, 'Il signore lo usava su tutti.'],
+['Che cos’era la taglia?', ['Una tassa decisa dal signore, quando e quanto voleva', 'Un’arma', 'Un lavoro nei campi'], 0, 'Era una delle tasse più odiate.'],
+['Con la manomorta, i beni di un contadino morto senza figli maschi...', ['andavano alla Chiesa', 'andavano al signore', 'venivano bruciati'], 1, 'Era un diritto speciale del signore.'],
+['Che cosa NON poteva avere un contadino, per il monopolio?', ['Un forno o un mulino suo', 'Un vestito', 'Una famiglia'], 0, 'Per usare forni e mulini doveva pagare il signore.'],
+['Chi riuscì a sfuggire al signore?', ['I contadini più poveri', 'I contadini più ricchi, diventando vassalli e cavalieri', 'Nessuno'], 1, 'I più ricchi entrarono al servizio del signore.'],
+['Che cos’erano le carte di franchigia?', ['Mappe del tesoro', 'Documenti con diritti che limitavano il potere del signore', 'Carte da gioco'], 1, 'Le ottennero città e villaggi.']
+],
+order: [['Come nasce e finisce la signoria di banno', ['L’impero si sfalda e arrivano le invasioni', 'I nobili fortificano le aziende e costruiscono castelli', 'Con la forza diventano padroni: nasce la signoria di banno', 'Il signore impone taglia, manomorta e monopoli', 'Città e villaggi ottengono le carte di franchigia']]]
+},
+{
+id: 'cap2', n: 2, c: '#2a5fd0', title: 'Il vassallaggio',
+sub: 'Il patto di fedeltà tra signore e vassallo.',
+pic: `<svg viewBox="0 70 640 260" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Il vassallo e il signore legati da una corda dorata con un cuore">${BG}
+<use href="#kn" x="95" y="140" width="85" height="170"/><use href="#lo" x="460" y="140" width="85" height="170"/>
+<path d="M160 249Q320 300 478 249" stroke="#f5b301" stroke-width="8" fill="none" stroke-linecap="round"/>
+<g transform="translate(320 270)"><use href="#ht" fill="#d93a2f"/></g><text class="lb" x="320" y="226">fedeltà</text></svg>`,
+anim: true,
+sections: [
+['Un patto di fedeltà', `<p>Il vassallaggio era un <span class="k">rapporto personale di fedeltà</span> tra un <b>signore</b> e un <b>vassallo</b>. Il signore dava una terra, il vassallo prometteva fedeltà e aiuto.</p>
+<p>Ai tempi di <b>Carlo Magno</b> questi patti riguardavano poche persone. Il <span class="k">feudalesimo</span> si sviluppò solo <b>tra l'XI e il XII secolo</b>.</p>`, 'Uno scambio: io ti do una terra, tu mi sei fedele.'],
+['Il feudo diventa ereditario', `<p>All'inizio il <span class="k">beneficio</span> (la terra data al vassallo) si poteva <b>riprendere in qualsiasi momento</b>.</p>
+<p>Con la <b>disgregazione dell'Impero</b> i vassalli considerarono il <span class="k">feudo</span> una loro proprietà e lo lasciarono ai figli. Nell'<b>877</b>, con il <span class="k">Capitolare di Quierzy</span>, l'imperatore concesse che i <b>feudi maggiori</b> passassero ai figli. Poi successe lo stesso con i <b>vassalli minori</b>.</p>
+<p>Il signore ha un <span class="k">diritto teorico</span> (padrone sulla carta), il vassallo un <span class="k">diritto pratico</span> (padrone nei fatti).</p>`, 'Prima era un prestito, poi diventa un’eredità.'],
+['La cerimonia di investitura', `<p>Il feudo si dava con una cerimonia solenne, l'<span class="k">investitura</span>. Il vassallo poteva essere anche un abate o una badessa.</p>
+<ol><li><b>La prova</b>: il signore appoggia la spada sulla spalla del vassallo inginocchiato. Vuol dire che sa resistere ai colpi e si fida, disarmato.</li>
+<li><b>L'omaggio</b>: il vassallo giura fedeltà sulle Sacre Scritture e mette le mani in quelle del signore: "la mia vita è nelle tue mani".</li>
+<li><b>Il bacio</b>: il vassallo si alza al livello del signore e il bacio suggella il patto reciproco.</li></ol>`, 'Prova, omaggio, bacio.'],
+['Obblighi e privilegi', `<p>Il vassallo doveva dare <span class="k">aiuto militare</span>: era costoso, perché doveva lasciare le sue terre <b>e</b> portare soldati.</p>
+<p>In cambio, oltre al feudo, aveva tre <span class="k">privilegi</span>: portare le armi per l'ordine pubblico, riscuotere le tasse, amministrare la giustizia.</p>
+<p>Dal <b>XVI secolo</b> bastava <b>non fare danno al signore</b>: il feudo diventò quasi come comprare un terreno.</p>`, 'Il vassallo combatte; in cambio ha terra e poteri.'],
+['Ottone I e i vescovi-conti', `<p>Nel <b>962</b> l'impero rinacque con <b>Ottone I</b>: era il <span class="k">Sacro Romano Impero</span> della Nazione Germanica, durato fino al <b>1806</b>.</p>
+<p>Per limitare il potere dei feudatari, Ottone diede i feudi ai <span class="k">vescovi-conti</span>. Il vescovo non aveva figli legittimi, quindi alla sua morte il feudo tornava all'imperatore.</p>`, 'Niente figli, niente eredità: il feudo torna all’imperatore.']
+],
+keywords: ['Carlo Magno', 'Beneficio', 'Disgregazione', 'Feudo', 'Quierzy (877)', 'Diritto teorico e pratico', 'Investitura', 'Prova, omaggio, bacio', 'Aiuto militare', 'Privilegi', 'Ottone I (962)', 'Vescovi-conti'],
+frasi: ['Il vassallaggio era un patto di fedeltà: il signore dava un feudo, il vassallo prometteva fedeltà e aiuto militare.', 'Il patto nasceva con l’investitura, in tre gesti: prova, omaggio e bacio.', 'I feudi diventarono ereditari (Quierzy, 877) e Ottone I li affidò ai vescovi-conti.'],
+vocab: [
+['Le persone e il periodo', [['Vassallaggio', 'Rapporto di fedeltà tra signore e vassallo.'], ['Vassallo', 'Chi promette fedeltà e aiuto a un signore.'], ['Feudalesimo', 'Il sistema di feudi e vassalli, diffuso tra l’XI e il XII secolo.'], ['Carolingio', 'Che riguarda Carlo Magno e i suoi discendenti.']]],
+['Il feudo', [['Beneficio', 'Territorio dato dal signore ai suoi fedeli, che poteva essere ripreso.'], ['Revocabile', 'Che può essere ripreso o tolto.'], ['Disgregazione', 'Quando qualcosa si divide e perde la sua unità.'], ['Feudo', 'Il nome che prese il territorio dato al vassallo.'], ['Ereditario', 'Che passa dai genitori ai figli.'], ['Capitolare', 'Documento con le regole decise dal sovrano.'], ['Quierzy', 'Località in Francia del capitolare dell’877.'], ['Trasmissibilità', 'La possibilità di passare qualcosa a un’altra persona.'], ['Diritto teorico', 'Essere padrone “sulla carta”.'], ['Diritto pratico', 'Essere padrone “nei fatti”, perché si usa la cosa.']]],
+['L’investitura', [['Investitura', 'Cerimonia in cui il vassallo riceve il feudo.'], ['Feudatario', 'Chi ha ricevuto un feudo.'], ['Abate e badessa', 'Il capo di un monastero di monaci o di suore.'], ['Omaggio', 'Gesto con cui il vassallo riconosce il suo signore.'], ['Giuramento', 'Promessa solenne.'], ['Sacre Scritture', 'La Bibbia.'], ['Suggellare', 'Chiudere e rendere sicuro un patto.'], ['Reciproco', 'Che vale in tutte e due le direzioni.']]],
+['Obblighi, privilegi, Ottone I', [['Privilegio', 'Diritto o vantaggio speciale.'], ['Riscuotere', 'Farsi pagare, per esempio le tasse.'], ['Ordine pubblico', 'La tranquillità e la sicurezza delle persone.'], ['Contropartita', 'Ciò che si dà in cambio.'], ['Prestazione simbolica', 'Un piccolo gesto fatto per tradizione.'], ['Anarchia', 'Periodo senza un governo che comanda.'], ['Sacro Romano Impero', 'L’impero di Ottone I, dal 962 al 1806.'], ['Vescovo-conte', 'Vescovo che riceve un feudo dall’imperatore.'], ['Figli legittimi', 'Figli nati da un matrimonio riconosciuto.']]]
+],
+fey: [
+['Perché i vassalli volevano lasciare il feudo ai figli?', 'L’Impero si era disgregato e consideravano il feudo una loro proprietà.'],
+['Chi era il vero padrone del feudo?', 'Il signore sulla carta (diritto teorico), il vassallo nei fatti (diritto pratico).'],
+['Racconta i tre gesti dell’investitura.', 'Prova: spada sulla spalla. Omaggio: giuramento e mani nelle mani. Bacio: patto reciproco.'],
+['Perché l’aiuto militare costava tanto?', 'Il vassallo doveva lasciare le sue terre e portare soldati.'],
+['Perché a Ottone I conveniva dare i feudi ai vescovi?', 'Non avevano figli legittimi: il feudo tornava all’imperatore.']
+],
+quiz: [
+['Quando si sviluppò il feudalesimo?', ['Tra il IX e il X secolo', 'Tra l’XI e il XII secolo', 'Nel XVI secolo'], 1, 'Ai tempi di Carlo Magno i vassalli erano pochi.'],
+['Che cosa concesse l’imperatore a Quierzy, nell’877?', ['Abolì i feudi', 'Che i feudi maggiori passassero ai figli', 'Incoronò Carlo Magno'], 1, 'I feudi diventano ereditari.'],
+['Chi aveva il diritto pratico sul feudo?', ['Il signore', 'Il vassallo', 'Il vescovo'], 1, 'Il vassallo lo usava: padrone nei fatti.'],
+['Qual è l’ordine dei gesti dell’investitura?', ['Prova, omaggio, bacio', 'Bacio, prova, omaggio', 'Omaggio, bacio, prova'], 0, 'Spada, mani nelle mani, bacio.'],
+['Quale NON era un privilegio del vassallo?', ['Riscuotere le tasse', 'Amministrare la giustizia', 'Scegliere l’imperatore'], 2, 'I privilegi: armi, tasse, giustizia.'],
+['Dal XVI secolo al vassallo bastava...', ['non arrecare danno al signore', 'combattere ogni anno', 'costruire una chiesa'], 0, 'Il feudo diventa quasi una vendita.'],
+['Perché Ottone I diede i feudi ai vescovi?', ['Erano bravi soldati', 'Non avevano figli legittimi', 'Erano suoi cugini'], 1, 'Così il feudo tornava all’imperatore.'],
+['Fino a quando durò il Sacro Romano Impero?', ['Fino al 1806', 'Fino all’877', 'Fino al 1200'], 0, 'Era nato nel 962 con Ottone I.']
+],
+order: [['I gesti dell’investitura', ['La prova: spada sulla spalla', 'L’omaggio: giuramento e mani nelle mani', 'Il bacio: il patto è suggellato']], ['Dal beneficio al feudo ereditario', ['Il signore dà un beneficio che può riprendere', 'L’Impero si disgrega', 'I vassalli considerano il feudo loro', 'Quierzy, 877: i feudi maggiori passano ai figli', 'Ottone I, 962: i feudi ai vescovi-conti']]]
+},
+{
+id: 'cap3', n: 3, c: '#2f8a3e', title: 'I castelli e l’assedio',
+sub: 'Come nascono i castelli, come sono fatti e come si attaccano.',
+pic: `<svg viewBox="0 70 640 260" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Le tre tappe dei castelli: torre di legno, mastio di pietra, castello complesso">${BG}
+<use href="#wt" x="20" y="120" width="170" height="170"/><use href="#mk" x="225" y="110" width="180" height="180"/><use href="#ca" x="440" y="110" width="180" height="180"/>
+<circle cx="105" cy="112" r="18" fill="#f5b301"/><text class="num" x="105" y="121">1</text>
+<circle cx="315" cy="112" r="18" fill="#f5b301"/><text class="num" x="315" y="121">2</text>
+<circle cx="530" cy="112" r="18" fill="#f5b301"/><text class="num" x="530" y="121">3</text>
+<text class="lb" x="105" y="318">legno</text><text class="lb" x="315" y="318">mastio</text><text class="lb" x="530" y="318">castello</text></svg>`,
+sections: [
+['L’incastellamento', `<p>I signori locali <b>fortificano</b> i loro territori. Le persone dei villaggi si spostano <b>vicino alla casa del signore</b>, per essere protette. Tutto questo si chiama <span class="k">incastellamento</span>.</p>
+<p>I castelli si sono sviluppati in <b>tre tappe</b>.</p>`, 'Incastellamento = si costruiscono castelli e la gente va a vivere vicino.'],
+['Tappa 1: la torre di legno', `<p>I primi castelli erano una <b>torre di legno</b> su una <b>collina</b> che guardava il villaggio.</p>
+<p>Erano protetti da <b>recinzioni di legno</b> (palizzate) e da un <span class="k">fossato</span> con il <span class="k">ponte levatoio</span>.</p>
+<p>Ma non erano molto sicuri: il legno <b>brucia</b> facilmente e si distrugge.</p>`, 'Primo castello: torre di legno, palizzata e fossato. Ma il legno brucia!'],
+['Tappa 2: il mastio di pietra', `<p>Alla <b>fine del X secolo</b> i feudatari, pensando prima di tutto a se stessi, trasformarono la torre di legno nel <span class="k">mastio</span> (o maschio), una torre di <b>pietra</b>.</p>
+<ul><li>Le mura spesse <b>non bruciavano</b> e <b>resistevano alle pietre</b> lanciate dalle catapulte.</li>
+<li>L'<b>ingresso era molto in alto</b>: ci si arrivava con una ripida scala esterna, facile da difendere.</li>
+<li>Ogni piano era <b>un'unica grande stanza</b>, con strette scale e <b>finestre piccole</b>.</li></ul>
+<p>Dentro c'erano: la sala per le udienze, il pranzo e il soggiorno; la terrazza con la vedetta; le scale; cucina e cantina; la sala della guardia e dei servi (i letti non erano individuali!); la camera da letto del signore; il caminetto.</p>`, 'Il mastio è una torre di pietra: non brucia, ha l’ingresso in alto e finestre piccole.'],
+['Tappa 3: il castello complesso', `<p>Con i secoli i castelli diventarono <b>sempre più grandi e meglio difesi</b>. Ecco le parti principali:</p>
+<ul><li><b>Mastio</b>: la torre grande al centro. <b>Torrione</b>: torre robusta sulle mura.</li>
+<li><b>Mura fortificate</b> con i <b>merli</b> in cima e il <b>cammino di ronda</b>, il passaggio per le sentinelle.</li>
+<li><b>Fossato</b> pieno d'acqua, <b>ponte levatoio</b> e <b>porta a saracinesca</b>, una grata che scende dall'alto.</li>
+<li><b>Feritoie</b>: aperture strette per colpire i nemici restando protetti.</li>
+<li><b>Bassa corte</b> (il cortile più esterno) e <b>alta corte</b> (il cortile più interno), il <b>pozzo</b> e la <b>bandiera</b>.</li></ul>
+<p>Nel castello vivevano tante persone: il signore e la <b>castellana</b>, le <b>dame di corte</b>, cavalieri, <b>scudieri</b> e <b>paggi</b>, soldati, il prete, la balia, il fabbro, lo stalliere, il falconiere, e per divertire giullari, giocolieri, suonatori, attori e mimi. A volte anche dei prigionieri.</p>`, 'Più passa il tempo, più il castello è grande, con tante difese e tante persone.'],
+['Quando arriva il nemico', `<p>Quando vedevano arrivare il nemico, i <b>contadini</b> andavano al castello per proteggersi. Portavano le poche cose che avevano (attrezzi, vestiti, coperte, pentole), ma soprattutto <b>cibo e animali</b>: servivano per resistere a un <span class="k">assedio</span>.</p>
+<p>I carri erano tirati dai <b>buoi</b>, perché i cavalli non erano abbastanza forti per le strade rovinate.</p>
+<p>Prima di partire potevano dover <b>bruciare tutto</b> quello che non potevano portare (case, fienili, raccolti), così il nemico non poteva prenderlo.</p>
+<p>Per un invasore era <b>pericoloso</b> lasciarsi dietro un castello: i soldati del castello potevano attaccarlo alle spalle e tagliargli i <b>rifornimenti</b>. Ma conquistare un castello era <b>molto difficile</b>: servivano macchine speciali e strategie furbe.</p>`, 'I contadini scappano nel castello con cibo e animali e bruciano il resto.'],
+['Le armi dell’assedio', `<ol><li><span class="k">Trabucco</span>: la più grande arma da lancio degli eserciti medievali. Era <b>fisso</b> (non si poteva spostare, a differenza delle catapulte). Lanciava pietre, ma anche <b>animali morti e letame</b>, per far ammalare i difensori: una specie di <b>guerra batteriologica</b>.</li>
+<li><b>Scale</b> e <span class="k">torre d'assedio</span>: una grande torre di legno per arrivare in cima alle mura. Era coperta di <b>pelli bagnate</b> per non prendere fuoco.</li>
+<li><span class="k">Ariete</span>: un grosso tronco appeso con catene sotto un tetto di legno coperto di pelli bagnate. I soldati, al riparo, lo facevano oscillare per <b>sfondare il portone</b> o la saracinesca.</li>
+<li><b>Arcieri</b> con grandi <b>scudi di legno</b> con le feritoie, per tirare frecce restando protetti.</li>
+<li><span class="k">Gallerie</span>: i <b>minatori</b> scavavano un tunnel sotto le mura, sostenuto da impalcature. Poi accendevano un fuoco in fondo e scappavano: le impalcature bruciavano, il tunnel crollava e <b>le mura cadevano</b>. Per difendersi, chi era nel castello scavava una <b>controgalleria</b>.</li></ol>`, 'Trabucco, torre d’assedio, ariete, arcieri e gallerie: cinque modi per attaccare un castello.']
+],
+keywords: ['Incastellamento', 'Torre di legno', 'Fossato e ponte levatoio', 'Mastio di pietra', 'Castello complesso', 'Assedio', 'Trabucco', 'Torre d’assedio', 'Ariete', 'Arcieri', 'Gallerie'],
+frasi: ['L’incastellamento: i signori fortificano il territorio e la gente va a vivere vicino al castello.', 'I castelli crescono in tre tappe: torre di legno, mastio di pietra, castello complesso.', 'Durante un assedio i contadini si rifugiano nel castello con cibo e animali.', 'Per attaccare si usavano trabucco, torre d’assedio, ariete, arcieri e gallerie.'],
+vocab: [
+['I primi castelli', [['Incastellamento', 'Costruire castelli e spostare i villaggi vicino al signore.'], ['Fortificazione', 'Lavori per rendere un posto difficile da attaccare.'], ['Nucleo abitativo', 'Un gruppo di case, un villaggio.'], ['Dimora', 'La casa dove si vive.'], ['Palizzata', 'Recinto fatto di pali di legno appuntiti.'], ['Fossato', 'Grande fossa, spesso piena d’acqua, intorno al castello.'], ['Ponte levatoio', 'Ponte che si alza con le catene per chiudere l’entrata.']]],
+['Il mastio', [['Mastio', 'La torre di pietra più grande e più forte del castello (detta anche maschio).'], ['Catapulta', 'Macchina da guerra che lancia pietre.'], ['Difendibile', 'Facile da difendere.'], ['Udienza', 'Incontro in cui il signore ascolta le persone.'], ['Vedetta', 'Posto in alto da cui si guarda se arriva il nemico.'], ['Cantina', 'Stanza sotto terra per conservare cibo e vino.']]],
+['Le parti del castello', [['Mura fortificate', 'Le mura spesse che circondano il castello.'], ['Merli', 'I “denti” in cima alle mura, per ripararsi.'], ['Cammino di ronda', 'Passaggio in cima alle mura per le sentinelle.'], ['Torrione', 'Torre grande e robusta sulle mura.'], ['Porta a saracinesca', 'Grata di ferro o legno che scende dall’alto per chiudere la porta.'], ['Feritoia', 'Apertura stretta per colpire i nemici restando protetti.'], ['Bassa corte', 'Il cortile più esterno del castello.'], ['Alta corte', 'Il cortile più interno del castello.'], ['Pozzo', 'Buco profondo per prendere l’acqua.']]],
+['Le persone del castello', [['Castellana', 'La moglie del signore del castello.'], ['Dama di corte', 'Signora nobile che fa compagnia alla castellana.'], ['Paggio', 'Ragazzino nobile al servizio del signore.'], ['Scudiero', 'Ragazzo che aiuta il cavaliere e porta le sue armi.'], ['Balia', 'Donna che allatta e cura i bambini degli altri.'], ['Fabbro', 'Chi lavora il ferro: armi, ferri di cavallo, attrezzi.'], ['Stalliere', 'Chi si prende cura dei cavalli.'], ['Falconiere', 'Chi alleva e addestra i falchi per la caccia.'], ['Giullare', 'Artista che divertiva con canti, scherzi e acrobazie.']]],
+['L’assedio', [['Assedio', 'Quando un esercito circonda un castello per conquistarlo.'], ['Avvistamento', 'Il momento in cui si vede arrivare qualcuno.'], ['Scorte', 'Riserve di cibo messe da parte.'], ['Foraggio', 'Cibo per gli animali, come fieno ed erba.'], ['Fienile', 'Edificio dove si conserva il fieno.'], ['Guarnigione', 'I soldati che difendono un castello.'], ['Rifornimento', 'Cibo, armi e cose che arrivano a un esercito.'], ['Assediante', 'Chi attacca un castello durante un assedio.']]],
+['Le armi', [['Trabucco', 'La più grande macchina per lanciare pietre, fissa al suo posto.'], ['Guerra batteriologica', 'Far ammalare i nemici diffondendo malattie.'], ['Torre d’assedio', 'Torre di legno con cui i soldati arrivano in cima alle mura.'], ['Ariete', 'Grosso tronco che oscilla per sfondare una porta.'], ['Arciere', 'Soldato che tira con l’arco.'], ['Galleria', 'Tunnel scavato sotto terra.'], ['Minatore', 'Chi scava sotto terra.'], ['Impalcatura', 'Struttura di legno che tiene su qualcosa.'], ['Controgalleria', 'Tunnel scavato dai difensori per fermare quello dei nemici.']]]
+],
+fey: [
+['Che cos’è l’incastellamento?', 'I signori fortificano il territorio e i villaggi si spostano vicino alla casa del signore.'],
+['Perché i primi castelli di legno non erano sicuri?', 'Il legno brucia e si distrugge facilmente.'],
+['Perché il mastio era più sicuro della torre di legno?', 'Era di pietra: non bruciava, resisteva alle catapulte, l’ingresso era in alto e le finestre piccole.'],
+['Elenca almeno cinque parti di un castello complesso e a cosa servivano.', 'Fossato, ponte levatoio, porta a saracinesca, mura con merli, cammino di ronda, feritoie, torrione, mastio, bassa e alta corte, pozzo.'],
+['Che cosa facevano i contadini quando arrivava il nemico? Perché bruciavano le loro cose?', 'Andavano al castello con cibo e animali; bruciavano il resto perché il nemico non lo prendesse.'],
+['Spiega come funzionava una galleria sotto le mura.', 'Scavano un tunnel con impalcature, accendono il fuoco e scappano; tutto crolla e le mura cadono. Difesa: la controgalleria.']
+],
+quiz: [
+['Che cos’è l’incastellamento?', ['Distruggere i castelli', 'Fortificare il territorio e spostare i villaggi vicino al signore', 'Una festa nel castello'], 1, 'La gente va a vivere vicino al castello.'],
+['Di che materiale erano i primi castelli?', ['Di pietra', 'Di legno', 'Di ferro'], 1, 'Per questo non erano sicuri: bruciavano.'],
+['Quando nasce il mastio di pietra?', ['Alla fine del X secolo', 'Nel 1806', 'Ai tempi dei Romani'], 0, 'I feudatari trasformano la torre di legno.'],
+['Perché l’ingresso del mastio era molto in alto?', ['Per far entrare più luce', 'Per difenderlo meglio', 'Per bellezza'], 1, 'Ci si arrivava con una scala ripida, facile da difendere.'],
+['Che cos’è una feritoia?', ['Una ferita di guerra', 'Un’apertura stretta per colpire restando protetti', 'Una torre'], 1, 'Era nelle mura e negli scudi degli arcieri.'],
+['Perché i carri dei contadini erano tirati dai buoi?', ['I buoi erano più veloci', 'I cavalli non erano abbastanza forti per le strade rovinate', 'I cavalli erano vietati'], 1, 'Le strade medievali erano dissestate.'],
+['Che cosa NON si poteva fare con il trabucco?', ['Lanciare pietre', 'Spostarlo durante la battaglia', 'Lanciare animali morti'], 1, 'Il trabucco era fisso.'],
+['Perché la torre d’assedio era coperta di pelli bagnate?', ['Per non prendere fuoco', 'Per essere più leggera', 'Per scivolare meglio'], 0, 'Anche l’ariete aveva le pelli bagnate.'],
+['A che cosa serviva l’ariete?', ['A sfondare il portone o la saracinesca', 'A scavare tunnel', 'A lanciare frecce'], 0, 'I soldati lo facevano oscillare al riparo.'],
+['Come si difendevano dalle gallerie?', ['Con una controgalleria', 'Con il ponte levatoio', 'Con i merli'], 0, 'Scavavano un tunnel per fermare quello dei nemici.']
+],
+order: [['Le tre tappe del castello', ['Torre di legno su una collina, con palizzata e fossato', 'Mastio di pietra (fine X secolo)', 'Castello complesso con mura, torri e fossato']], ['Come cade un muro con la galleria', ['I minatori scavano un tunnel sotto le mura', 'Costruiscono un’impalcatura perché il soffitto non crolli', 'Accendono un fuoco in fondo e scappano', 'Le impalcature bruciano e il tunnel crolla', 'Crollano anche le mura']], ['Quando arriva il nemico', ['Si avvista il nemico', 'I contadini caricano cibo e animali sui carri', 'Bruciano quello che non possono portare', 'Si chiudono nel castello per resistere all’assedio']]]
+},
+{
+id: 'cap4', n: 4, c: '#7a46b8', title: 'I cavalieri',
+sub: 'Come si diventa cavaliere e che cos’è l’onore cavalleresco.',
+pic: `<svg viewBox="0 92 640 258" preserveAspectRatio="xMidYMid meet" role="img" aria-label="La carriera del cavaliere: paggio, scudiero, cavaliere">${BG}
+<use href="#ch" x="80" y="190" width="60" height="120"/><use href="#kn" x="270" y="160" width="75" height="150"/><use href="#kn" x="460" y="130" width="90" height="180"/>
+<use href="#sh" x="535" y="210" width="50" height="60" fill="#7a46b8"/>
+<path d="M155 250H255" stroke="#f5b301" stroke-width="7" marker-end="url(#ag)"/><path d="M360 230H445" stroke="#f5b301" stroke-width="7" marker-end="url(#ag)"/>
+<text class="lb" x="110" y="340">paggio</text><text class="lb" x="307" y="340">scudiero</text><text class="lb" x="505" y="340">cavaliere</text></svg>`,
+sections: [
+['I cavalieri di Carlo Magno', `<p>La parte più importante dell'esercito di <b>Carlo Magno</b> erano i <span class="k">cavalieri</span>. Erano gli unici che potevano pagare l'equipaggiamento, che costava moltissimo: <b>un cavallo e le armi</b>.</p>
+<p>Il cavallo era così importante che le guerre si facevano a partire da <b>maggio</b>, quando l'erba era alta per dare da mangiare ai cavalli.</p>`, 'Cavaliere = guerriero a cavallo, ricco abbastanza da avere cavallo e armi.'],
+['Chi poteva diventare cavaliere', `<p>All'inizio, con la signoria di banno, <b>chiunque</b> fosse fedele a un signore e facesse una cerimonia pubblica poteva diventare cavaliere.</p>
+<p>Col tempo la nobiltà diventò una <span class="k">casta chiusa</span>: il titolo diventò <b>ereditario</b>, solo per i figli di famiglie di cavalieri.</p>`, 'Prima tutti potevano provarci, poi solo i figli dei cavalieri.'],
+['Da paggio a cavaliere', `<ol><li><b>Paggio</b>: da bambino, il figlio di una famiglia nobile andava a vivere nel castello di un signore potente per servirlo.</li>
+<li><b>Scudiero</b>: da ragazzo accompagnava il cavaliere in guerra e a caccia, portando le sue armi.</li>
+<li><span class="k">Addobbamento</span>: tra i <b>15 e i 18 anni</b>, la cerimonia solenne. Dopo una <b>notte di preghiera</b>, il giovane riceveva le <b>armi benedette</b> (spada, elmo, maglia di ferro, lancia e speroni) e un <b>colpo simbolico</b> sulla spalla o sulla guancia, per mettere alla prova la sua resistenza.</li></ol>`, 'Paggio → scudiero → addobbamento: e diventi cavaliere.'],
+['La realtà: cavalieri violenti', `<p>In realtà i cavalieri erano spesso <b>violenti</b>, come i briganti: usavano la forza per spaventare e opprimere la gente indifesa.</p>
+<p>Succedeva spesso con i <span class="k">figli cadetti</span>: i figli nati dopo il primo, che non ricevevano l'eredità di famiglia. Dovevano cercare un signore da servire, oppure diventavano briganti.</p>
+<p>In battaglia l'armatura li rendeva irriconoscibili. Allora inventarono gli <b>stemmi</b> e i colori di famiglia, spesso con un <b>motto</b>: è l'<span class="k">araldica</span>.</p>`, 'Non tutti i cavalieri erano buoni. Gli stemmi servivano a riconoscersi.'],
+['La Chiesa e l’onore cavalleresco', `<p>Per fermare la violenza, la Chiesa impose la <span class="k">Pace di Dio</span> (vietato combattere contro chi era disarmato) e la <span class="k">Tregua di Dio</span> (vietato combattere in certi periodi dell'anno o giorni della settimana).</p>
+<p>La Chiesa voleva trasformare il guerriero in un <b>"difensore della fede"</b>, con un ideale basato su <b>onore, lealtà e protezione dei deboli</b>.</p>
+<p>Questo ideale si racconta nelle <span class="k">canzoni di gesta</span>: poemi epici in cui i cavalieri sono campioni di coraggio e di fede.</p>`, 'La Chiesa insegna ai cavalieri a proteggere i deboli, non a far loro del male.'],
+['I tornei', `<p>Nella vita del cavaliere erano importantissimi i <span class="k">tornei</span>. Non erano solo spettacoli e feste: erano vere <b>gare di abilità e forza</b>.</p>
+<p>Servivano come <b>allenamento per la guerra</b> e anche per <b>guadagnare soldi</b>.</p>`, 'Torneo = gara tra cavalieri: allenamento e premio.']
+],
+keywords: ['Carlo Magno', 'Cavallo e armi', 'Casta chiusa', 'Paggio', 'Scudiero', 'Addobbamento', 'Figli cadetti', 'Araldica', 'Pace e Tregua di Dio', 'Onore cavalleresco', 'Canzoni di gesta', 'Tornei'],
+frasi: ['I cavalieri erano guerrieri a cavallo, i soli che potevano permettersi cavallo e armi.', 'Si diventava cavalieri passando da paggio a scudiero, fino alla cerimonia dell’addobbamento.', 'Spesso erano violenti; la Chiesa impose la Pace e la Tregua di Dio e l’ideale di onore, lealtà e protezione dei deboli.', 'Nei tornei i cavalieri si allenavano e guadagnavano.'],
+vocab: [
+['I cavalieri', [['Cavaliere', 'Guerriero che combatte a cavallo.'], ['Nucleo', 'La parte centrale e più importante.'], ['Equipaggiamento', 'Tutto quello che serve: armi, armatura, cavallo.'], ['Posticipare', 'Spostare più avanti nel tempo.'], ['Foraggiare', 'Dare da mangiare agli animali.'], ['Nobiltà', 'L’insieme delle famiglie nobili.'], ['Casta chiusa', 'Gruppo in cui si entra solo per nascita.'], ['Titolo ereditario', 'Un titolo che passa dai genitori ai figli.']]],
+['Da paggio a cavaliere', [['Paggio', 'Bambino nobile al servizio di un signore.'], ['Adolescenza', 'L’età tra bambino e adulto, circa 12-18 anni.'], ['Scudiero', 'Ragazzo che accompagna il cavaliere e porta le sue armi.'], ['Battuta di caccia', 'Una giornata di caccia.'], ['Addobbamento', 'Cerimonia in cui un giovane diventa cavaliere.'], ['Veglia', 'Restare svegli di notte, per esempio a pregare.'], ['Armi benedette', 'Armi su cui il prete ha dato la benedizione.'], ['Elmo', 'Il casco di metallo del guerriero.'], ['Maglia di ferro', 'Veste fatta di tanti anellini di ferro, per proteggersi.'], ['Speroni', 'Punte sui talloni per spronare il cavallo.']]],
+['La realtà', [['Brigante', 'Ladro armato che assale le persone.'], ['Opprimere', 'Trattare male, schiacciare chi è più debole.'], ['Indifeso', 'Che non può difendersi.'], ['Figlio cadetto', 'Figlio nato dopo il primo, che non eredita.'], ['Primogenito', 'Il primo figlio, che eredita il patrimonio.'], ['Patrimonio', 'Tutti i beni di una famiglia.'], ['Irriconoscibile', 'Che non si riesce a riconoscere.'], ['Stemma', 'Disegno con i colori e i simboli di una famiglia.'], ['Araldica', 'L’arte degli stemmi di famiglia.'], ['Motto', 'Breve frase che esprime un ideale.']]],
+['La Chiesa e i tornei', [['Dilagante', 'Che si allarga dappertutto.'], ['Pace di Dio', 'Regola della Chiesa: vietato combattere contro i disarmati.'], ['Tregua di Dio', 'Regola della Chiesa: vietato combattere in certi giorni e periodi.'], ['Difensore della fede', 'Chi protegge la religione cristiana.'], ['Ideale cavalleresco', 'Il modello del buon cavaliere: onore, lealtà, aiuto ai deboli.'], ['Lealtà', 'Essere fedeli e onesti.'], ['Canzoni di gesta', 'Poemi che raccontano le imprese dei cavalieri.'], ['Poema epico', 'Lungo racconto in versi di eroi e battaglie.'], ['Devozione', 'Grande fede e amore per Dio.'], ['Torneo', 'Gara tra cavalieri per mostrare forza e abilità.'], ['Bellico', 'Che riguarda la guerra.']]]
+],
+fey: [
+['Perché solo pochi potevano essere cavalieri ai tempi di Carlo Magno?', 'Cavallo e armi costavano moltissimo: solo i ricchi potevano permetterseli.'],
+['Perché le guerre iniziavano a maggio?', 'A maggio l’erba era alta e c’era cibo per i cavalli.'],
+['Quali erano le tappe per diventare cavaliere? Cosa succedeva nell’addobbamento?', 'Paggio, scudiero, addobbamento tra 15 e 18 anni: notte di preghiera, armi benedette, colpo simbolico sulla spalla o guancia.'],
+['Che differenza c’era tra primogenito e cadetto? Perché i cadetti diventavano spesso briganti?', 'Il primogenito ereditava; il cadetto no, quindi doveva servire un signore o darsi al brigantaggio.'],
+['Perché nacque l’araldica e a cosa serviva?', 'In armatura i cavalieri non si riconoscevano: stemmi, colori e motto servivano a distinguersi e a mostrare la famiglia.'],
+['Che cosa fece la Chiesa contro la violenza dei cavalieri? Quali ideali voleva insegnare?', 'Pace di Dio e Tregua di Dio; ideale del difensore della fede: onore, lealtà, protezione dei deboli.']
+],
+quiz: [
+['Perché i cavalieri erano pochi ai tempi di Carlo Magno?', ['Cavallo e armi costavano moltissimo', 'Non piaceva a nessuno', 'Era vietato'], 0, 'Solo i ricchi potevano permetterselo.'],
+['Perché le guerre iniziavano a maggio?', ['Faceva caldo', 'C’era erba alta per i cavalli', 'Era il mese della Chiesa'], 1, 'Il cavallo era fondamentale.'],
+['Qual è l’ordine giusto?', ['Scudiero, paggio, cavaliere', 'Paggio, scudiero, cavaliere', 'Cavaliere, paggio, scudiero'], 1, 'Prima paggio da bambino, poi scudiero da ragazzo.'],
+['A che età avveniva l’addobbamento?', ['Tra i 5 e gli 8 anni', 'Tra i 15 e i 18 anni', 'A 40 anni'], 1, 'Dopo una notte di preghiera.'],
+['Chi era il figlio cadetto?', ['Il primo figlio', 'Un figlio nato dopo il primo, senza eredità', 'Il figlio del re'], 1, 'Doveva cercarsi un signore da servire.'],
+['A che cosa servivano gli stemmi?', ['A riconoscersi in battaglia', 'A pagare le tasse', 'A decorare la cucina'], 0, 'Con l’armatura i cavalieri erano irriconoscibili.'],
+['Che cosa vietava la Pace di Dio?', ['Combattere contro i disarmati', 'Mangiare carne', 'Costruire castelli'], 0, 'La Tregua di Dio vietava di combattere in certi giorni.'],
+['Che cos’erano i tornei?', ['Solo feste con musica', 'Gare di abilità e forza, allenamento e guadagno', 'Tasse del signore'], 1, 'Non erano solo spettacoli.']
+],
+order: [['La carriera del cavaliere', ['Paggio: da bambino al castello di un signore', 'Scudiero: da ragazzo porta le armi del cavaliere', 'Notte di preghiera', 'Riceve le armi benedette e il colpo simbolico', 'È un cavaliere!']]]
+}
+];
+
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const KEY = 'feudale-v1';
+let S = { vocab: {}, fey: {}, quiz: {} };
+try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const vTotal = c => c.vocab.reduce((n, s) => n + s[1].length, 0);
+const allWords = (filter) => CH.filter(c => !filter || filter === 'all' || c.id === filter).flatMap(c => c.vocab.flatMap(s => s[1].map(([w, m]) => ({ w, m, c: c.id }))));
+
+/* tabs */
+const TABS = [['home', 'Inizio'], ...CH.map(c => [c.id, `Cap. ${c.n}`]), ['giochi', 'Giochi']];
+$('#tabs').innerHTML = TABS.map(([id, t]) => `<a class="tab" href="#${id}" data-id="${id}">${t}</a>`).join('');
+let sub = 'riassunto';
+
+function route() {
+  const h = (location.hash || '#home').slice(1);
+  const id = TABS.some(t => t[0] === h) ? h : 'home';
+  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-current', t.dataset.id === id ? 'page' : 'false'));
+  const ch = CH.find(c => c.id === id);
+  document.documentElement.style.setProperty('--c', ch ? ch.c : '#2a5fd0');
+  if (id === 'home') home(); else if (id === 'giochi') games(); else chapter(ch);
+  window.scrollTo(0, 0);
+}
+addEventListener('hashchange', () => { sub = 'riassunto'; route(); });
+
+/* home */
+function home() {
+  app.innerHTML = `<h1>Il mutamento feudale</h1>
+  <p class="lead">Il quaderno di studio della dispensa, in 4 capitoli. In ognuno trovi il riassunto semplice, il vocabolario, le domande "spiegalo tu" e il quiz. Alla fine ci sono i giochi.</p>
+  <div class="home">${CH.map(c => {
+    const vn = (S.vocab[c.id] || []).length, vt = vTotal(c), q = S.quiz[c.id];
+    return `<a class="ccard" href="#${c.id}" style="--c:${c.c}"><span class="n">Capitolo ${c.n}</span><h3>${c.title}</h3><p>${c.sub}</p>
+    <div class="bar"><i style="width:${vn / vt * 100}%"></i></div><small>${vn} parole scoperte su ${vt}${q != null ? ` · quiz: ${q} su ${c.quiz.length}` : ''}</small></a>`;
+  }).join('')}
+  <a class="ccard" href="#giochi" style="--c:#f5b301"><span class="n">Alla fine</span><h3>Giochi e quiz</h3><p>Abbina le parole, memory, indovina la parola, metti in ordine e il quiz finale.</p></a></div>
+  <h2>Come si studia</h2>
+  <ol class="sec" style="border:0"><li>Leggi il <b>riassunto</b> di un capitolo, una parte alla volta.</li><li>Nel <b>vocabolario</b> tocca solo le parole che non conosci.</li><li>In <b>Spiegalo tu</b> rispondi a voce, con parole tue. Se ti blocchi, apri l'aiuto.</li><li>Fai il <b>quiz</b> del capitolo, poi i <b>giochi</b>.</li></ol>
+  <p class="note">I progressi restano salvati su questo dispositivo.</p>`;
+}
+
+/* chapter */
+function chapter(c) {
+  const tabs = [['riassunto', 'Riassunto'], ['vocabolario', 'Vocabolario'], ['spiega', 'Spiegalo tu'], ['quiz', 'Quiz']];
+  app.innerHTML = `<div class="pic">${c.pic}</div>
+  <h1>${c.n}. ${c.title}</h1><p class="lead">${c.sub}</p>
+  <div class="subtabs" role="group" aria-label="Parti del capitolo">${tabs.map(([k, t]) => `<button type="button" class="st" data-k="${k}" aria-pressed="${k === sub}">${t}</button>`).join('')}</div>
+  <div id="body"></div>`;
+  app.querySelector('.subtabs').addEventListener('click', e => {
+    const b = e.target.closest('.st'); if (!b) return;
+    sub = b.dataset.k;
+    app.querySelectorAll('.st').forEach(x => x.setAttribute('aria-pressed', x === b));
+    renderSub(c);
+    const top = app.querySelector('.subtabs').offsetTop - 110;
+    if (scrollY > top) scrollTo(0, top);
+  });
+  renderSub(c);
+}
+function renderSub(c) {
+  const old = $('#body'), body = old.cloneNode(false);
+  old.replaceWith(body);
+  if (sub === 'riassunto') {
+    body.innerHTML = `${c.anim ? `<p style="margin-top:14px"><a class="link" href="${ANIM}">Guarda l'animazione del capitolo</a></p>` : ''}
+    ${c.sections.map(([h, html, simple], i) => `<div class="sec"><h2>${i + 1}. ${h}</h2>${html}<p class="simple"><b>In parole semplici</b>${simple}</p></div>`).join('')}
+    <div class="sec"><h2>Parole chiave in fila</h2><div class="chips">${c.keywords.map((k, i) => `<span class="chip">${k}</span>${i < c.keywords.length - 1 ? '<span class="arr" aria-hidden="true">→</span>' : ''}`).join('')}</div>
+    <h2>Frasi da ricordare</h2><ol class="frasi">${c.frasi.map(f => `<li>${f}</li>`).join('')}</ol>
+    <p class="row" style="margin-top:16px"><button type="button" class="btn pri" data-go="vocabolario">Vai al vocabolario</button></p></div>`;
+  } else if (sub === 'vocabolario') {
+    const open = new Set(S.vocab[c.id] || []), vt = vTotal(c);
+    body.innerHTML = `<p style="margin-top:12px">Tocca solo le parole che <b>non conosci</b>. Poi usale in una frase tua. Una parte alla volta: non serve impararle tutte insieme.</p>
+    <div><b id="vn">${open.size}</b> parole scoperte su ${vt}</div><div class="bar"><i id="vb" style="width:${open.size / vt * 100}%"></i></div>
+    ${c.vocab.map(([t, ws]) => `<h3>${t}</h3><div class="vgrid">${ws.map(([w, m]) => `<button type="button" class="vc${open.has(w) ? ' open' : ''}" data-w="${w}" aria-expanded="${open.has(w)}"><span class="word">${w}</span><span class="mean">${m}</span><span class="hint">Tocca per scoprire</span></button>`).join('')}</div>`).join('')}
+    <p class="row" style="margin-top:16px"><button type="button" class="btn" id="vr">Copri di nuovo tutte</button><button type="button" class="btn pri" data-go="spiega">Ora spiegalo tu</button></p>`;
+    const sync = () => { S.vocab[c.id] = [...open]; save(); $('#vn').textContent = open.size; $('#vb').style.width = open.size / vt * 100 + '%'; };
+    body.addEventListener('click', e => {
+      const b = e.target.closest('.vc'); if (!b) return;
+      const w = b.dataset.w; open.has(w) ? open.delete(w) : open.add(w);
+      b.classList.toggle('open', open.has(w)); b.setAttribute('aria-expanded', open.has(w)); sync();
+    });
+    $('#vr').addEventListener('click', () => { open.clear(); body.querySelectorAll('.vc').forEach(b => { b.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); }); sync(); });
+  } else if (sub === 'spiega') {
+    const done = new Set(S.fey[c.id] || []);
+    body.innerHTML = `<p style="margin-top:12px">Rispondi <b>a voce</b>, con parole tue, come se lo spiegassi a un amico. Se ti blocchi, apri l'aiuto e poi riprova senza guardare. Quando ci riesci, premi "Ce l'ho fatta".</p>
+    ${c.fey.map(([q, h], i) => `<div class="fq${done.has(i) ? ' done' : ''}" data-i="${i}"><p>${i + 1}. ${q}</p><div class="row"><button type="button" class="btn hb">Mostra un aiuto</button><button type="button" class="btn ok">Ce l'ho fatta</button></div><div class="help">${h}</div></div>`).join('')}
+    <p class="row"><button type="button" class="btn pri" data-go="quiz">Vai al quiz</button></p>`;
+    body.addEventListener('click', e => {
+      const f = e.target.closest('.fq'); if (!f) return;
+      if (e.target.closest('.hb')) { f.classList.toggle('show'); e.target.textContent = f.classList.contains('show') ? 'Nascondi l’aiuto' : 'Mostra un aiuto'; }
+      if (e.target.closest('.ok')) { const i = +f.dataset.i; f.classList.toggle('done'); f.classList.contains('done') ? done.add(i) : done.delete(i); S.fey[c.id] = [...done]; save(); }
+    });
+  } else {
+    body.innerHTML = '<div id="qz" style="margin-top:14px"></div>';
+    quiz($('#qz'), c.quiz, c.id);
+  }
+  body.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => app.querySelector(`.st[data-k="${b.dataset.go}"]`).click()));
+}
+
+/* quiz */
+function quiz(box, Q, saveId) {
+  let i = 0, score = 0, done = false;
+  const order = Q.map(q => ({ q: q[0], opts: shuffle(q[1].map((o, k) => ({ o, ok: k === q[2] }))), ex: q[3] }));
+  const render = () => {
+    if (i >= order.length) {
+      if (saveId) { S.quiz[saveId] = Math.max(S.quiz[saveId] || 0, score); save(); }
+      const r = score / order.length;
+      box.innerHTML = `<div class="qcard"><div class="qq">Hai fatto ${score} su ${order.length}!</div><p>${r === 1 ? 'Perfetto, sei un vero esperto!' : r >= .7 ? 'Molto bene! Rileggi le parti delle risposte sbagliate.' : 'Rileggi il riassunto e riprova: ce la fai.'}</p><button class="btn pri" type="button">Ricomincia</button></div>`;
+      box.querySelector('button').addEventListener('click', () => quiz(box, Q, saveId));
+      return;
+    }
+    const it = order[i]; done = false;
+    box.innerHTML = `<div class="qcard"><div class="qn">Domanda ${i + 1} di ${order.length}</div><div class="qq">${it.q}</div>${it.opts.map((o, k) => `<button type="button" class="opt" data-k="${k}">${o.o}</button>`).join('')}<div class="fb" aria-live="polite"></div><button class="btn pri nx" type="button" hidden>${i < order.length - 1 ? 'Prossima domanda' : 'Vedi il risultato'}</button></div>`;
+    box.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
+      if (done) return; done = true;
+      const ok = it.opts[+b.dataset.k].ok; if (ok) score++;
+      box.querySelectorAll('.opt').forEach(x => { if (it.opts[+x.dataset.k].ok) x.classList.add('ok'); });
+      if (!ok) b.classList.add('no');
+      box.querySelector('.fb').textContent = (ok ? 'Giusto! ' : 'Non proprio. ') + it.ex;
+      const n = box.querySelector('.nx'); n.hidden = false; n.focus();
+      n.addEventListener('click', () => { i++; render(); });
+    }));
+  };
+  render();
+}
+
+/* games */
+let gSel = 'abbina', gFilt = 'all';
+function games() {
+  const G = [['abbina', 'Abbina le parole', 'Collega ogni parola al suo significato.'], ['memory', 'Memory', 'Trova le coppie parola e significato.'], ['indovina', 'Indovina la parola', 'Leggi il significato e trova la parola, lettera per lettera.'], ['ordine', 'Metti in ordine', 'Rimetti in fila i passaggi della storia.'], ['finale', 'Quiz finale', '15 domande da tutti i capitoli.']];
+  app.innerHTML = `<h1>Giochi</h1><p class="lead">Scegli un gioco e un capitolo. Ogni volta le parole cambiano!</p>
+  <div class="ggrid" role="group" aria-label="Giochi">${G.map(([k, t, d]) => `<button type="button" class="gcard" data-g="${k}" aria-pressed="${k === gSel}">${t}<span>${d}</span></button>`).join('')}</div>
+  <div class="filt" role="group" aria-label="Capitolo">${[['all', 'Tutti i capitoli'], ...CH.map(c => [c.id, `Cap. ${c.n}`])].map(([k, t]) => `<button type="button" class="st" data-f="${k}" aria-pressed="${k === gFilt}">${t}</button>`).join('')}</div>
+  <div class="stage" id="stage"></div>`;
+  app.querySelector('.ggrid').addEventListener('click', e => { const b = e.target.closest('.gcard'); if (!b) return; gSel = b.dataset.g; app.querySelectorAll('.gcard').forEach(x => x.setAttribute('aria-pressed', x === b)); play(); });
+  app.querySelector('.filt').addEventListener('click', e => { const b = e.target.closest('.st'); if (!b) return; gFilt = b.dataset.f; app.querySelectorAll('.filt .st').forEach(x => x.setAttribute('aria-pressed', x === b)); play(); });
+  play();
+}
+function play() {
+  const st = $('#stage');
+  app.querySelector('.filt').style.display = gSel === 'finale' ? 'none' : '';
+  ({ abbina, memory, indovina, ordine, finale })[gSel](st);
+}
+
+function abbina(st) {
+  let pool = shuffle(allWords(gFilt)).slice(0, 5), sel = null, found = 0, err = 0;
+  const means = shuffle(pool);
+  st.innerHTML = `<h2>Abbina le parole</h2><p>Tocca una parola, poi il suo significato.</p><div class="score" aria-live="polite" id="sc">Trovate: 0 su 5</div>
+  <div class="match"><div class="col">${pool.map((p, i) => `<button type="button" class="tile" data-w="${i}">${p.w}</button>`).join('')}</div>
+  <div class="col">${means.map(p => `<button type="button" class="tile m" data-m="${pool.indexOf(p)}">${p.m}</button>`).join('')}</div></div>
+  <p class="row" style="margin-top:14px"><button type="button" class="btn pri" id="again">Nuove parole</button></p>`;
+  st.querySelector('#again').addEventListener('click', () => abbina(st));
+  st.querySelector('.match').addEventListener('click', e => {
+    const t = e.target.closest('.tile'); if (!t || t.classList.contains('ok')) return;
+    if (t.dataset.w != null) { st.querySelectorAll('[data-w]').forEach(x => x.classList.remove('sel')); t.classList.add('sel'); sel = t; return; }
+    if (!sel) { t.classList.remove('no'); void t.offsetWidth; t.classList.add('no'); return; }
+    if (t.dataset.m === sel.dataset.w) { t.classList.add('ok'); sel.classList.remove('sel'); sel.classList.add('ok'); sel = null; found++; }
+    else { err++; [t, sel].forEach(x => { x.classList.remove('no'); void x.offsetWidth; x.classList.add('no'); }); }
+    st.querySelector('#sc').textContent = found === 5 ? `Bravo! Tutte giuste${err ? `, con ${err} errori` : ' senza errori'}!` : `Trovate: ${found} su 5`;
+  });
+}
+
+function memory(st) {
+  const pool = shuffle(allWords(gFilt)).slice(0, 6);
+  const cards = shuffle(pool.flatMap((p, i) => [{ i, t: p.w, m: false }, { i, t: p.m, m: true }]));
+  let up = [], pairs = 0, moves = 0, busy = false;
+  st.innerHTML = `<h2>Memory</h2><p>Gira due carte: trova la parola e il suo significato.</p><div class="score" id="sc" aria-live="polite">Mosse: 0 · Coppie: 0 su 6</div>
+  <div class="mem">${cards.map((c, k) => `<button type="button" class="mc" data-k="${k}" aria-label="Carta coperta"><span class="b">?</span><span class="f${c.m ? ' m' : ''}">${c.t}</span></button>`).join('')}</div>
+  <p class="row" style="margin-top:14px"><button type="button" class="btn pri" id="again">Nuova partita</button></p>`;
+  st.querySelector('#again').addEventListener('click', () => memory(st));
+  st.querySelector('.mem').addEventListener('click', e => {
+    const b = e.target.closest('.mc'); if (!b || busy || b.classList.contains('up') || b.classList.contains('done')) return;
+    b.classList.add('up'); b.setAttribute('aria-label', cards[+b.dataset.k].t); up.push(b);
+    if (up.length < 2) return;
+    moves++;
+    const [a, c] = up.map(x => cards[+x.dataset.k]);
+    if (a.i === c.i) { up.forEach(x => { x.classList.remove('up'); x.classList.add('done'); }); up = []; pairs++; }
+    else { busy = true; setTimeout(() => { up.forEach(x => { x.classList.remove('up'); x.setAttribute('aria-label', 'Carta coperta'); }); up = []; busy = false; }, 1300); }
+    st.querySelector('#sc').textContent = pairs === 6 ? `Fantastico! Tutte le coppie in ${moves} mosse.` : `Mosse: ${moves} · Coppie: ${pairs} su 6`;
+  });
+}
+
+function indovina(st) {
+  const norm = ch => ch.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
+  const words = allWords(gFilt).filter(p => /^[A-Za-zÀ-ÿ' ]+$/.test(p.w) && p.w.length <= 20);
+  const p = words[Math.floor(Math.random() * words.length)];
+  const word = p.w.toUpperCase();
+  const letters = new Set([...word].filter(ch => /[A-ZÀ-Ý]/.test(ch)).map(norm));
+  const got = new Set(); let lives = 6, over = false;
+  const ab = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+  const draw = () => {
+    const win = [...letters].every(l => got.has(l));
+    if (win || lives === 0) over = true;
+    st.querySelector('.slots').innerHTML = [...word].map(ch => ch === ' ' ? '<span class="sp"></span>' : ch === "'" ? '<span>’</span>' : `<span>${got.has(norm(ch)) || over ? ch : ''}</span>`).join('');
+    st.querySelector('.lives').innerHTML = 'Scudi: ' + Array.from({ length: 6 }, (_, k) => `<i class="${k < lives ? '' : 'off'}"></i>`).join('');
+    st.querySelector('#msg').textContent = win ? 'Bravo, l’hai indovinata!' : lives === 0 ? `Peccato! La parola era: ${p.w}` : '';
+    st.querySelectorAll('.key').forEach(k => { if (over) k.disabled = true; });
+  };
+  st.innerHTML = `<div class="hang"><h2>Indovina la parola</h2><p>Leggi il significato e trova la parola. Hai 6 scudi: ogni lettera sbagliata ne perdi uno.</p>
+  <div class="defn">${p.m}</div><div class="slots" aria-live="polite"></div><div class="lives"></div><div class="score" id="msg" aria-live="polite"></div>
+  <div class="keys">${ab.map(l => `<button type="button" class="key" data-l="${l}">${l}</button>`).join('')}</div>
+  <p class="row" style="margin-top:14px"><button type="button" class="btn pri" id="again">Nuova parola</button></p></div>`;
+  st.querySelector('#again').addEventListener('click', () => indovina(st));
+  st.querySelector('.keys').addEventListener('click', e => {
+    const k = e.target.closest('.key'); if (!k || k.disabled || over) return;
+    k.disabled = true; const l = k.dataset.l;
+    if (letters.has(l)) { got.add(l); k.classList.add('hit'); } else lives--;
+    draw();
+  });
+  draw();
+}
+
+function ordine(st) {
+  const list = CH.filter(c => gFilt === 'all' || c.id === gFilt).flatMap(c => c.order.map(o => ({ t: o[0], steps: o[1], n: c.n })));
+  const g = list[Math.floor(Math.random() * list.length)];
+  let next = 0, err = 0;
+  const mixed = shuffle(g.steps.map((s, i) => ({ s, i })));
+  st.innerHTML = `<h2>Metti in ordine</h2><p><b>${g.t}</b> (Cap. ${g.n}). Tocca i passaggi nell'ordine giusto, dal primo all'ultimo.</p>
+  <div class="ans" id="ans"></div><div class="ord">${mixed.map(m => `<button type="button" class="tile m" data-i="${m.i}">${m.s}</button>`).join('')}</div>
+  <div class="score" id="sc" aria-live="polite"></div>
+  <p class="row" style="margin-top:14px"><button type="button" class="btn pri" id="again">Un’altra sequenza</button></p>`;
+  st.querySelector('#again').addEventListener('click', () => ordine(st));
+  st.querySelector('.ord').addEventListener('click', e => {
+    const t = e.target.closest('.tile'); if (!t) return;
+    if (+t.dataset.i === next) {
+      const d = document.createElement('div'); d.textContent = t.textContent; st.querySelector('#ans').appendChild(d); t.remove(); next++;
+      if (next === g.steps.length) st.querySelector('#sc').textContent = err ? `Finito, con ${err} errori. Riprova per farlo perfetto!` : 'Perfetto, tutto in ordine al primo colpo!';
+    } else { err++; t.classList.remove('no'); void t.offsetWidth; t.classList.add('no'); st.querySelector('#sc').textContent = 'Non è questo il prossimo passaggio. Riprova!'; }
+  });
+}
+
+function finale(st) {
+  const Q = shuffle(CH.flatMap(c => c.quiz)).slice(0, 15);
+  st.innerHTML = '<h2>Quiz finale</h2><p>15 domande prese a caso da tutti i capitoli.</p><div id="qz"></div>';
+  quiz(st.querySelector('#qz'), Q, 'finale');
+}
+
+route();
+
+}
+</script>
+</body>
+</html>
