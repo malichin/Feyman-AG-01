@@ -134,6 +134,25 @@ p{margin:0 0 12px;max-width:68ch}
 .note{font-size:15px;color:var(--mute)}
 @media(max-width:600px){.subtabs{top:96px}body{font-size:17px}.ggrid{grid-template-columns:repeat(2,minmax(0,1fr))}.gcard{min-height:64px;font-size:18px;padding:12px}.gcard span{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.vt{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.fc{perspective:1200px;max-width:700px;margin:12px 0}
+.fci{display:grid;min-height:300px;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fci{transform:rotateY(180deg)}
+.fcs{grid-area:1/1;backface-visibility:hidden;border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:12px;background:var(--card);border-top:10px solid var(--k,var(--c));}
+.fcs.b{transform:rotateY(180deg)}
+.fcs .qn{font:700 15px "Baloo 2",sans-serif;color:var(--mute)}
+.fcs .q{font:700 clamp(20px,3vw,26px)/1.25 "Baloo 2",sans-serif}
+.fcs .a{font-size:18px;line-height:1.45}
+.fcs .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.fcs .chips .chip{font-size:15px;white-space:normal}
+.tip{color:var(--mute);font-size:16px}
+.btn.ok2{background:var(--ok);color:#fff}.btn.no2{background:var(--red);color:#fff}
+.vl details{background:var(--card);border-radius:14px;margin:8px 0;padding:10px 14px;border-left:8px solid var(--k)}
+.vl summary{font-weight:700;cursor:pointer;min-height:32px}
+.vl details p{margin:8px 0 0}
+.vl .ko{color:var(--red);font-weight:700}
+@media(prefers-reduced-motion:reduce){.fci{transition:none}}
+#giudica[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -519,7 +538,7 @@ const vTotal = c => c.vocab.reduce((n, s) => n + s[1].length, 0);
 const allWords = (filter) => CH.filter(c => !filter || filter === 'all' || c.id === filter).flatMap(c => c.vocab.flatMap(s => s[1].map(([w, m]) => ({ w, m, c: c.id }))));
 
 /* tabs */
-const TABS = [['home', 'Inizio'], ...CH.map(c => [c.id, `Cap. ${c.n}`]), ['giochi', 'Giochi']];
+const TABS = [['home', 'Inizio'], ...CH.map(c => [c.id, `Cap. ${c.n}`]), ['giochi', 'Giochi'], ['verifica', 'Verifica']];
 $('#tabs').innerHTML = TABS.map(([id, t]) => `<a class="tab" href="#${id}" data-id="${id}">${t}</a>`).join('');
 let sub = 'riassunto';
 
@@ -529,7 +548,7 @@ function route() {
   document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-current', t.dataset.id === id ? 'page' : 'false'));
   const ch = CH.find(c => c.id === id);
   document.documentElement.style.setProperty('--c', ch ? ch.c : '#2a5fd0');
-  if (id === 'home') home(); else if (id === 'giochi') games(); else chapter(ch);
+  if (id === 'home') home(); else if (id === 'giochi') games(); else if (id === 'verifica') verifica(); else chapter(ch);
   window.scrollTo(0, 0);
 }
 addEventListener('hashchange', () => { sub = 'riassunto'; route(); });
@@ -543,9 +562,10 @@ function home() {
     return `<a class="ccard" href="#${c.id}" style="--c:${c.c}"><span class="n">Capitolo ${c.n}</span><h3>${c.title}</h3><p>${c.sub}</p>
     <div class="bar"><i style="width:${vn / vt * 100}%"></i></div><small>${vn} parole scoperte su ${vt}${q != null ? ` · quiz: ${q} su ${c.quiz.length}` : ''}</small></a>`;
   }).join('')}
-  <a class="ccard" href="#giochi" style="--c:#f5b301"><span class="n">Alla fine</span><h3>Giochi e quiz</h3><p>Abbina le parole, memory, indovina la parola, metti in ordine e il quiz finale.</p></a></div>
+  <a class="ccard" href="#giochi" style="--c:#f5b301"><span class="n">Alla fine</span><h3>Giochi e quiz</h3><p>Abbina le parole, memory, indovina la parola, metti in ordine e il quiz finale.</p></a>
+  <a class="ccard" href="#verifica" style="--c:#1f9d55"><span class="n">Prima della verifica</span><h3>Verifica con le flash card</h3><p>33 domande come quelle del maestro, con le risposte da controllare.</p></a></div>
   <h2>Come si studia</h2>
-  <ol class="sec" style="border:0"><li>Leggi il <b>riassunto</b> di un capitolo, una parte alla volta.</li><li>Nel <b>vocabolario</b> tocca solo le parole che non conosci.</li><li>In <b>Spiegalo tu</b> rispondi a voce, con parole tue. Se ti blocchi, apri l'aiuto.</li><li>Fai il <b>quiz</b> del capitolo, poi i <b>giochi</b>.</li></ol>
+  <ol class="sec" style="border:0"><li>Leggi il <b>riassunto</b> di un capitolo, una parte alla volta.</li><li>Nel <b>vocabolario</b> tocca solo le parole che non conosci.</li><li>In <b>Spiegalo tu</b> rispondi a voce, con parole tue. Se ti blocchi, apri l'aiuto.</li><li>Fai il <b>quiz</b> del capitolo, poi i <b>giochi</b>.</li><li>Alla fine prova la <b>verifica</b> con le flash card.</li></ol>
   <p class="note">I progressi restano salvati su questo dispositivo.</p>`;
 }
 
@@ -741,6 +761,50 @@ function finale(st) {
   const Q = shuffle(CH.flatMap(c => c.quiz)).slice(0, 15);
   st.innerHTML = '<h2>Quiz finale</h2><p>15 domande prese a caso da tutti i capitoli.</p><div id="qz"></div>';
   quiz(st.querySelector('#qz'), Q, 'finale');
+}
+
+/* verifica */
+const VER = [["cap1", "Quali due grandi problemi colpiscono l’Europa tra il IX e il X secolo?", "L’impero si sfalda: l’imperatore diventa debole e i poteri locali più forti. E arrivano le invasioni: Saraceni da sud, Ungari da est, Vichinghi da nord. L’imperatore non riesce a difendere il territorio.", ["impero debole", "invasioni", "Saraceni, Ungari, Vichinghi"]], ["cap1", "Come nasce la signoria di banno?", "I nobili e i proprietari più ricchi fortificano le loro aziende agricole e costruiscono castelli. Con la forza diventano padroni del territorio e delle persone che ci vivono.", ["castelli", "forza", "territorio e persone"]], ["cap1", "Che cos’era il banno? Su chi valeva?", "Era il potere di costringere, giudicare e punire. Valeva su tutti: schiavi o liberi, proprietari o no. Così tutti diventavano uguali davanti al signore e l’idea di “schiavo” sparisce piano piano.", ["costringere", "giudicare", "punire", "tutti uguali"]], ["cap1", "Che cos’era la taglia e perché era così odiata?", "Era una tassa che il signore faceva pagare quando voleva e quanto voleva. Era odiata perché nessuno sapeva in anticipo quando e quanto avrebbe dovuto pagare.", ["tassa", "quando e quanto voleva"]], ["cap1", "Che cos’era la manomorta?", "Se un contadino moriva senza figli maschi, i suoi beni andavano al signore.", ["senza figli maschi", "beni al signore"]], ["cap1", "Che cosa erano i monopoli del signore? Fai degli esempi.", "Solo il signore poteva avere forni, mulini e frantoi: chi li voleva usare doveva pagare. Anche il vino si poteva vendere solo dopo che il signore aveva venduto il suo.", ["forni, mulini, frantoi", "pagare", "vino"]], ["cap1", "Chi riusciva a non finire sotto il potere del signore?", "Solo i contadini più ricchi: diventavano suoi vassalli e cavalieri.", ["contadini ricchi", "vassalli", "cavalieri"]], ["cap1", "Che cosa sono le carte di franchigia? Come finisce la signoria in Italia?", "Documenti scritti con diritti e garanzie che limitano l’arbitrio del signore. Restano senza protezione solo i più poveri, che non potevano pagarle. In Italia, alla fine, i Comuni prendono il potere sul contado e mandano via i signori.", ["diritti scritti", "arbitrio", "poveri", "Comuni"]], ["cap2", "Che cos’è il vassallaggio? Quando si sviluppa il feudalesimo?", "Un rapporto personale di fedeltà: il signore dà una terra, il vassallo promette fedeltà e aiuto. Con Carlo Magno riguardava poche persone; il feudalesimo si sviluppa tra l’XI e il XII secolo.", ["fedeltà", "terra", "XI–XII secolo"]], ["cap2", "Che differenza c’è tra il beneficio di prima e il feudo ereditario?", "All’inizio il beneficio si poteva riprendere in qualsiasi momento. Con la disgregazione dell’Impero i vassalli lo considerarono una loro proprietà e lo lasciarono ai figli.", ["revocabile", "proprietà", "ai figli"]], ["cap2", "Che cosa stabilisce il Capitolare di Quierzy dell’877?", "L’imperatore concede che i feudi maggiori passino ai figli. Dopo succede lo stesso anche per i vassalli minori.", ["877", "feudi maggiori", "ereditari"]], ["cap2", "Che differenza c’è tra diritto teorico e diritto pratico sul feudo?", "Il signore ha il diritto teorico: è padrone sulla carta. Il vassallo ha il diritto pratico: è padrone nei fatti, perché vive sulla terra e la usa.", ["signore: sulla carta", "vassallo: nei fatti"]], ["cap2", "Racconta la cerimonia di investitura e spiega i tre gesti.", "La prova: il signore appoggia la spada sulla spalla del vassallo inginocchiato (sa resistere ai colpi e si fida, disarmato). L’omaggio: giura fedeltà sulle Sacre Scritture e mette le mani in quelle del signore. Il bacio: il vassallo si alza al suo livello e il bacio suggella il patto reciproco.", ["prova", "omaggio", "bacio"]], ["cap2", "Quali erano gli obblighi del vassallo e quali i suoi privilegi?", "Doveva dare aiuto militare, che era costoso: lasciava le sue terre e portava soldati. In cambio, oltre al feudo, poteva portare le armi per l’ordine pubblico, riscuotere le tasse e amministrare la giustizia.", ["aiuto militare", "armi", "tasse", "giustizia"]], ["cap2", "Che cosa cambia dal XVI secolo?", "Basta non fare danno al signore. Il feudo diventa quasi come comprare un terreno.", ["XVI secolo", "non arrecare danno"]], ["cap2", "Chi era Ottone I e perché scelse i vescovi-conti?", "Nel 962 fece rinascere l’impero: il Sacro Romano Impero della Nazione Germanica, durato fino al 1806. Diede i feudi ai vescovi-conti perché non avevano figli legittimi: alla loro morte il feudo tornava all’imperatore. Così limitava il potere dei feudatari.", ["962", "1806", "vescovi-conti", "niente figli"]], ["cap3", "Che cos’è l’incastellamento?", "I signori fortificano i loro territori e la gente dei villaggi va a vivere vicino alla casa del signore per essere protetta.", ["fortificare", "gente vicino al castello"]], ["cap3", "Com’erano fatti i primi castelli? Perché non erano sicuri?", "Erano una torre di legno su una collina, con palizzate e un fossato con il ponte levatoio. Non erano sicuri perché il legno brucia facilmente e si distrugge.", ["torre di legno", "palizzata", "fossato", "brucia"]], ["cap3", "Che cos’è il mastio e perché era più sicuro?", "Una torre di pietra (fine del X secolo). Le mura spesse non bruciavano e resistevano alle catapulte. L’ingresso era in alto, con una ripida scala esterna facile da difendere, e le finestre erano piccole.", ["pietra", "non brucia", "ingresso in alto"]], ["cap3", "Che cosa c’era dentro il mastio?", "Ogni piano era una grande stanza. C’erano la sala per udienze, pranzo e soggiorno; la terrazza con la vedetta; cucina e cantina; la sala della guardia e dei servi (letti non individuali); la camera del signore; il caminetto.", ["sala", "vedetta", "cucina e cantina", "camera del signore"]], ["cap3", "Elenca le parti principali di un castello complesso.", "Mastio e torrioni; mura con merli e cammino di ronda; fossato, ponte levatoio e saracinesca; feritoie; bassa corte e alta corte; pozzo e bandiera.", ["merli", "cammino di ronda", "saracinesca", "feritoie", "alta e bassa corte"]], ["cap3", "Che cosa facevano i contadini quando arrivava il nemico?", "Andavano al castello portando le loro poche cose, ma soprattutto cibo e animali per resistere all’assedio. I carri erano tirati dai buoi. Spesso bruciavano quello che non potevano portare, così il nemico non lo prendeva.", ["cibo e animali", "buoi", "bruciare tutto"]], ["cap3", "Perché per un invasore era pericoloso lasciarsi un castello alle spalle?", "I soldati del castello potevano attaccarlo alle spalle e tagliargli i rifornimenti. Però conquistarlo era difficile: servivano macchine speciali e strategie furbe.", ["alle spalle", "rifornimenti", "difficile conquistarlo"]], ["cap3", "Che cos’era il trabucco? Perché si parla di “guerra batteriologica”?", "La più grande arma da lancio medievale; era fissa, non si spostava come le catapulte. Lanciava pietre, ma anche animali morti e letame per far ammalare i difensori.", ["arma da lancio", "fisso", "animali morti", "ammalare"]], ["cap3", "Come funzionavano la torre d’assedio e l’ariete? Perché erano coperti di pelli bagnate?", "La torre d’assedio serviva ad arrivare in cima alle mura. L’ariete era un tronco appeso con catene sotto un tetto: i soldati lo facevano oscillare per sfondare portone o saracinesca. Le pelli bagnate evitavano che prendessero fuoco.", ["torre: in cima alle mura", "ariete: sfondare", "pelli bagnate: no fuoco"]], ["cap3", "Come si attaccava un castello con le gallerie? Come ci si difendeva?", "I minatori scavavano un tunnel sotto le mura, sostenuto da impalcature, poi accendevano un fuoco: le impalcature bruciavano, il tunnel crollava e le mura cadevano. Chi era nel castello scavava una controgalleria.", ["tunnel", "impalcature", "fuoco", "controgalleria"]], ["cap4", "Perché i cavalieri erano la parte più importante dell’esercito di Carlo Magno? Perché le guerre iniziavano a maggio?", "Erano gli unici che potevano pagare cavallo e armi, che costavano moltissimo. Le guerre partivano a maggio perché l’erba era alta e i cavalli potevano mangiare.", ["cavallo e armi costosi", "maggio", "erba"]], ["cap4", "Chi poteva diventare cavaliere? Come cambia col tempo?", "All’inizio chiunque fosse fedele a un signore e facesse una cerimonia pubblica. Poi la nobiltà diventa una casta chiusa: il titolo è ereditario, solo per i figli dei cavalieri.", ["fedeltà", "cerimonia", "casta chiusa", "ereditario"]], ["cap4", "Quali sono le tappe per diventare cavaliere?", "Paggio: da bambino serve un signore nel suo castello. Scudiero: da ragazzo lo accompagna in guerra e a caccia portando le armi. Addobbamento: tra i 15 e i 18 anni, dopo una notte di preghiera, riceve le armi benedette e un colpo simbolico sulla spalla o sulla guancia.", ["paggio", "scudiero", "addobbamento", "15–18 anni"]], ["cap4", "Chi erano i figli cadetti e perché a volte diventavano briganti?", "Erano i figli nati dopo il primo, che non ricevevano l’eredità. Dovevano cercare un signore da servire; se no diventavano briganti e usavano la forza contro la gente indifesa.", ["dopo il primogenito", "niente eredità", "briganti"]], ["cap4", "Che cos’è l’araldica e perché nasce?", "In battaglia l’armatura rendeva i cavalieri irriconoscibili. Allora si inventarono stemmi e colori di famiglia, spesso con un motto.", ["armatura", "stemmi", "motto"]], ["cap4", "Che cosa fa la Chiesa per fermare la violenza dei cavalieri?", "Impone la Pace di Dio (vietato combattere contro chi è disarmato) e la Tregua di Dio (vietato combattere in certi periodi o giorni). Vuole un cavaliere “difensore della fede”, con onore, lealtà e protezione dei deboli: è l’ideale delle canzoni di gesta.", ["Pace di Dio", "Tregua di Dio", "onore e lealtà", "canzoni di gesta"]], ["cap4", "A che cosa servivano i tornei?", "Erano vere gare di abilità e forza, non solo feste. Servivano come allenamento per la guerra e per guadagnare soldi.", ["gare", "allenamento", "guadagno"]]].map(([c, q, a, k], i) => ({ i, c, q, a, k }));
+let vFilt = 'all', vMode = 'carte';
+function verifica() {
+  S.ver = S.ver || {};
+  const chC = id => CH.find(c => c.id === id);
+  app.innerHTML = `<h1>Verifica</h1><p class="lead">${VER.length} domande come quelle del maestro. Rispondi <b>a voce</b>, poi gira la carta e controlla. Sii onesto: se hai dimenticato un pezzo importante, metti “Da ripassare”.</p>
+  <div class="vt" role="group" aria-label="Modo">${[['carte', 'Flash card'], ['lista', 'Domande e risposte']].map(([k, t]) => `<button type="button" class="st" data-m="${k}" aria-pressed="${k === vMode}">${t}</button>`).join('')}</div>
+  <div class="filt" role="group" aria-label="Capitolo">${[['all', 'Tutti i capitoli'], ...CH.map(c => [c.id, `Cap. ${c.n}`])].map(([k, t]) => `<button type="button" class="st" data-f="${k}" aria-pressed="${k === vFilt}">${t}</button>`).join('')}</div>
+  <div id="vbox"></div>`;
+  app.querySelector('.vt').addEventListener('click', e => { const b = e.target.closest('.st'); if (!b) return; vMode = b.dataset.m; app.querySelectorAll('.vt .st').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); });
+  app.querySelector('.filt').addEventListener('click', e => { const b = e.target.closest('.st'); if (!b) return; vFilt = b.dataset.f; app.querySelectorAll('.filt .st').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); });
+  const pool = () => VER.filter(v => vFilt === 'all' || v.c === vFilt);
+  function draw() { const old = $('#vbox'), box = old.cloneNode(false); old.replaceWith(box); vMode === 'lista' ? list(box) : deck(box, shuffle(pool())); }
+  function list(box) {
+    box.innerHTML = `<p class="tip">Per il tutor: tocca una domanda per vedere la risposta. In rosso quelle segnate “da ripassare”.</p><div class="vl">${pool().map(v => { const c = chC(v.c); return `<details style="--k:${c.c}"><summary>${v.i + 1}. ${v.q} <small>(Cap. ${c.n})</small>${S.ver[v.i] === 0 ? ' <span class="ko">· da ripassare</span>' : ''}</summary><p>${v.a}</p><p><b>Parole da dire:</b> ${v.k.join(', ')}</p></details>`; }).join('')}</div>`;
+  }
+  function deck(box, cards) {
+    let i = 0; const res = [];
+    const show = () => {
+      if (i >= cards.length) return end();
+      const v = cards[i], c = chC(v.c);
+      box.innerHTML = `<div class="fc" style="--k:${c.c}"><div class="fci">
+        <div class="fcs f"><div class="qn">Carta ${i + 1} di ${cards.length} · Capitolo ${c.n}</div><div class="q">${v.q}</div><p class="tip">Prima rispondi a voce, con parole tue.</p><div class="row" style="margin-top:auto"><button type="button" class="btn pri" id="gira">Gira la carta</button></div></div>
+        <div class="fcs b" aria-hidden="true"><div class="qn">Risposta</div><div class="a">${v.a}</div><div class="chips">${v.k.map(w => `<span class="chip">${w}</span>`).join('')}</div></div>
+      </div></div>
+      <div class="row" id="giudica" hidden><button type="button" class="btn ok2" data-r="1">La sapevo</button><button type="button" class="btn no2" data-r="0">Da ripassare</button></div>
+      <div class="bar" style="max-width:700px;margin-top:12px"><i style="width:${i / cards.length * 100}%"></i></div>`;
+      $('#gira').addEventListener('click', () => { box.querySelector('.fc').classList.add('flip'); box.querySelector('.fcs.f').setAttribute('aria-hidden', 'true'); box.querySelector('.fcs.b').removeAttribute('aria-hidden'); const g = $('#giudica'); g.hidden = false; g.querySelector('button').focus(); });
+      $('#giudica').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (!b) return; const r = +b.dataset.r; res.push([v, r]); S.ver[v.i] = r; save(); i++; show(); });
+    };
+    const end = () => {
+      const ok = res.filter(x => x[1]).length, ko = res.filter(x => !x[1]).map(x => x[0]), r = ok / res.length;
+      box.innerHTML = `<div class="qcard"><div class="qq">Ne sapevi ${ok} su ${res.length}!</div><p>${r === 1 ? 'Perfetto: sei pronto per la verifica!' : r >= .7 ? 'Molto bene! Ripassa le carte che hai sbagliato.' : 'Rileggi il riassunto dei capitoli e riprova: ce la fai.'}</p>
+      ${ko.length ? `<p><b>Da ripassare:</b></p><ul>${ko.map(v => `<li>${v.q}</li>`).join('')}</ul>` : ''}
+      <p class="row">${ko.length ? '<button type="button" class="btn pri" id="rip">Ripassa solo queste</button>' : ''}<button type="button" class="btn" id="tutte" style="background:var(--bg)">Ricomincia da capo</button></p></div>`;
+      const rp = $('#rip'); if (rp) rp.addEventListener('click', () => deck(box, shuffle(ko)));
+      $('#tutte').addEventListener('click', () => deck(box, shuffle(pool())));
+    };
+    show();
+  }
+  draw();
 }
 
 route();
