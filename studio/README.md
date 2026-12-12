@@ -33,6 +33,15 @@ studio/
 ### Scienze
 1. In preparazione.
 
+### Geografia
+1. In preparazione.
+
+### Matematica
+1. In preparazione.
+
+### Italiano
+1. In preparazione.
+
 ## Aggiungere una lezione
 
 1. Creare la cartella `materia/lezione-NN-titolo/` con `index.html` e `capitoli/`,

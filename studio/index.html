@@ -42,6 +42,10 @@ h2 .dot{width:16px;height:16px;border-radius:50%;background:#d93a2f}
 .btn.sec{background:var(--bg);color:var(--ink);border:2px solid var(--line)}
 .soon{border:3px dashed var(--line);border-radius:22px;padding:18px 20px;margin-top:14px;color:var(--mute)}
 .soon b{color:var(--ink)}
+.subj{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.subj a{font:700 17px "Baloo 2",sans-serif;text-decoration:none;color:#fff;background:var(--c);border-radius:999px;padding:6px 16px;min-height:44px;display:inline-flex;align-items:center}
+.subj a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h2{scroll-margin-top:12px}
 .tip{background:var(--card);border-radius:16px;padding:12px 16px;margin-top:28px;font-size:16px}
 </style>
 </head>
@@ -51,7 +55,8 @@ h2 .dot{width:16px;height:16px;border-radius:50%;background:#d93a2f}
 <p>Scegli una materia e una lezione. I tuoi progressi restano salvati su questo dispositivo.</p>
 </header>
 <main>
-<h2><span class="dot" aria-hidden="true"></span>Storia</h2>
+<nav class="subj" aria-label="Materie"><a href="#storia" style="--c:#d93a2f">Storia</a><a href="#scienze" style="--c:#2f8a3e">Scienze</a><a href="#geografia" style="--c:#e07b00">Geografia</a><a href="#matematica" style="--c:#7a46b8">Matematica</a><a href="#italiano" style="--c:#0f8f8f">Italiano</a></nav>
+<h2 id="storia"><span class="dot" aria-hidden="true"></span>Storia</h2>
 
 <section class="lesson" aria-labelledby="l1">
 <span class="n">Lezione 1</span>
@@ -68,7 +73,16 @@ h2 .dot{width:16px;height:16px;border-radius:50%;background:#d93a2f}
 
 <div class="soon"><b>Lezione 2</b> · arriverà qui la prossima lezione.</div>
 
-<h2><span class="dot" aria-hidden="true" style="background:#2f8a3e"></span>Scienze</h2>
+<h2 id="scienze"><span class="dot" aria-hidden="true" style="background:#2f8a3e"></span>Scienze</h2>
+<div class="soon"><b>Lezione 1</b> · in preparazione: arriverà presto.</div>
+
+<h2 id="geografia"><span class="dot" aria-hidden="true" style="background:#e07b00"></span>Geografia</h2>
+<div class="soon"><b>Lezione 1</b> · in preparazione: arriverà presto.</div>
+
+<h2 id="matematica"><span class="dot" aria-hidden="true" style="background:#7a46b8"></span>Matematica</h2>
+<div class="soon"><b>Lezione 1</b> · in preparazione: arriverà presto.</div>
+
+<h2 id="italiano"><span class="dot" aria-hidden="true" style="background:#0f8f8f"></span>Italiano</h2>
 <div class="soon"><b>Lezione 1</b> · in preparazione: arriverà presto.</div>
 
 <p class="tip"><b>Usala come un’app:</b> sul telefono apri questa pagina nel browser e scegli “Aggiungi a schermata Home” (iPhone: tasto Condividi; Android: menu ⋮). Comparirà l’icona del quaderno.</p>
