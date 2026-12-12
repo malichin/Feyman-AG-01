@@ -179,6 +179,8 @@ p{margin:0 0 12px;max-width:68ch}
 .simmsg:empty{display:none}
 .simlab{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font:700 18px "Baloo 2",sans-serif}
 .simrange{flex:1;min-width:220px;height:44px;accent-color:#d93a2f}
+.film{margin:4px 0 12px}.film .row{gap:10px;flex-wrap:wrap}
+.fcap{margin:-2px 0 10px;background:#14213d;color:#fff;font:700 19px/1.4 "Baloo 2",sans-serif;border-radius:14px;padding:12px 16px}
 </style>
 </head>
 <body>
@@ -622,7 +624,7 @@ function renderSub(c) {
     <div class="sec"><h2>Parole chiave in fila</h2><div class="chips">${c.keywords.map((k, i) => `<span class="chip">${k}</span>${i < c.keywords.length - 1 ? '<span class="arr" aria-hidden="true">→</span>' : ''}`).join('')}</div>
     <h2>Frasi da ricordare</h2><ol class="frasi">${c.frasi.map(f => `<li>${f}</li>`).join('')}</ol>
     <p class="row" style="margin-top:16px"><button type="button" class="btn pri" data-go="vocabolario">Vai al vocabolario</button></p></div>`;
-      if (c.sim) SIMS[c.sim].run(body.querySelector('.sim'));
+      if (c.sim) { const el = body.querySelector('.sim'); SIMS[c.sim].run(el); film(el, c.sim); }
   } else if (sub === 'vocabolario') {
     const open = new Set(S.vocab[c.id] || []), vt = vTotal(c);
     body.innerHTML = `<p style="margin-top:12px">Tocca solo le parole che <b>non conosci</b>. Poi usale in una frase tua. Una parte alla volta: non serve impararle tutte insieme.</p>
@@ -887,8 +889,8 @@ stati: { t: 'Le particelle e i passaggi di stato', run(box) {
   <p class="simmsg" aria-live="polite"></p>`;
   const g = box.querySelector('.pp'), msg = box.querySelector('.simmsg'), tv = box.querySelector('.tv'), tm = box.querySelector('.tm');
   const P = Array.from({ length: N }, (_, i) => { const c = i % 6, rw = Math.floor(i / 6); const tx = 390 - 2.5 * 22 + c * 22, ty = YB - r - rw * 22; const el = svgEl('circle', { r, fill: '#2a7fd0', stroke: '#14213d', 'stroke-width': 1.5 }); g.appendChild(el); return { x: tx, y: ty, vx: 0, vy: 0, tx, ty, el }; });
-  const LIQ = 120;
-  const label = { S: ['SOLIDO', 'particelle in ordine, vibrano'], L: ['LIQUIDO', 'particelle vicine che scorrono'], G: ['GAS (vapore)', 'particelle lontane e velocissime'] };
+  const LIQ = 62;
+  const label = { S: ['SOLIDO', 'in ordine, vibrano'], L: ['LIQUIDO', 'vicine, scorrono'], G: ['GAS (vapore)', 'lontane, veloci'] };
   const modeOf = t => t < 0 ? 'S' : t < 100 ? 'L' : 'G';
   const evap = () => mode === 'L' ? Math.floor(T / 25) : 0;
   const place = () => P.forEach((p, i) => { if (mode === 'S') { p.x = p.tx; p.y = p.ty; } else if (mode === 'G' || i < evap()) { p.x = X0 + r + Math.random() * (X1 - X0 - 2 * r); p.y = YT + r + Math.random() * (mode === 'G' ? YB - YT - 2 * r : 80); } else { p.x = X0 + r + Math.random() * (X1 - X0 - 2 * r); p.y = YB - r - Math.random() * LIQ; } });
@@ -913,7 +915,6 @@ stati: { t: 'Le particelle e i passaggi di stato', run(box) {
       const free = mode === 'G' || i < ne;
       p.vx += (Math.random() - 0.5) * sp * 0.6; p.vy += (Math.random() - 0.5) * sp * 0.6;
       const v = Math.hypot(p.vx, p.vy) || 1, s = free ? sp * 1.6 : sp; p.vx = p.vx / v * s; p.vy = p.vy / v * s;
-      if (!free) p.vy += 30;
       p.x += p.vx * dt; p.y += p.vy * dt;
       const top = free ? YT + r : YB - r - LIQ, bot = free && mode === 'L' ? YB - r - LIQ - 4 : YB - r;
       if (p.x < X0 + r) { p.x = X0 + r; p.vx = Math.abs(p.vx); } if (p.x > X1 - r) { p.x = X1 - r; p.vx = -Math.abs(p.vx); }
@@ -968,6 +969,99 @@ cristalli: { t: 'Come cresce un cristallo', run(box) {
   reset();
 } }
 };
+
+/* film con voce */
+const TTS = 'speechSynthesis' in window;
+let VOICE_ON = TTS;
+const itVoice = () => { const vs = TTS ? speechSynthesis.getVoices().filter(v => /^it/i.test(v.lang)) : []; return vs.find(v => v.localService) || vs[0] || null; };
+if (TTS) { speechSynthesis.getVoices(); window.addEventListener('hashchange', () => speechSynthesis.cancel()); }
+const tap = (box, sel) => { const b = box.querySelector(sel); if (b) b.click(); };
+const FILM = {
+ohaus: [
+  { t: 'Questa è la bilancia Ohaus. Serve a misurare la massa: quanta materia c’è in un oggetto.', d: b => tap(b, '[data-o="0"]') },
+  { t: 'Mettiamo la mela sul piatto. Poi spostiamo i pesetti, dal più grande al più piccolo.' },
+  { t: 'Il pesetto da 100 grammi: una tacca. L’indice è ancora in alto: la mela pesa di più.', d: b => tap(b, '[data-d="1"][data-i="0"]') },
+  { t: 'Due tacche sono troppe: il braccio si abbassa! Torniamo indietro di una.', d: async (b, z) => { tap(b, '[data-d="1"][data-i="0"]'); await z(2600); tap(b, '[data-d="-1"][data-i="0"]'); } },
+  { t: 'Ora il pesetto da 10 grammi: cinque tacche, cioè 50 grammi.', d: async (b, z) => { for (let k = 0; k < 5; k++) { tap(b, '[data-d="1"][data-i="1"]'); await z(450); } } },
+  { t: 'Poi quello da 1 grammo: due tacche.', d: async (b, z) => { for (let k = 0; k < 2; k++) { tap(b, '[data-d="1"][data-i="2"]'); await z(450); } } },
+  { t: 'Infine quello da un decimo di grammo: tre tacche. L’indice è sullo zero: la bilancia è in equilibrio!', d: async (b, z) => { for (let k = 0; k < 3; k++) { tap(b, '[data-d="1"][data-i="3"]'); await z(450); } } },
+  { t: 'Sommiamo i pesetti: 100 più 50 più 2 più 0,3. La massa della mela è 152,3 grammi.' },
+  { t: 'Ricorda: la massa non cambia se porti la mela sulla Luna. Cambia solo il peso.' },
+  { t: 'Adesso prova tu: scegli l’astuccio o la gomma e pesali!' }
+],
+pietra: [
+  { t: 'Come si misura il volume di una pietra? Non ha una forma regolare: il righello non basta.', d: b => tap(b, '[data-s="1"]') },
+  { t: 'Usiamo un cilindro graduato con l’acqua. Guarda il livello: 50 millilitri.' },
+  { t: 'Ora immergiamo la pietra nell’acqua.', d: b => tap(b, '.go'), w: 800 },
+  { t: 'L’acqua è salita fino a 70 millilitri: la pietra ha spinto via l’acqua per farsi spazio.' },
+  { t: 'Facciamo la sottrazione: 70 meno 50 fa 20.' },
+  { t: 'Il volume della pietra è 20 millilitri, cioè 20 centimetri cubi. Un millilitro è uguale a un centimetro cubo.' },
+  { t: 'Proviamo con una pietra più grande.', d: async (b, z) => { tap(b, '[data-s="2"]'); await z(700); tap(b, '.go'); }, w: 800 },
+  { t: 'Ora l’acqua arriva a 85 millilitri: 85 meno 50 fa 35 centimetri cubi.' },
+  { t: 'Più la pietra è grande, più l’acqua sale. Il volume è lo spazio che un corpo occupa.' },
+  { t: 'Adesso prova tu con la pietra piccola!' }
+],
+stati: [
+  { t: 'Qui vediamo l’acqua da vicinissimo: ogni pallina è una particella. A meno dieci gradi è ghiaccio, cioè solido.', d: (b, z, r) => r(-10) },
+  { t: 'Nel solido le particelle stanno in ordine, strette, e vibrano sul posto.' },
+  { t: 'Scaldiamo. A zero gradi il ghiaccio fonde: è la fusione. Ora l’acqua è liquida.', d: (b, z, r) => r(20) },
+  { t: 'Nel liquido le particelle sono ancora vicine, ma scorrono una sull’altra.' },
+  { t: 'Scaldiamo ancora: alcune particelle scappano dalla superficie. È l’evaporazione, e succede anche sotto i cento gradi.', d: (b, z, r) => r(75) },
+  { t: 'A cento gradi l’acqua bolle: è l’ebollizione. Diventa vapore, un gas: le particelle sono lontane e velocissime.', d: (b, z, r) => r(112) },
+  { t: 'Ora raffreddiamo. Il vapore torna liquido: è la condensazione.', d: (b, z, r) => r(50) },
+  { t: 'Sotto zero gradi l’acqua diventa di nuovo ghiaccio: è la solidificazione.', d: (b, z, r) => r(-10) },
+  { t: 'Ci sono anche la sublimazione, da solido a gas, e il brinamento, da gas a solido, senza passare dal liquido.' },
+  { t: 'Calore in più: da solido a liquido a gas. Calore in meno: si torna indietro. Adesso prova tu con il cursore!' }
+],
+cristalli: [
+  { t: 'Nel becher c’è acqua con il solfato di rame sciolto: le particelle blu sono sparse nell’acqua.', d: b => tap(b, '[data-v="L"]') },
+  { t: 'Lasciamo evaporare l’acqua lentamente, per tanti giorni, in un posto tranquillo.', d: b => tap(b, '.go') },
+  { t: 'L’acqua se ne va e le particelle non riescono più a stare sciolte: si attaccano una all’altra, in ordine.', w: 1200 },
+  { t: 'È nato un cristallo grande e regolare. Questa è la cristallizzazione.' },
+  { t: 'Ora facciamo evaporare l’acqua in fretta, per esempio con il caldo.', d: async (b, z) => { tap(b, '[data-v="F"]'); await z(500); tap(b, '.go'); } },
+  { t: 'Le particelle non hanno il tempo di mettersi in ordine: si attaccano dove capita.', w: 600 },
+  { t: 'Risultato: tanti cristalli piccoli.' },
+  { t: 'Ricorda: evaporazione lenta, cristalli grandi. Evaporazione veloce, cristalli piccoli. Adesso prova tu!' }
+]
+};
+function film(box, key) {
+  const steps = FILM[key]; if (!steps) return;
+  const bar = document.createElement('div'); bar.className = 'film';
+  bar.innerHTML = `<div class="row"><button type="button" class="btn pri fplay">▶ Guarda e ascolta (1 minuto)</button>${TTS ? `<button type="button" class="st fvoice" aria-pressed="${VOICE_ON}">🔊 Voce</button>` : ''}</div><p class="fcap" aria-live="polite" hidden></p>`;
+  box.prepend(bar);
+  box.querySelector('.simsvg').after(bar.querySelector('.fcap'));
+  const play = bar.querySelector('.fplay'), cap = box.querySelector('.fcap'), vb = bar.querySelector('.fvoice');
+  let tok = 0;
+  const alive = my => my === tok && box.isConnected;
+  const stop = () => { tok++; if (TTS) speechSynthesis.cancel(); play.textContent = '▶ Guarda e ascolta (1 minuto)'; cap.hidden = true; };
+  const sleep = (ms, my) => new Promise((ok, no) => { const end = performance.now() + ms; const f = () => { if (!alive(my)) return no('stop'); if (performance.now() >= end) return ok(); setTimeout(f, 50); }; f(); });
+  const speak = (text, my) => new Promise(ok => {
+    const est = text.length * 62 + 900;
+    if (!(TTS && VOICE_ON)) { sleep(est, my).then(ok, ok); return; }
+    const u = new SpeechSynthesisUtterance(text.replace(/0,3/g, 'zero virgola tre')); u.lang = 'it-IT'; u.rate = 0.95; const v = itVoice(); if (v) u.voice = v;
+    let done = false, spoke = false, minT = false; const fin0 = () => { if (!done && spoke && minT) { done = true; ok(); } }; const fin = () => { spoke = true; fin0(); }; sleep(text.length * 50, my).then(() => { minT = true; fin0(); }, () => { minT = spoke = true; fin0(); });
+    u.onend = fin; u.onerror = fin; speechSynthesis.speak(u);
+    sleep(est * 1.8 + 2000, my).then(() => { spoke = minT = true; fin0(); }, () => { spoke = minT = true; fin0(); });
+  });
+  const ramp = (to, my) => new Promise((ok, no) => { const r = box.querySelector('.simrange'); const f = () => { if (!alive(my)) return no('stop'); let v = +r.value; if (v === to) return ok(); v += Math.sign(to - v) * Math.min(2, Math.abs(to - v)); r.value = v; r.dispatchEvent(new Event('input')); setTimeout(f, 60); }; f(); });
+  const go = async () => {
+    const my = ++tok; if (TTS) speechSynthesis.cancel();
+    play.textContent = '⏹ Ferma'; cap.hidden = false;
+    try {
+      for (const s of steps) {
+        if (!alive(my)) throw 'stop';
+        cap.textContent = s.t;
+        const a = s.d ? Promise.resolve(s.d(box, ms => sleep(ms, my), to => ramp(to, my))) : Promise.resolve();
+        await Promise.all([a, speak(s.t, my)]);
+        await sleep(s.w || 350, my);
+      }
+      if (alive(my)) { tok++; play.textContent = '↺ Guarda di nuovo'; }
+    } catch (e) { if (TTS && !box.isConnected) speechSynthesis.cancel(); }
+  };
+  play.addEventListener('click', () => play.textContent.startsWith('⏹') ? stop() : go());
+  if (vb) vb.addEventListener('click', () => { VOICE_ON = !VOICE_ON; document.querySelectorAll('.fvoice').forEach(x => x.setAttribute('aria-pressed', VOICE_ON)); if (!VOICE_ON) speechSynthesis.cancel(); });
+  box.addEventListener('pointerdown', e => { if (!e.target.closest('.film') && play.textContent.startsWith('⏹')) stop(); });
+}
 
 /* verifica */
 const VER = [ ['cap1', 'Che cos’è la massa? Cambia se porto un oggetto sulla Luna?', 'È la quantità di materia di un corpo. Non cambia con il luogo: sulla Luna la massa è la stessa.', ['quantità di materia', 'non cambia']], ['cap1', 'In che unità si misura la massa? Trasforma 3 kg in grammi e 2 g in milligrammi.', 'In kg, g e mg; ogni gradino vale 1000. 3 kg = 3000 g; 2 g = 2000 mg.', ['kg, g, mg', '× 1000']], ['cap1', 'Con quali strumenti si misura la massa?', 'Con la bilancia: a bracci uguali con i pesi campione (si cerca l’equilibrio) o elettronica con il display. In laboratorio con la bilancia Ohaus.', ['bilancia', 'pesi campione', 'display']], ['cap1', 'Come si usa la bilancia Ohaus?', 'Oggetto sul piatto e stima. Si spostano i pesetti da 100 g e 10 g tacca per tacca, poi quelli da 1 g e 0,1 g, finché il braccio è allineato con lo zero. Poi si sommano i numeri dei pesetti.', ['100, 10, 1, 0,1 g', 'zero', 'sommare']], ['cap1', 'Quali sono le proprietà della massa?', 'È una grandezza scalare (basta un numero con l’unità), si conserva (non si crea e non si distrugge, si trasforma), è additiva (le masse si sommano).', ['scalare', 'si conserva', 'si somma']], ['cap1', 'Una piuma e un pesetto da 100 g hanno la stessa massa?', 'No: il pesetto ha più materia e sulla bilancia scende.', ['più materia']], ['cap1', 'Che differenza c’è tra massa e peso?', 'La massa è la quantità di materia e non cambia. Il peso è la forza con cui la Terra attira il corpo: sulla Luna è circa 6 volte più piccolo.', ['materia', 'forza', 'Luna']], ['cap2', 'Che cos’è il volume?', 'È la quantità di spazio occupata da un corpo. Anche i corpi senza forma regolare, come una pietra, hanno un volume.', ['spazio occupato']], ['cap2', 'In che unità si misura il volume? Quanto vale un litro?', 'In unità cubiche: m³, dm³, cm³ (ogni gradino × 1000). Un litro è 1 dm³ = 1000 cm³; 1 ml = 1 cm³.', ['m³, dm³, cm³', '1 L = 1 dm³']], ['cap2', 'Come si misura il volume di un liquido?', 'Con un contenitore graduato, come il cilindro graduato, leggendo i millilitri con gli occhi all’altezza del liquido.', ['cilindro graduato', 'ml']], ['cap2', 'Scrivi le formule del volume di cubo, parallelepipedo e cilindro.', 'Cubo: V = l × l × l. Parallelepipedo: V = lunghezza × larghezza × altezza. Cilindro: V = π × r² × h.', ['l³', 'l × l × h', 'π r² h']], ['cap2', 'Calcola il volume di un cubo con lato 4 cm e di una scatola 5 × 3 × 2 cm.', 'Cubo: 4 × 4 × 4 = 64 cm³. Scatola: 5 × 3 × 2 = 30 cm³.', ['64 cm³', '30 cm³']], ['cap2', 'Come misuri il volume di una pietra?', 'Con l’immersione: metto acqua nel cilindro graduato e leggo; immergo la pietra e rileggo; la differenza è il volume della pietra (es. 70 − 50 = 20 cm³).', ['immersione', 'differenza']], ['cap3', 'Descrivi i tre stati della materia.', 'Solido: forma e volume propri. Liquido: volume proprio, forma del recipiente. Aeriforme: né forma né volume propri, occupa tutto lo spazio.', ['forma', 'volume', 'recipiente']], ['cap3', 'Elenca i passaggi di stato con un esempio.', 'Fusione (ghiaccio che si scioglie), solidificazione (acqua che gela), vaporizzazione (acqua che evapora o bolle), condensazione (goccioline sul vetro), sublimazione (naftalina), brinamento (brina).', ['sei passaggi', 'esempi']], ['cap3', 'Che differenza c’è tra evaporazione ed ebollizione?', 'Sono due tipi di vaporizzazione. L’evaporazione avviene solo in superficie e a qualsiasi temperatura; l’ebollizione in tutto il liquido, a una temperatura precisa (l’acqua a 100 °C).', ['superficie', 'tutto il liquido', '100 °C']], ['cap3', 'Racconta l’esperimento dell’evaporazione e le conclusioni.', 'Abbiamo messo 100 ml d’acqua in contenitori diversi, in aula aperta, aula chiusa e frigorifero. L’acqua evapora di più con il caldo, con la superficie larga (vaschetta bassa) e con l’aria che si muove (aula aperta). In frigorifero quasi niente.', ['temperatura', 'superficie', 'aria']], ['cap3', 'Perché l’acqua del mare è salata e quella dei fiumi è dolce?', 'I fiumi hanno pochi sali e li portano al mare dalle rocce (erosione). Dal mare evapora solo l’acqua e i sali restano. Nelle saline si ottiene così il sale.', ['pochi / tanti sali', 'evapora solo l’acqua']], ['cap3', 'Che cosa succede a massa e volume quando l’acqua gela?', 'La massa resta uguale, il volume aumenta (circa un decimo). Per questo il ghiaccio galleggia e una bottiglia nel freezer si gonfia.', ['massa uguale', 'volume aumenta', 'galleggia']], ['cap3', 'Cosa succede agli organismi di uno stagno durante un inverno rigido?', 'Il ghiaccio galleggia e fa da coperchio: sotto l’acqua resta liquida e i pesci sopravvivono. Ma con poca luce le piante fanno meno fotosintesi e può mancare l’ossigeno: alcuni pesci muoiono.', ['coperchio', 'fotosintesi', 'ossigeno']], ['cap3', 'Cosa succede alle rocce quando si forma il ghiaccio?', 'L’acqua nelle crepe gela, aumenta di volume e spinge. Con gelo e disgelo le crepe si allargano e la roccia si spacca e si sbriciola; in montagna ci sono frane.', ['crepe', 'volume', 'si spacca']], ['cap3', 'Che cos’è il permafrost e cosa succede se si scongela?', 'Terreno ghiacciato per almeno 2 anni, con sopra lo strato attivo. Se si scongela libera gas serra e microbi, rovina case e strade, erode le coste e danneggia gli ambienti.', ['almeno 2 anni', 'gas serra', 'danni']], ['cap4', 'Che cos’è un cristallo?', 'Una formazione minerale solida con le particelle (atomi) disposte in modo ordinato e periodico, che formano il reticolo cristallino: per questo ha una forma geometrica precisa.', ['ordinata e periodica', 'reticolo cristallino', 'forma geometrica']], ['cap4', 'Come si formano i cristalli?', 'Per evaporazione di una soluzione, per solidificazione lenta di un liquido (magma, acqua), per brinamento di un gas (neve, brina).', ['evaporazione', 'solidificazione', 'brinamento']], ['cap4', 'Da che cosa dipende la forma dei cristalli?', 'Dalla temperatura, dalla pressione e dalla velocità di evaporazione. Se l’acqua evapora piano, i cristalli sono più grandi.', ['temperatura', 'pressione', 'velocità']], ['cap4', 'Che differenza c’è tra solido cristallino e solido amorfo?', 'Cristallino: particelle ordinate e periodiche (sale, quarzo). Amorfo, “senza forma”: senza struttura cristallina precisa, particelle in disordine (vetro, ambra).', ['ordinato / disordinato', 'vetro']], ['cap4', 'Che cosa abbiamo preparato in laboratorio e che cosa abbiamo osservato?', 'Cristalli di solfato di rame (CuSO₄), azzurri, e di permanganato di potassio (KMnO₄), viola: la sua soluzione col tempo diventa marrone.', ['CuSO₄ azzurro', 'KMnO₄ viola → marrone']], ['cap4', 'Come si preparano i cristalli in classe?', 'Si scioglie la sostanza in acqua calda finché non si scioglie più, si lascia in un posto tranquillo, l’acqua evapora lentamente e crescono i cristalli. Solo con l’insegnante e con i guanti.', ['sciogliere', 'evaporazione lenta']], ['cap4', 'Che cos’è la scala di Mohs?', 'Misura la durezza dei minerali, cioè quanto resistono a essere graffiati: da 1, il talco, a 10, il diamante. Ogni minerale graffia quelli con il numero più basso.', ['durezza', 'talco 1', 'diamante 10']], ['cap4', 'Il quarzo (7) può graffiare la calcite (3)? E la calcite può graffiare il quarzo?', 'Il quarzo graffia la calcite perché ha un numero più alto; la calcite non può graffiare il quarzo.', ['numero più alto graffia']] ].map(([c, q, a, k], i) => ({ i, c, q, a, k }));
