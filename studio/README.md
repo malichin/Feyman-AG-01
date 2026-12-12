@@ -18,6 +18,10 @@ studio/
       index.html          la lezione interattiva (4 capitoli, giochi, verifica)
       vassallaggio.html   animazione del capitolo 2
       capitoli/           i testi della lezione, un file per capitolo
+  scienze/
+    lezione-01-massa-volume-acqua-cristalli/
+      index.html          la lezione interattiva
+      capitoli/           i testi, un file per capitolo
 ```
 
 ## Lezioni salvate
@@ -31,7 +35,12 @@ studio/
    - Verifica: 33 domande con le risposte
 
 ### Scienze
-1. In preparazione.
+1. **Massa, volume, acqua e cristalli** ([testi per capitolo](scienze/lezione-01-massa-volume-acqua-cristalli/capitoli/README.md)), per la verifica del 17 dicembre
+   - Capitolo 1 · La massa (e la bilancia Ohaus)
+   - Capitolo 2 · Il volume
+   - Capitolo 3 · L'acqua e i passaggi di stato
+   - Capitolo 4 · I cristalli
+   - Verifica: 30 domande con le risposte
 
 ### Geografia
 1. In preparazione.
@@ -47,4 +56,4 @@ studio/
 1. Creare la cartella `materia/lezione-NN-titolo/` con `index.html` e `capitoli/`,
    partendo dalla lezione 1 come modello (stessa struttura dei capitoli).
 2. Aggiungere la lezione nella pagina iniziale `studio/index.html`.
-3. Usare una chiave di salvataggio diversa per ogni lezione (la lezione 1 usa `feudale-v1`).
+3. Usare una chiave di salvataggio diversa per ogni lezione (Storia 1 usa `feudale-v1`, Scienze 1 usa `scienze-l1-v1`).

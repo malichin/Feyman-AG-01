@@ -74,7 +74,20 @@ h2{scroll-margin-top:12px}
 <div class="soon"><b>Lezione 2</b> · arriverà qui la prossima lezione.</div>
 
 <h2 id="scienze"><span class="dot" aria-hidden="true" style="background:#2f8a3e"></span>Scienze</h2>
-<div class="soon"><b>Lezione 1</b> · in preparazione: arriverà presto.</div>
+
+<section class="lesson" aria-labelledby="sl1" style="border-top-color:#2f8a3e">
+<span class="n" style="color:#2f8a3e">Lezione 1 · verifica giovedì 17 dicembre</span>
+<h3 id="sl1">Massa, volume, acqua e cristalli</h3>
+<p>La bilancia, il cilindro graduato, i passaggi di stato, il ghiaccio e i cristalli.</p>
+<div class="chaps" id="chaps-sci"></div>
+<div class="row">
+<a class="btn" href="scienze/lezione-01-massa-volume-acqua-cristalli/">Apri la lezione</a>
+<a class="btn sec" href="scienze/lezione-01-massa-volume-acqua-cristalli/#giochi">Giochi</a>
+<a class="btn sec" href="scienze/lezione-01-massa-volume-acqua-cristalli/#verifica">Verifica</a>
+</div>
+</section>
+
+<div class="soon"><b>Lezione 2</b> · arriverà qui la prossima lezione.</div>
 
 <h2 id="geografia"><span class="dot" aria-hidden="true" style="background:#e07b00"></span>Geografia</h2>
 <div class="soon"><b>Lezione 1</b> · in preparazione: arriverà presto.</div>
@@ -88,16 +101,19 @@ h2{scroll-margin-top:12px}
 <p class="tip"><b>Usala come un’app:</b> sul telefono apri questa pagina nel browser e scegli “Aggiungi a schermata Home” (iPhone: tasto Condividi; Android: menu ⋮). Comparirà l’icona del quaderno.</p>
 </main>
 <script>
-const L = 'storia/lezione-01-mutamento-feudale/';
-const CH = [['cap1', 1, 'La signoria di banno', '#d93a2f', 31, 8], ['cap2', 2, 'Il vassallaggio', '#2a5fd0', 31, 8], ['cap3', 3, 'I castelli e l’assedio', '#2f8a3e', 48, 10], ['cap4', 4, 'I cavalieri', '#7a46b8', 39, 8]];
-let S = {};
-try { S = JSON.parse(localStorage.getItem('feudale-v1') || '{}'); } catch (e) {}
-const box = document.getElementById('chaps');
-box.innerHTML = CH.map(([id, n, t, c, vt, qt]) => {
-  const vn = ((S.vocab || {})[id] || []).length, q = (S.quiz || {})[id];
-  const info = vn || q != null ? `${vn}/${vt} parole${q != null ? ` · quiz ${q}/${qt}` : ''}` : 'da iniziare';
-  return `<a class="chap" style="--c:${c}" href="${L}#${id}">Cap. ${n} · ${t}<small>${info}</small></a>`;
-}).join('');
+const LESSONS = [
+  ['chaps', 'storia/lezione-01-mutamento-feudale/', 'feudale-v1', [['cap1', 1, 'La signoria di banno', '#d93a2f', 31, 8], ['cap2', 2, 'Il vassallaggio', '#2a5fd0', 31, 8], ['cap3', 3, 'I castelli e l’assedio', '#2f8a3e', 48, 10], ['cap4', 4, 'I cavalieri', '#7a46b8', 39, 8]]],
+  ['chaps-sci', 'scienze/lezione-01-massa-volume-acqua-cristalli/', 'scienze-l1-v1', [['cap1', 1, 'La massa', '#e07b00', 27, 8], ['cap2', 2, 'Il volume', '#2a5fd0', 19, 8], ['cap3', 3, 'L’acqua e i passaggi di stato', '#0f8f8f', 36, 10], ['cap4', 4, 'I cristalli', '#7a46b8', 25, 8]]]
+];
+for (const [boxId, L, key, CH] of LESSONS) {
+  let S = {};
+  try { S = JSON.parse(localStorage.getItem(key) || '{}'); } catch (e) {}
+  document.getElementById(boxId).innerHTML = CH.map(([id, n, t, c, vt, qt]) => {
+    const vn = ((S.vocab || {})[id] || []).length, q = (S.quiz || {})[id];
+    const info = vn || q != null ? `${vn}/${vt} parole${q != null ? ` · quiz ${q}/${qt}` : ''}` : 'da iniziare';
+    return `<a class="chap" style="--c:${c}" href="${L}#${id}">Cap. ${n} · ${t}<small>${info}</small></a>`;
+  }).join('');
+}
 </script>
 </body>
 </html>
