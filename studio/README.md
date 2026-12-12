@@ -30,6 +30,9 @@ studio/
    - Capitolo 4 · I cavalieri
    - Verifica: 33 domande con le risposte
 
+### Scienze
+1. In preparazione.
+
 ## Aggiungere una lezione
 
 1. Creare la cartella `materia/lezione-NN-titolo/` con `index.html` e `capitoli/`,
