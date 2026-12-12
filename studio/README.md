@@ -1,0 +1,38 @@
+# Il mio quaderno di studio
+
+App di studio per la scuola media: ogni lezione ha riassunto semplice, vocabolario,
+domande "spiegalo tu" (metodo Feynman), quiz, giochi e verifica con flash card.
+Funziona nel browser, senza account: i progressi restano sul dispositivo.
+
+Sito: https://malichin.github.io/Feyman-AG-01/studio/
+
+## Com'è organizzata
+
+```
+studio/
+  index.html              pagina iniziale: materie e lezioni
+  manifest.webmanifest    per aggiungerla alla schermata Home come un'app
+  icon*.png, icon.svg
+  storia/
+    lezione-01-mutamento-feudale/
+      index.html          la lezione interattiva (4 capitoli, giochi, verifica)
+      vassallaggio.html   animazione del capitolo 2
+      capitoli/           i testi della lezione, un file per capitolo
+```
+
+## Lezioni salvate
+
+### Storia
+1. **Il mutamento feudale** ([testi per capitolo](storia/lezione-01-mutamento-feudale/capitoli/README.md))
+   - Capitolo 1 · La signoria di banno
+   - Capitolo 2 · Il vassallaggio
+   - Capitolo 3 · I castelli e l'assedio
+   - Capitolo 4 · I cavalieri
+   - Verifica: 33 domande con le risposte
+
+## Aggiungere una lezione
+
+1. Creare la cartella `materia/lezione-NN-titolo/` con `index.html` e `capitoli/`,
+   partendo dalla lezione 1 come modello (stessa struttura dei capitoli).
+2. Aggiungere la lezione nella pagina iniziale `studio/index.html`.
+3. Usare una chiave di salvataggio diversa per ogni lezione (la lezione 1 usa `feudale-v1`).
