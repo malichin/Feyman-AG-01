@@ -147,6 +147,9 @@ p{margin:0 0 12px;max-width:68ch}
 .fcs .qn{font:700 15px "Baloo 2",sans-serif;color:var(--mute)}
 .fcs .q{font:700 clamp(20px,3vw,26px)/1.25 "Baloo 2",sans-serif}
 .fcs .a{font-size:18px;line-height:1.45}
+.fcs .pw{font:800 clamp(26px,5vw,38px)/1.15 "Baloo 2",sans-serif;color:var(--k)}
+.fc.pc .fci{min-height:260px}
+.fcs .pm{font-size:clamp(20px,3vw,24px);font-weight:600}
 .fcs .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
 .fcs .chips .chip{font-size:15px;white-space:normal}
 .tip{color:var(--mute);font-size:16px}
@@ -643,7 +646,7 @@ function home() {
     <div class="bar"><i style="width:${vn / vt * 100}%"></i></div><small>${vn} parole scoperte su ${vt}${q != null ? ` · quiz: ${q} su ${c.quiz.length}` : ''}</small></a>`;
   }).join('')}
   <a class="ccard" href="#giochi" style="--c:#f5b301"><span class="n">Alla fine</span><h3>Giochi e quiz</h3><p>Abbina le parole, memory, indovina la parola, metti in ordine e il quiz finale.</p></a>
-  <a class="ccard" href="#verifica" style="--c:#1f9d55"><span class="n">Prima della verifica</span><h3>Verifica con le flash card</h3><p>${VER.length} domande come quelle del maestro, con le risposte da controllare.</p></a></div>
+  <a class="ccard" href="#verifica" style="--c:#1f9d55"><span class="n">Prima della verifica</span><h3>Verifica con le flash card</h3><p>${VER.length} domande come quelle del maestro e le flash card di tutte le ${allWords('all').length} parole.</p></a></div>
   <h2>Come si studia</h2>
   <ol class="sec" style="border:0"><li>Leggi il <b>riassunto</b> di un capitolo, una parte alla volta.</li><li>Nel <b>vocabolario</b> tocca solo le parole che non conosci.</li><li>In <b>Spiegalo tu</b> rispondi a voce, con parole tue. Se ti blocchi, apri l'aiuto.</li><li>Fai il <b>quiz</b> del capitolo, poi i <b>giochi</b>.</li><li>Alla fine prova la <b>verifica</b> con le flash card.</li></ol>
   <p class="note">I progressi restano salvati su questo dispositivo.</p>`;
@@ -682,13 +685,14 @@ function renderSub(c) {
     body.innerHTML = `<p style="margin-top:12px">Tocca solo le parole che <b>non conosci</b>. Poi usale in una frase tua. Una parte alla volta: non serve impararle tutte insieme.</p>
     <div><b id="vn">${open.size}</b> parole scoperte su ${vt}</div><div class="bar"><i id="vb" style="width:${open.size / vt * 100}%"></i></div>
     ${c.vocab.map(([t, ws]) => `<h3>${t}</h3><div class="vgrid">${ws.map(([w, m]) => `<button type="button" class="vc${open.has(w) ? ' open' : ''}" data-w="${w}" aria-expanded="${open.has(w)}"><span class="word">${w}</span><span class="mean">${m}</span><span class="hint">Tocca per scoprire</span></button>`).join('')}</div>`).join('')}
-    <p class="row" style="margin-top:16px"><button type="button" class="btn" id="vr">Copri di nuovo tutte</button><button type="button" class="btn pri" data-go="spiega">Ora spiegalo tu</button></p>`;
+    <p class="row" style="margin-top:16px"><button type="button" class="btn" id="vr">Copri di nuovo tutte</button><button type="button" class="btn" id="vfc">Ripassa con le flash card</button><button type="button" class="btn pri" data-go="spiega">Ora spiegalo tu</button></p>`;
     const sync = () => { S.vocab[c.id] = [...open]; save(); $('#vn').textContent = open.size; $('#vb').style.width = open.size / vt * 100 + '%'; };
     body.addEventListener('click', e => {
       const b = e.target.closest('.vc'); if (!b) return;
       const w = b.dataset.w; open.has(w) ? open.delete(w) : open.add(w);
       b.classList.toggle('open', open.has(w)); b.setAttribute('aria-expanded', open.has(w)); sync();
     });
+    $('#vfc').addEventListener('click', () => { vMode = 'parole'; vFilt = c.id; location.hash = '#verifica'; });
     $('#vr').addEventListener('click', () => { open.clear(); body.querySelectorAll('.vc').forEach(b => { b.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); }); sync(); });
   } else if (sub === 'spiega') {
     const done = new Set(S.fey[c.id] || []);
@@ -1262,18 +1266,52 @@ function film(box, key) {
 
 /* verifica */
 const VER = [ ['cap1', 'Che cos’è la massa? Cambia se porto un oggetto sulla Luna?', 'È la quantità di materia di un corpo. Non cambia con il luogo: sulla Luna la massa è la stessa.', ['quantità di materia', 'non cambia']], ['cap1', 'In che unità si misura la massa? Trasforma 3 kg in grammi e 2 g in milligrammi.', 'In kg, g e mg; ogni gradino vale 1000. 3 kg = 3000 g; 2 g = 2000 mg.', ['kg, g, mg', '× 1000']], ['cap1', 'Con quali strumenti si misura la massa?', 'Con la bilancia: a bracci uguali con i pesi campione (si cerca l’equilibrio) o elettronica con il display. In laboratorio con la bilancia Ohaus.', ['bilancia', 'pesi campione', 'display']], ['cap1', 'Come si usa la bilancia Ohaus?', 'Oggetto sul piatto e stima. Si spostano i pesetti da 100 g e 10 g tacca per tacca, poi quelli da 1 g e 0,1 g, finché il braccio è allineato con lo zero. Poi si sommano i numeri dei pesetti.', ['100, 10, 1, 0,1 g', 'zero', 'sommare']], ['cap1', 'Quali sono le proprietà della massa?', 'È una grandezza scalare (basta un numero con l’unità), si conserva (non si crea e non si distrugge, si trasforma), è additiva (le masse si sommano).', ['scalare', 'si conserva', 'si somma']], ['cap1', 'Una piuma e un pesetto da 100 g hanno la stessa massa?', 'No: il pesetto ha più materia e sulla bilancia scende.', ['più materia']], ['cap1', 'Che differenza c’è tra massa e peso?', 'La massa è la quantità di materia e non cambia. Il peso è la forza con cui la Terra attira il corpo: sulla Luna è circa 6 volte più piccolo.', ['materia', 'forza', 'Luna']], ['cap2', 'Che cos’è il volume?', 'È la quantità di spazio occupata da un corpo. Anche i corpi senza forma regolare, come una pietra, hanno un volume.', ['spazio occupato']], ['cap2', 'In che unità si misura il volume? Quanto vale un litro?', 'In unità cubiche: m³, dm³, cm³ (ogni gradino × 1000). Un litro è 1 dm³ = 1000 cm³; 1 ml = 1 cm³.', ['m³, dm³, cm³', '1 L = 1 dm³']], ['cap2', 'Come si misura il volume di un liquido?', 'Con un contenitore graduato, come il cilindro graduato, leggendo i millilitri con gli occhi all’altezza del liquido.', ['cilindro graduato', 'ml']], ['cap2', 'Scrivi le formule del volume di cubo, parallelepipedo e cilindro.', 'Cubo: V = l × l × l. Parallelepipedo: V = lunghezza × larghezza × altezza. Cilindro: V = π × r² × h.', ['l³', 'l × l × h', 'π r² h']], ['cap2', 'Calcola il volume di un cubo con lato 4 cm e di una scatola 5 × 3 × 2 cm.', 'Cubo: 4 × 4 × 4 = 64 cm³. Scatola: 5 × 3 × 2 = 30 cm³.', ['64 cm³', '30 cm³']], ['cap2', 'Come misuri il volume di una pietra?', 'Con l’immersione: metto acqua nel cilindro graduato e leggo; immergo la pietra e rileggo; la differenza è il volume della pietra (es. 70 − 50 = 20 cm³).', ['immersione', 'differenza']], ['cap3', 'Descrivi i tre stati della materia.', 'Solido: forma e volume propri. Liquido: volume proprio, forma del recipiente. Aeriforme: né forma né volume propri, occupa tutto lo spazio.', ['forma', 'volume', 'recipiente']], ['cap3', 'Elenca i passaggi di stato con un esempio.', 'Fusione (ghiaccio che si scioglie), solidificazione (acqua che gela), vaporizzazione (acqua che evapora o bolle), condensazione (goccioline sul vetro), sublimazione (naftalina), brinamento (brina).', ['sei passaggi', 'esempi']], ['cap3', 'Che differenza c’è tra evaporazione ed ebollizione?', 'Sono due tipi di vaporizzazione. L’evaporazione avviene solo in superficie e a qualsiasi temperatura; l’ebollizione in tutto il liquido, a una temperatura precisa (l’acqua a 100 °C).', ['superficie', 'tutto il liquido', '100 °C']], ['cap3', 'Racconta l’esperimento dell’evaporazione e le conclusioni.', 'Abbiamo messo 100 ml d’acqua in contenitori diversi, in aula aperta, aula chiusa e frigorifero. L’acqua evapora di più con il caldo, con la superficie larga (vaschetta bassa) e con l’aria che si muove (aula aperta). In frigorifero quasi niente.', ['temperatura', 'superficie', 'aria']], ['cap3', 'Perché l’acqua del mare è salata e quella dei fiumi è dolce?', 'I fiumi hanno pochi sali e li portano al mare dalle rocce (erosione). Dal mare evapora solo l’acqua e i sali restano. Nelle saline si ottiene così il sale.', ['pochi / tanti sali', 'evapora solo l’acqua']], ['cap3', 'Che cosa succede a massa e volume quando l’acqua gela?', 'La massa resta uguale, il volume aumenta (circa un decimo). Per questo il ghiaccio galleggia e una bottiglia nel freezer si gonfia.', ['massa uguale', 'volume aumenta', 'galleggia']], ['cap3', 'Cosa succede agli organismi di uno stagno durante un inverno rigido?', 'Il ghiaccio galleggia e fa da coperchio: sotto l’acqua resta liquida e i pesci sopravvivono. Ma con poca luce le piante fanno meno fotosintesi e può mancare l’ossigeno: alcuni pesci muoiono.', ['coperchio', 'fotosintesi', 'ossigeno']], ['cap3', 'Cosa succede alle rocce quando si forma il ghiaccio?', 'L’acqua nelle crepe gela, aumenta di volume e spinge. Con gelo e disgelo le crepe si allargano e la roccia si spacca e si sbriciola; in montagna ci sono frane.', ['crepe', 'volume', 'si spacca']], ['cap3', 'Che cos’è il permafrost e cosa succede se si scongela?', 'Terreno ghiacciato per almeno 2 anni, con sopra lo strato attivo. Se si scongela libera gas serra e microbi, rovina case e strade, erode le coste e danneggia gli ambienti.', ['almeno 2 anni', 'gas serra', 'danni']], ['cap4', 'Che cos’è un cristallo?', 'Una formazione minerale solida con le particelle (atomi) disposte in modo ordinato e periodico, che formano il reticolo cristallino: per questo ha una forma geometrica precisa.', ['ordinata e periodica', 'reticolo cristallino', 'forma geometrica']], ['cap4', 'Come si formano i cristalli?', 'Per evaporazione di una soluzione, per solidificazione lenta di un liquido (magma, acqua), per brinamento di un gas (neve, brina).', ['evaporazione', 'solidificazione', 'brinamento']], ['cap4', 'Da che cosa dipende la forma dei cristalli?', 'Dalla temperatura, dalla pressione e dalla velocità di evaporazione. Se l’acqua evapora piano, i cristalli sono più grandi.', ['temperatura', 'pressione', 'velocità']], ['cap4', 'Che differenza c’è tra solido cristallino e solido amorfo?', 'Cristallino: particelle ordinate e periodiche (sale, quarzo). Amorfo, “senza forma”: senza struttura cristallina precisa, particelle in disordine (vetro, ambra).', ['ordinato / disordinato', 'vetro']], ['cap4', 'Che cosa abbiamo preparato in laboratorio e che cosa abbiamo osservato?', 'Cristalli di solfato di rame (CuSO₄), azzurri, e di permanganato di potassio (KMnO₄), viola: la sua soluzione col tempo diventa marrone.', ['CuSO₄ azzurro', 'KMnO₄ viola → marrone']], ['cap4', 'Come si preparano i cristalli in classe?', 'Si scioglie la sostanza in acqua calda finché non si scioglie più, si lascia in un posto tranquillo, l’acqua evapora lentamente e crescono i cristalli. Solo con l’insegnante e con i guanti.', ['sciogliere', 'evaporazione lenta']], ['cap4', 'Che cos’è la scala di Mohs?', 'Misura la durezza dei minerali, cioè quanto resistono a essere graffiati: da 1, il talco, a 10, il diamante. Ogni minerale graffia quelli con il numero più basso.', ['durezza', 'talco 1', 'diamante 10']], ['cap4', 'Il quarzo (7) può graffiare la calcite (3)? E la calcite può graffiare il quarzo?', 'Il quarzo graffia la calcite perché ha un numero più alto; la calcite non può graffiare il quarzo.', ['numero più alto graffia']] ].map(([c, q, a, k], i) => ({ i, c, q, a, k }));
-let vFilt = 'all', vMode = 'carte';
+let vFilt = 'all', vMode = 'carte', pDir = 'w';
 function verifica() {
   S.ver = S.ver || {};
   const chC = id => CH.find(c => c.id === id);
-  app.innerHTML = `<h1>Verifica</h1><p class="lead">${VER.length} domande come quelle del maestro. Rispondi <b>a voce</b>, poi gira la carta e controlla. Sii onesto: se hai dimenticato un pezzo importante, metti “Da ripassare”.</p>
-  <div class="vt" role="group" aria-label="Modo">${[['carte', 'Flash card'], ['lista', 'Domande e risposte']].map(([k, t]) => `<button type="button" class="st" data-m="${k}" aria-pressed="${k === vMode}">${t}</button>`).join('')}</div>
+  app.innerHTML = `<h1>Verifica</h1><p class="lead">${vMode === 'parole' ? `Le ${allWords('all').length} parole del vocabolario, una carta alla volta. Di’ <b>a voce</b> il significato, poi gira la carta e controlla.` : `${VER.length} domande come quelle del maestro. Rispondi <b>a voce</b>, poi gira la carta e controlla.`} Sii onesto: se non la sapevi bene, metti “Da ripassare”.</p>
+  <div class="vt" role="group" aria-label="Modo">${[['carte', 'Flash card domande'], ['parole', 'Flash card parole'], ['lista', 'Domande e risposte']].map(([k, t]) => `<button type="button" class="st" data-m="${k}" aria-pressed="${k === vMode}">${t}</button>`).join('')}</div>
   <div class="filt" role="group" aria-label="Capitolo">${[['all', 'Tutti i capitoli'], ...CH.map(c => [c.id, `Cap. ${c.n}`])].map(([k, t]) => `<button type="button" class="st" data-f="${k}" aria-pressed="${k === vFilt}">${t}</button>`).join('')}</div>
   <div id="vbox"></div>`;
-  app.querySelector('.vt').addEventListener('click', e => { const b = e.target.closest('.st'); if (!b) return; vMode = b.dataset.m; app.querySelectorAll('.vt .st').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); });
+  app.querySelector('.vt').addEventListener('click', e => { const b = e.target.closest('.st'); if (!b) return; vMode = b.dataset.m; verifica(); });
   app.querySelector('.filt').addEventListener('click', e => { const b = e.target.closest('.st'); if (!b) return; vFilt = b.dataset.f; app.querySelectorAll('.filt .st').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); });
   const pool = () => VER.filter(v => vFilt === 'all' || v.c === vFilt);
-  function draw() { const old = $('#vbox'), box = old.cloneNode(false); old.replaceWith(box); vMode === 'lista' ? list(box) : deck(box, shuffle(pool())); }
+  function draw() { const old = $('#vbox'), box = old.cloneNode(false); old.replaceWith(box); vMode === 'lista' ? list(box) : vMode === 'parole' ? words(box) : deck(box, shuffle(pool())); }
+  function words(box) {
+    S.par = S.par || {};
+    const all = allWords(vFilt), weak = all.filter(x => S.par[x.w] === 0);
+    box.innerHTML = `<div class="vt" role="group" aria-label="Lato della carta">${[['w', 'Vedo la parola'], ['m', 'Vedo il significato']].map(([k, t]) => `<button type="button" class="st" data-d="${k}" aria-pressed="${k === pDir}">${t}</button>`).join('')}</div>
+    <p class="tip">${pDir === 'w' ? 'Leggi la parola e spiega che cosa vuol dire.' : 'Leggi il significato e trova la parola giusta.'} ${weak.length ? `Hai ${weak.length} parole da ripassare.` : ''}</p>
+    <p class="row"><button type="button" class="btn pri" id="pgo">Inizia: ${all.length} parole</button>${weak.length ? `<button type="button" class="btn" id="pko" style="background:var(--bg)">Solo da ripassare (${weak.length})</button>` : ''}</p>`;
+    box.querySelector('.vt').addEventListener('click', e => { const b = e.target.closest('.st'); if (!b) return; pDir = b.dataset.d; words(box); });
+    $('#pgo').addEventListener('click', () => pdeck(box, shuffle(all)));
+    const k = $('#pko'); if (k) k.addEventListener('click', () => pdeck(box, shuffle(weak)));
+  }
+  function pdeck(box, cards) {
+    let i = 0; const res = [];
+    const show = () => {
+      if (i >= cards.length) return end();
+      const v = cards[i], c = chC(v.c), fw = pDir === 'w';
+      box.innerHTML = `<div class="fc pc" style="--k:${c.c}"><div class="fci">
+        <div class="fcs f"><div class="qn">Parola ${i + 1} di ${cards.length} · Capitolo ${c.n}</div><div class="${fw ? 'q pw' : 'a pm'}">${fw ? v.w : v.m}</div><p class="tip">${fw ? 'Che cosa vuol dire? Dillo a voce.' : 'Qual è la parola? Dilla a voce.'}</p><div class="row" style="margin-top:auto"><button type="button" class="btn pri" id="gira">Gira la carta</button></div></div>
+        <div class="fcs b" aria-hidden="true"><div class="qn">${fw ? 'Significato' : 'La parola'}</div><div class="q pw">${v.w}</div><div class="a">${v.m}</div></div>
+      </div></div>
+      <div class="row" id="giudica" hidden><button type="button" class="btn ok2" data-r="1">La sapevo</button><button type="button" class="btn no2" data-r="0">Da ripassare</button></div>
+      <div class="bar" style="max-width:700px;margin-top:12px"><i style="width:${i / cards.length * 100}%"></i></div>`;
+      $('#gira').addEventListener('click', () => { box.querySelector('.fc').classList.add('flip'); box.querySelector('.fcs.f').setAttribute('aria-hidden', 'true'); box.querySelector('.fcs.b').removeAttribute('aria-hidden'); const g = $('#giudica'); g.hidden = false; g.querySelector('button').focus(); });
+      $('#giudica').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (!b) return; const r = +b.dataset.r; res.push([v, r]); S.par[v.w] = r; save(); i++; show(); });
+    };
+    const end = () => {
+      const ok = res.filter(x => x[1]).length, ko = res.filter(x => !x[1]).map(x => x[0]), r = ok / res.length;
+      box.innerHTML = `<div class="qcard"><div class="qq">Ne sapevi ${ok} su ${res.length}!</div><p>${r === 1 ? 'Perfetto: le sai tutte!' : r >= .7 ? 'Molto bene! Ripassa le parole che hai sbagliato.' : 'Rileggi il vocabolario dei capitoli e riprova: ce la fai.'}</p>
+      ${ko.length ? `<p><b>Da ripassare:</b></p><ul>${ko.map(v => `<li><b>${v.w}</b>: ${v.m}</li>`).join('')}</ul>` : ''}
+      <p class="row">${ko.length ? '<button type="button" class="btn pri" id="rip">Ripassa solo queste</button>' : ''}<button type="button" class="btn" id="tutte" style="background:var(--bg)">Ricomincia da capo</button></p></div>`;
+      const rp = $('#rip'); if (rp) rp.addEventListener('click', () => pdeck(box, shuffle(ko)));
+      $('#tutte').addEventListener('click', () => words(box));
+    };
+    show();
+  }
   function list(box) {
     box.innerHTML = `<p class="tip">Per il tutor: tocca una domanda per vedere la risposta. In rosso quelle segnate “da ripassare”.</p><div class="vl">${pool().map(v => { const c = chC(v.c); return `<details style="--k:${c.c}"><summary>${v.i + 1}. ${v.q} <small>(Cap. ${c.n})</small>${S.ver[v.i] === 0 ? ' <span class="ko">· da ripassare</span>' : ''}</summary><p>${v.a}</p><p><b>Parole da dire:</b> ${v.k.join(', ')}</p></details>`; }).join('')}</div>`;
   }
