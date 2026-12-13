@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Limitless</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#e9eaec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141517" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Limitless">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f6f6f7,#1c1d20);--ink:light-dark(#0d0d0e,#ececee);--mute:light-dark(#585a60,#9a9ca3);--line:light-dark(#c9cbcf,#33353a);--shade:light-dark(#d4d6da,#2a2c31);--acc:#ff4f00}
+.night{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body.night{background:#141517}
+main{max-width:640px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) calc(110px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+h1{font-weight:500;font-size:clamp(34px,9vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px}
+h2{font-weight:500;font-size:26px;line-height:1.1;letter-spacing:-.01em;margin:0 0 8px}
+h3{font-weight:600;font-size:17px;margin:0 0 6px}
+p{margin:0 0 10px}
+.mute{color:var(--mute)}
+.sm{font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sp{justify-content:space-between}
+button,input,textarea{font:inherit;color:inherit}
+.btn{min-height:52px;padding:0 22px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:500;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.acc{background:var(--acc);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.full{width:100%}
+.btn:disabled{opacity:.4}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stack>*+*{margin-top:12px}
+label{display:block;font-size:14px;color:var(--mute);margin:16px 0 6px}
+input[type=text],input[type=time],textarea{width:100%;font-size:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+textarea{min-height:92px;resize:vertical;line-height:1.5}
+input:focus,textarea:focus{border-color:var(--ink);outline:none}
+/* readout + scale */
+.readout{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:6px}
+.readout b{font-size:clamp(56px,17vw,84px);font-weight:300;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.scale{position:relative;height:86px;margin:18px 0 6px;border-bottom:2px solid var(--ink)}
+.tick{position:absolute;bottom:0;width:1px;background:var(--ink);height:10px}
+.tick.h{height:18px}
+.tick span{position:absolute;top:22px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--mute);white-space:nowrap}
+.win{position:absolute;bottom:0;height:34px;background:var(--shade);border:1px solid var(--ink);border-bottom:0;border-radius:6px 6px 0 0}
+.win.done{background:var(--ink)}
+.win span{position:absolute;bottom:42px;left:0;font-size:13px;font-weight:500;white-space:nowrap}
+.win.r span{left:auto;right:0}
+.win span small{display:block;font-weight:400;color:var(--mute)}
+.ptr{position:absolute;bottom:-8px;width:2px;height:94px;background:var(--acc)}
+.ptr::after{content:"";position:absolute;bottom:-1px;left:-6px;border:7px solid transparent;border-bottom:9px solid var(--acc);transform:translateY(0)}
+.scale-labels{height:22px}
+/* ritual cards */
+.rit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:18px}
+.rit button{background:var(--panel);border:0;text-align:left;padding:16px;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-height:132px}
+.rit button.on{background:var(--ink);color:var(--bg)}
+.rit button.on .mute{color:light-dark(#b9bbc0,#55575d)}
+.rit .t{font-size:22px;font-weight:500}
+.rit .go{margin-top:auto;font-size:14px;font-weight:500;color:var(--acc)}
+.quote{font-size:clamp(22px,6vw,28px);line-height:1.25;font-weight:400;letter-spacing:-.01em;margin:0 0 12px}
+.by{font-size:14px;color:var(--mute)}
+.ask{border-top:2px solid var(--acc);padding-top:12px;margin-top:16px;font-weight:500}
+.check{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.check:first-child{border-top:0}
+.check input{width:22px;height:22px;accent-color:var(--acc);flex:none}
+.check.done span{text-decoration:line-through;color:var(--mute)}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:22px}
+.figs div{padding:12px 0}
+.figs b{display:block;font-size:30px;font-weight:400;line-height:1.1}
+.figs span{font-size:13px;color:var(--mute)}
+/* steps */
+.seg{display:flex;gap:4px;margin:4px 0 22px}
+.seg i{flex:1;height:3px;background:var(--line);border-radius:2px}
+.seg i.on{background:var(--acc)}
+.stepk{font-size:14px;color:var(--acc);font-weight:500;margin-bottom:4px}
+.foot{position:fixed;left:0;right:0;bottom:0;padding:12px max(18px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));background:linear-gradient(transparent,var(--bg) 30%);z-index:5}
+.night .foot{background:linear-gradient(transparent,#141517 30%)}
+.foot .in{max-width:640px;margin:0 auto;display:flex;gap:10px}
+.foot .btn{flex:1}
+.foot .btn.ghost{flex:0 0 auto}
+.scale5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.scale5 button,.opts button{min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:16px}
+.scale5 button.sel,.opts button.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.stepper{display:flex;align-items:center;gap:16px}
+.stepper button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--panel);font-size:24px;cursor:pointer}
+.stepper b{font-size:44px;font-weight:300;min-width:3.2ch;text-align:center;font-variant-numeric:tabular-nums}
+.scale5 + .ends{display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-top:4px}
+/* tabs */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:4}
+nav.tabs button{flex:1;border:0;background:none;padding:12px 0 14px;min-height:58px;font-size:14px;color:var(--mute);cursor:pointer}
+nav.tabs button.on{color:var(--ink);font-weight:600;box-shadow:inset 0 2px 0 var(--acc)}
+/* diario */
+.bars{display:grid;grid-template-columns:52px minmax(0,1fr);gap:6px 10px;align-items:center;font-size:13px}
+.bars .b{display:grid;gap:2px}
+.bars .b i{display:block;height:5px;border-radius:3px}
+.legend{display:flex;gap:14px;font-size:13px;color:var(--mute);margin:8px 0 14px;flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:10px;height:5px;border-radius:2px;margin-right:6px;vertical-align:middle;background:var(--c)}
+details{border-top:1px solid var(--line);padding:12px 0}
+details summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:10px}
+details summary::-webkit-details-marker{display:none}
+details dl{margin:10px 0 0;font-size:15px}
+details dt{color:var(--mute);font-size:13px;margin-top:8px}
+details dd{margin:0}
+.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;z-index:10}
+.moon{width:120px;height:120px;border-radius:50%;box-shadow:inset -26px -6px 0 0 #ececee;margin:30px 0 24px;transform:rotate(-20deg)}
+</style>
+</head>
+<body>
+<main id="app"><h1>Limitless</h1><p class="mute">Caricamento…</p></main>
+<div id="foot"></div>
+<nav class="tabs" id="tabs" hidden>
+ <button data-v="oggi">Oggi</button>
+ <button data-v="diario">Diario</button>
+ <button data-v="impostazioni">Impostazioni</button>
+</nav>
+<script>
+{
+/* ---------- dati ---------- */
+const KEY='limitless.v1';
+const def=()=>({name:'',morning:'07:00',evening:'23:00',days:{}});
+let S;
+try{S=Object.assign(def(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=def()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const pad=n=>String(n).padStart(2,'0');
+const keyOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+// la giornata cambia alle 4 del mattino: il rituale delle 23 che sconfina dopo mezzanotte resta sul giorno giusto
+const dayKey=(off=0)=>{const d=new Date(Date.now()-4*3600e3);d.setDate(d.getDate()+off);return keyOf(d)};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const day=k=>(S.days[k]||(S.days[k]={}));
+const fmt=k=>new Date(k+'T12:00').toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'});
+const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2000)};
+const mins=t=>{const[a,b]=t.split(':').map(Number);return a*60+b};
+
+/* ---------- pensieri (citazioni verificate, con opera) ---------- */
+const Q=[
+['Delle cose, alcune dipendono da noi, altre no.','Epitteto','Manuale, 1','Cosa dipende davvero da me, oggi?'],
+['Non sono le cose a turbare gli uomini, ma i giudizi che essi danno delle cose.','Epitteto','Manuale, 5','Quale giudizio rischio di aggiungere ai fatti, oggi?'],
+['Mentre si rimanda, la vita passa.','Seneca','Lettere a Lucilio, 1','Cosa sto rimandando che conta davvero?'],
+['Il più grande rimedio dell’ira è il rinvio.','Seneca','L’ira, II, 29','Dove oggi mi servirà aspettare prima di rispondere?'],
+['Al mattino comincia col dire a te stesso: incontrerò un indiscreto, un ingrato, un prepotente…','Marco Aurelio','Ricordi, II, 1','Chi incontrerò oggi, e come voglio essere con lui?'],
+['Il modo migliore di difendersi è non diventare simili a chi ci offende.','Marco Aurelio','Ricordi, VI, 6','Quale comportamento altrui non voglio copiare, oggi?'],
+['Diventiamo giusti compiendo azioni giuste, temperanti compiendo azioni temperanti, coraggiosi compiendo azioni coraggiose.','Aristotele','Etica Nicomachea, II','Quale azione di oggi mi rende la persona che voglio essere?'],
+['Una vita senza ricerca non è degna di essere vissuta.','Socrate','in Platone, Apologia, 38a','Quale domanda voglio esplorare oggi?'],
+['Quando sai una cosa, riconosci di saperla; quando non la sai, riconosci di non saperla: questo è sapere.','Confucio','Dialoghi, II, 17','Su cosa oggi fingo di sapere più di quello che so?'],
+['Dei desideri, alcuni sono naturali e necessari, altri naturali e non necessari, altri ancora vani.','Epicuro','Lettera a Meneceo','Quale desiderio di oggi è vano?'],
+['Spostati un po’, che mi togli il sole.','Diogene di Sinope','in Diogene Laerzio, Vite, VI','Di quale approvazione posso fare a meno, oggi?'],
+['Mi è parso più conveniente andare dietro alla verità effettuale della cosa, che all’immaginazione di essa.','Machiavelli','Il Principe, XV','Dove oggi sto guardando le cose come vorrei che fossero, e non come sono?'],
+['Il talento colpisce un bersaglio che nessun altro può colpire; il genio colpisce un bersaglio che nessun altro può vedere.','Schopenhauer','Il mondo come volontà e rappresentazione, II','Quale bersaglio vedo io, che gli altri non vedono?'],
+['Come si diventa ciò che si è.','Nietzsche','Ecce homo (sottotitolo)','Chi sto diventando con quello che faccio ogni giorno?'],
+['Chi ha un perché per vivere sopporta quasi ogni come.','Nietzsche','Crepuscolo degli idoli','Qual è il mio perché, oggi?'],
+['All’uomo si può togliere tutto, tranne una cosa: l’ultima delle libertà umane, scegliere il proprio atteggiamento in ogni circostanza.','Viktor Frankl','Uno psicologo nei lager','Quale atteggiamento scelgo per la situazione più difficile di oggi?'],
+['L’uomo è condannato a essere libero.','Sartre','L’esistenzialismo è un umanismo','Quale scelta sto evitando di fare?'],
+['Bisogna immaginare Sisifo felice.','Camus','Il mito di Sisifo','Cosa posso fare oggi per il piacere di farlo, non per il risultato?'],
+['La vita può essere capita solo all’indietro, ma va vissuta in avanti.','Kierkegaard','Diari, 1843','Quale passo avanti faccio oggi, anche senza capire tutto?'],
+['Chi conosce gli altri è sapiente; chi conosce sé stesso è illuminato. Chi vince gli altri è forte; chi vince sé stesso è potente.','Laozi','Tao Te Ching, 33','In quale momento di oggi voglio vincere me stesso?'],
+['Un viaggio di mille li comincia con un passo.','Laozi','Tao Te Ching, 64','Qual è il primo passo, piccolo, di oggi?'],
+['Colpiti da una freccia, perché lasciarsi colpire da una seconda?','Il Buddha','Sallatha Sutta (in sintesi)','Quale “seconda freccia” rischio di tirarmi da solo oggi?'],
+['Un affetto che è una passione cessa di essere passione appena ce ne formiamo un’idea chiara e distinta.','Spinoza','Etica, V, 3','Quale emozione voglio capire meglio, oggi?'],
+['Il mio mestiere e la mia arte è vivere.','Montaigne','Saggi, II, 6','Cosa vuol dire, per me, vivere bene oggi?'],
+['Dividere ciascuna delle difficoltà in tante parti quante è possibile e necessario per risolverle meglio.','Cartesio','Discorso sul metodo, II','Quale difficoltà di oggi posso dividere in parti?'],
+['Rivendica te a te stesso.','Seneca','Lettere a Lucilio, 1','A chi o a cosa sto regalando il mio tempo senza volerlo?']
+];
+const NIGHT=[
+['Non lasciare che il sonno scenda sui tuoi occhi prima di aver ripassato ogni azione del giorno.','Versi aurei pitagorici'],
+['Considera ogni giorno come una vita a sé.','Seneca, Lettere a Lucilio, 101'],
+['Andando a dormire, diciamo lieti e sereni: ho vissuto.','Seneca, Lettere a Lucilio, 12'],
+['Il saggio non accumula: più fa per gli altri, più ha per sé.','Laozi, Tao Te Ching, 81'],
+['Che cosa c’è di più bello di questa abitudine di esaminare l’intera giornata?','Seneca, L’ira, III, 36'],
+['La felicità della tua vita dipende dalla qualità dei tuoi pensieri.','Marco Aurelio, Ricordi, V, 16']
+];
+const qOf=k=>{const d=new Date(k+'T12:00');const n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);return Q[(n+d.getFullYear())%Q.length]};
+const nOf=k=>NIGHT[Number(k.slice(-2))%NIGHT.length];
+
+/* ---------- rituali ---------- */
+const MORNING=['Check-in','Pensiero del giorno','Premeditazione','Intenzione'];
+const EVENING=['Esame di Seneca','La domanda del mattino','Missione','Tre cose andate bene','Domani','Buonanotte'];
+
+let view='oggi',step=0;
+const app=document.getElementById('app'),foot=document.getElementById('foot'),tabs=document.getElementById('tabs');
+const go=(v,s=0)=>{view=v;step=s;render();scrollTo(0,0)};
+tabs.onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};
+
+// campi: data-k="m.hard" o "m.prios.0.t"
+const getP=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+const setP=(o,p,v)=>{const ks=p.split('.');let a=o;ks.slice(0,-1).forEach((k,i)=>{if(a[k]==null)a[k]=/^\d+$/.test(ks[i+1])?[]:{};a=a[k]});a[ks.at(-1)]=v};
+const T=(k,ph='',area=true)=>{const v=esc(getP(day(dayKey()),k)??'');return area?`<textarea data-k="${k}" placeholder="${esc(ph)}">${v}</textarea>`:`<input type="text" data-k="${k}" placeholder="${esc(ph)}" value="${v}">`};
+app.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;setP(day(dayKey()),k,e.target.value);save()});
+app.addEventListener('click',e=>{
+ const b=e.target.closest('[data-set]');if(!b)return;
+ const[k,v]=b.dataset.set.split('=');setP(day(dayKey()),k,isNaN(v)?v:Number(v));save();render();
+});
+
+function scale5(k,lo,hi){const v=getP(day(dayKey()),k);return `<div class="scale5">${[1,2,3,4,5].map(n=>`<button data-set="${k}=${n}" class="${v===n?'sel':''}" aria-label="${n}">${n}</button>`).join('')}</div><div class="ends"><span>${lo}</span><span>${hi}</span></div>`}
+
+function render(){
+ const night=view==='sera';
+ document.body.classList.toggle('night',night);
+ document.documentElement.classList.toggle('night',night);
+ foot.innerHTML='';
+ if(!S.name){tabs.hidden=true;return welcome()}
+ tabs.hidden=(view==='mattino'||view==='sera');
+ tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
+ ({oggi,mattino,sera,diario,impostazioni})[view]();
+}
+
+/* ---------- benvenuto ---------- */
+function welcome(){
+ app.innerHTML=`<div class="stack" style="padding-top:8vh">
+ <h1>Limitless</h1>
+ <p class="mute" style="font-size:18px">Ogni giorno si apre e si chiude con un rituale breve: al mattino per scegliere come vuoi essere, alla sera per guardare com’è andata. Cinque minuti, la filosofia come compagna.</p>
+ <label for="nm">Come ti chiami?</label><input type="text" id="nm" autocomplete="given-name">
+ <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label for="tm">Mattino</label><input type="time" id="tm" value="${S.morning}"></div><div style="flex:1"><label for="te">Sera</label><input type="time" id="te" value="${S.evening}"></div></div>
+ <p class="sm mute" style="margin-top:14px">I dati restano solo su questo telefono. Limitless è allenamento, non terapia.</p>
+ </div>`;
+ foot.innerHTML=`<div class="foot"><div class="in"><button class="btn acc" id="go">Inizia</button></div></div>`;
+ document.getElementById('go').onclick=()=>{const n=document.getElementById('nm').value.trim();if(!n)return document.getElementById('nm').focus();S.name=n;S.morning=document.getElementById('tm').value||'07:00';S.evening=document.getElementById('te').value||'23:00';save();go('oggi')};
+}
+
+/* ---------- oggi ---------- */
+function oggi(){
+ const k=dayKey(),d=day(k),now=new Date(),nm=now.getHours()*60+now.getMinutes()+(now.getHours()<4?1440:0);
+ const A=5*60,B=25*60,pos=m=>Math.min(100,Math.max(0,(m-A)/(B-A)*100));
+ const mM=mins(S.morning),mE=mins(S.evening)+(mins(S.evening)<4*60?1440:0);
+ const mDone=!!d.m?.done,eDone=!!d.e?.done;
+ const evening=nm>=(mM+mE)/2;
+ const next=!mDone&&!evening?'mattino':!eDone&&evening?'sera':null;
+ const hour=now.getHours(),saluto=hour<4||hour>=18?'Buonasera':hour<13?'Buongiorno':'Buon pomeriggio';
+ const q=qOf(k);
+ const ticks=[];for(let h=6;h<=24;h+=1)ticks.push(`<div class="tick ${h%3===0?'h':''}" style="left:${pos(h*60)}%">${h%3===0?`<span>${pad(h%24)}</span>`:''}</div>`);
+ const prios=(d.m?.prios||[]).filter(p=>p&&p.t);
+ app.innerHTML=`
+ <div class="row sp"><span class="mute">${now.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})}</span><span class="mute sm">Limitless</span></div>
+ <div class="readout"><b id="clock">${pad(now.getHours())}:${pad(now.getMinutes())}</b><span style="text-align:right">${saluto},<br><b style="font-size:20px;font-weight:500;letter-spacing:0">${esc(S.name)}</b></span></div>
+ <div class="scale" aria-hidden="true">
+  ${ticks.join('')}
+  <div class="win ${mDone?'done':''}" style="left:${pos(mM)}%;width:${pos(mM+60)-pos(mM)}%"><span>Mattino<small>${mDone?'fatto':S.morning}</small></span></div>
+  <div class="win r ${eDone?'done':''}" style="left:${Math.min(pos(mE),100-(pos(mE+60)-pos(mE)))}%;width:${pos(mE+60)-pos(mE)}%"><span>Sera<small>${eDone?'fatta':S.evening}</small></span></div>
+  <div class="ptr" style="left:${pos(nm)}%"></div>
+ </div>
+ <div class="scale-labels"></div>
+ <div class="rit">
+  <button id="bm" class="${next==='mattino'?'on':''}"><span class="mute sm">${S.morning}</span><span class="t">Mattino</span><span class="mute sm">${mDone?'Fatto':'Check-in, pensiero, premeditazione, intenzione'}</span><span class="go">${mDone?'Rivedi':'Inizia'} →</span></button>
+  <button id="be" class="${next==='sera'?'on':''}"><span class="mute sm">${S.evening}</span><span class="t">Sera</span><span class="mute sm">${eDone?'Fatto':'Esame, missione, tre cose, domani'}</span><span class="go">${eDone?'Rivedi':'Inizia'} →</span></button>
+ </div>
+ <section style="margin-top:28px">
+  <p class="stepk">Pensiero del giorno</p>
+  <p class="quote">«${esc(q[0])}»</p><p class="by">${esc(q[1])} · ${esc(q[2])}</p>
+  <p class="ask">${esc(q[3])}</p>
+ </section>
+ ${d.m?.mission||prios.length?`<section class="panel" style="margin-top:22px"><p class="stepk">Oggi</p>${d.m?.mission?`<h3>${esc(d.m.mission)}</h3>`:''}<div id="pl"></div></section>`:''}
+ <div class="figs"><div><b>${streak()}</b><span>giorni di fila</span></div><div><b>${count('m')}</b><span>mattine</span></div><div><b>${count('e')}</b><span>sere</span></div></div>`;
+ document.getElementById('bm').onclick=()=>go('mattino',mDone?MORNING.length:0);
+ document.getElementById('be').onclick=()=>go('sera',eDone?EVENING.length-1:0);
+ const pl=document.getElementById('pl');
+ if(pl)pl.innerHTML=(d.m.prios||[]).map((p,i)=>p&&p.t?`<label class="check ${p.done?'done':''}" style="margin:0;color:inherit;font-size:16px"><input type="checkbox" data-i="${i}" ${p.done?'checked':''}><span>${esc(p.t)}</span></label>`:'').join('');
+ pl&&pl.querySelectorAll('input').forEach(c=>c.onchange=()=>{d.m.prios[c.dataset.i].done=c.checked;save();render()});
+}
+const count=r=>Object.values(S.days).filter(d=>d[r]?.done).length;
+function streak(){let n=0;for(let i=0;;i--){const d=S.days[dayKey(i)];if(d&&(d.m?.done||d.e?.done))n++;else if(i===0)continue;else break}return n}
+
+/* ---------- passi ---------- */
+function steps(names,cur){return `<div class="seg">${names.map((_,i)=>`<i class="${i<=cur?'on':''}"></i>`).join('')}</div><p class="stepk">${cur+1} di ${names.length} · ${names[cur]}</p>`}
+function footer(back,next,label,acc){
+ foot.innerHTML=`<div class="foot"><div class="in"><button class="btn ghost" id="fb">${back?'Indietro':'Chiudi'}</button><button class="btn ${acc?'acc':''}" id="fn">${label}</button></div></div>`;
+ document.getElementById('fb').onclick=back||(()=>go('oggi'));
+ document.getElementById('fn').onclick=next;
+}
+
+function mattino(){
+ const k=dayKey(),d=day(k);d.m=d.m||{};
+ if(d.m.sleep==null)d.m.sleep=7;
+ if(!d.m.prios){const y=S.days[dayKey(-1)]?.e?.dump||'';d.m.prios=y.split('\n').map(s=>s.trim()).filter(Boolean).slice(0,3).map(t=>({t,done:false}));while(d.m.prios.length<3)d.m.prios.push({t:'',done:false})}
+ const q=qOf(k);d.m.q=q[3];save();
+ if(step>=MORNING.length){
+  app.innerHTML=`<p class="stepk">Mattino · fatto</p><h1>La giornata è impostata.</h1>
+  <div class="panel stack"><div><p class="by">Domanda di oggi</p><h3>${esc(q[3])}</h3></div>
+  ${d.m.hard?`<div><p class="by">Momento difficile</p><p>${esc(d.m.hard)}</p></div>`:''}
+  ${d.m.how?`<div><p class="by">Come voglio essere</p><p>${esc(d.m.how)}</p></div>`:''}
+  ${d.m.mission?`<div><p class="by">Missione</p><p>${esc(d.m.mission)}</p></div>`:''}</div>
+  <p class="mute" style="margin-top:16px">Stasera alle ${S.evening} ci torni sopra.</p>`;
+  return footer(()=>go('mattino',MORNING.length-1),()=>go('oggi'),'Vai a oggi',true);
+ }
+ const body=[
+  ()=>`<h2>Come stai entrando nella giornata?</h2>
+   <label>Ore di sonno</label><div class="stepper"><button data-set="m.sleep=${Math.max(0,d.m.sleep-.5)}" aria-label="Meno">−</button><b>${String(d.m.sleep).replace('.',',')}</b><button data-set="m.sleep=${Math.min(12,d.m.sleep+.5)}" aria-label="Più">+</button></div>
+   <label>Qualità del sonno</label>${scale5('m.sq','pessima','ottima')}
+   <label>Energia</label>${scale5('m.energy','scarica','piena')}
+   <label>Umore</label>${scale5('m.mood','basso','ottimo')}`,
+  ()=>`<p class="quote" style="margin-top:8px">«${esc(q[0])}»</p><p class="by">${esc(q[1])} · ${esc(q[2])}</p>
+   <p class="ask">${esc(q[3])}</p>
+   <label for="f1">Prima intuizione (facoltativa). Stasera ci torni sopra.</label>${T('m.first','Scrivi quello che ti viene, senza pensarci troppo')}`,
+  ()=>`<h2>Prevedi il momento difficile.</h2><p class="mute">Gli Stoici lo chiamavano premeditazione: immaginare prima l’ostacolo, per non esserne travolti.</p>
+   <label>Qual è il momento più difficile di oggi?</label>${T('m.hard','Una riunione, una persona, una scadenza, la partita…')}
+   <label>Come voglio comportarmi in quel momento?</label>${T('m.how','Una frase concreta: cosa farò o dirò')}`,
+  ()=>`<h2>La missione di oggi.</h2><p class="mute">Una sola azione che, fatta, renderà la giornata riuscita. Poi al massimo tre priorità.</p>
+   <label>Missione</label>${T('m.mission','es. ascoltare fino in fondo prima di rispondere',false)}
+   <label>Tre priorità</label>${[0,1,2].map(i=>T(`m.prios.${i}.t`,['Prima','Seconda','Terza'][i]+' priorità',false)).join('<div style="height:8px"></div>')}`
+ ];
+ app.innerHTML=steps(MORNING,step)+body[step]();
+ footer(step?()=>go('mattino',step-1):null,()=>{if(step===MORNING.length-1){d.m.done=new Date().toISOString();save()}go('mattino',step+1)},step===MORNING.length-1?'Inizia la giornata':'Avanti',step===MORNING.length-1);
+}
+
+function sera(){
+ const k=dayKey(),d=day(k);d.e=d.e||{};const m=d.m||{};
+ const body=[
+  ()=>`<h2>L’esame della giornata.</h2><p class="mute">Ogni sera Seneca si poneva tre domande prima di dormire. Bastano poche parole.</p>
+   <label>Quale mio difetto ho curato oggi?</label>${T('e.s1','',false)}
+   <label>A quale cattiva abitudine mi sono opposto?</label>${T('e.s2','',false)}
+   <label>In cosa sono migliore di ieri?</label>${T('e.s3','',false)}`,
+  ()=>`<p class="ask" style="margin-top:4px;border-top:0;padding-top:0;font-size:22px;font-weight:400;line-height:1.3">${esc(m.q||qOf(k)[3])}</p>
+   ${m.first?`<p class="mute sm">Stamattina avevi scritto: «${esc(m.first)}»</p>`:''}
+   <label>Dopo averla vissuta, cosa rispondi?</label>${T('e.answer','Cosa hai scoperto oggi?')}`,
+  ()=>`<h2>${m.mission?esc(m.mission):'La missione di oggi'}</h2>
+   ${m.mission?'':`<p class="mute">Stamattina non hai fissato una missione. Va bene: guarda come è andata la giornata.</p>`}
+   ${m.mission?`<label>L’hai fatta?</label><div class="opts">${[['si','Sì'],['parte','In parte'],['no','No']].map(([v,l])=>`<button data-set="e.mission=${v}" class="${d.e.mission===v?'sel':''}">${l}</button>`).join('')}</div>`:''}
+   <label>Cosa è successo? Una riga.</label>${T('e.note','',false)}
+   ${(m.prios||[]).some(p=>p&&p.t)?`<label>Priorità</label><div class="panel" id="pr" style="padding:4px 16px"></div>`:''}`,
+  ()=>`<h2>Tre cose andate bene.</h2><p class="mute">Anche piccole. E per ognuna, se vuoi, perché è andata bene.</p>
+   ${[0,1,2].map(i=>`<label>${i+1}.</label>${T(`e.good.${i}`,'',false)}`).join('')}`,
+  ()=>`<h2>Svuota la testa per domani.</h2><p class="mute">Una cosa per riga. Le prime tre diventeranno le priorità di domattina, così ora puoi lasciarle andare.</p>
+   ${T('e.dump','chiamare l’impresa per il sopralluogo\npreparare la presentazione…')}`,
+  ()=>{const n=nOf(k);return `<div class="moon" aria-hidden="true"></div><h1>Buonanotte, ${esc(S.name)}.</h1>
+   <p class="quote" style="font-size:22px">«${esc(n[0])}»</p><p class="by">${esc(n[1])}</p>
+   <p class="mute" style="margin-top:22px">Ora lo schermo si spegne. Domattina alle ${S.morning}.</p>`}
+ ];
+ app.innerHTML=(step<EVENING.length-1?steps(EVENING,step):'')+body[step]();
+ const pr=document.getElementById('pr');
+ if(pr){pr.innerHTML=m.prios.map((p,i)=>p&&p.t?`<label class="check ${p.done?'done':''}" style="margin:0;color:inherit;font-size:16px"><input type="checkbox" data-i="${i}" ${p.done?'checked':''}><span>${esc(p.t)}</span></label>`:'').join('');
+  pr.querySelectorAll('input').forEach(c=>c.onchange=()=>{m.prios[c.dataset.i].done=c.checked;save();c.closest('.check').classList.toggle('done',c.checked)})}
+ if(step===EVENING.length-1){foot.innerHTML=`<div class="foot"><div class="in"><button class="btn full" id="fn">Chiudi</button></div></div>`;document.getElementById('fn').onclick=()=>go('oggi');return}
+ footer(step?()=>go('sera',step-1):null,()=>{if(step===EVENING.length-2){d.e.done=new Date().toISOString();save()}go('sera',step+1)},step===EVENING.length-2?'Chiudi la giornata':'Avanti',step===EVENING.length-2);
+}
+
+/* ---------- diario ---------- */
+function diario(){
+ const keys=Object.keys(S.days).filter(k=>S.days[k].m?.done||S.days[k].e?.done).sort().reverse();
+ const last=[];for(let i=-13;i<=0;i++)last.push(dayKey(i));
+ const C={s:'#0d0d0e',e:'#ff4f00',u:'#8a8d94'};
+ app.innerHTML=`<h1>Diario</h1>
+ <p class="mute">Gli ultimi 14 giorni: sonno, energia e umore del mattino.</p>
+ <div class="legend"><span style="--c:var(--ink)">Sonno (su 9 ore)</span><span style="--c:var(--acc)">Energia</span><span style="--c:#8a8d94">Umore</span></div>
+ <div class="bars">${last.map(k=>{const m=S.days[k]?.m||{};return `<span class="mute">${fmt(k).split(' ').slice(0,2).join(' ')}</span><div class="b">${m.done?`<i style="width:${Math.min(100,(m.sleep||0)/9*100)}%;background:var(--ink)"></i><i style="width:${(m.energy||0)*20}%;background:var(--acc)"></i><i style="width:${(m.mood||0)*20}%;background:#8a8d94"></i>`:'<i style="width:100%;background:var(--shade)"></i>'}</div>`}).join('')}</div>
+ <h2 style="margin-top:30px">Giornate</h2>
+ ${keys.length?keys.map(k=>{const d=S.days[k],m=d.m||{},e=d.e||{};const row=(t,v)=>v?`<dt>${t}</dt><dd>${esc(v)}</dd>`:'';
+  return `<details><summary><span>${fmt(k)}</span><span class="mute sm">${m.done?'mattino':''}${m.done&&e.done?' · ':''}${e.done?'sera':''}</span></summary><dl>
+  ${row('Domanda',m.q)}${row('Risposta della sera',e.answer)}${row('Missione',m.mission?m.mission+(e.mission?` — ${({si:'fatta',parte:'in parte',no:'non fatta'})[e.mission]}`:''):'')}
+  ${row('Momento difficile',m.hard)}${row('Come volevo essere',m.how)}${row('Difetto curato',e.s1)}${row('Abitudine contrastata',e.s2)}${row('Migliore in',e.s3)}
+  ${row('Tre cose andate bene',(e.good||[]).filter(Boolean).join(' · '))}${row('Nota',e.note)}</dl></details>`}).join(''):`<p class="mute">Qui compariranno le tue giornate dopo il primo rituale.</p>`}`;
+}
+
+/* ---------- impostazioni ---------- */
+function impostazioni(){
+ app.innerHTML=`<h1>Impostazioni</h1>
+ <label for="nm">Nome</label><input type="text" id="nm" value="${esc(S.name)}">
+ <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label for="tm">Mattino</label><input type="time" id="tm" value="${S.morning}"></div><div style="flex:1"><label for="te">Sera</label><input type="time" id="te" value="${S.evening}"></div></div>
+ <h2 style="margin-top:30px">Promemoria sull’iPhone</h2>
+ <ol class="mute" style="padding-left:20px">
+  <li>Aggiungi Limitless alla schermata Home: Condividi → Aggiungi alla schermata Home.</li>
+  <li>Apri l’app Comandi → Automazione → Nuova automazione → Ora del giorno: ${S.morning}, ogni giorno, Esegui immediatamente.</li>
+  <li>Azione: Apri URL, con l’indirizzo di questa pagina. Ripeti per le ${S.evening}.</li>
+ </ol>
+ <h2 style="margin-top:30px">I tuoi dati</h2>
+ <p class="mute">Sono salvati solo in questo browser. Fai una copia ogni tanto.</p>
+ <div class="row"><button class="btn ghost" id="cp">Copia i dati</button><button class="btn ghost" id="dl">Scarica i dati</button><button class="btn ghost" id="rs" style="color:var(--acc)">Cancella tutto</button></div>`;
+ const bind=(id,f)=>document.getElementById(id).onchange=e=>{S[f]=e.target.value.trim()||S[f];save();toast('Salvato')};
+ bind('nm','name');bind('tm','morning');bind('te','evening');
+ document.getElementById('cp').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));toast('Copiati')}catch(e){toast('Copia non riuscita')}};
+ document.getElementById('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='limitless-'+dayKey()+'.json';a.click()};
+ let armed=false;document.getElementById('rs').onclick=e=>{if(!armed){armed=true;e.target.textContent='Tocca ancora per confermare';return}try{localStorage.removeItem(KEY)}catch(_){}S=def();go('oggi')};
+}
+
+render();
+setInterval(()=>{if(view==='oggi'&&document.getElementById('clock')){const n=new Date(),t=pad(n.getHours())+':'+pad(n.getMinutes());if(document.getElementById('clock').textContent!==t)render()}},20000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&view==='oggi')render()});
+}
+</script>
+</body>
+</html>

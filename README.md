@@ -43,3 +43,13 @@ parcheggio distrazioni, svuota-testa con 3 priorità, registro dei pensieri, pia
 "se… allora…", frasi per dire di no). Dati solo sul dispositivo. Non fa diagnosi.
 
 Sito: https://malichin.github.io/Feyman-AG-01/passo/
+
+## Limitless (`limitless/`)
+
+Il rituale quotidiano: mattino (check-in, pensiero filosofico con domanda,
+premeditazione, missione e tre priorità) e sera (le tre domande di Seneca,
+risposta alla domanda del mattino, missione, tre cose andate bene, svuota la
+testa per domani). Diario con sonno, energia e umore degli ultimi 14 giorni.
+Dati solo sul dispositivo.
+
+Sito: https://malichin.github.io/Feyman-AG-01/limitless/
