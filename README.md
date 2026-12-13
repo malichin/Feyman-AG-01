@@ -33,3 +33,13 @@ calcolare il tuo fabbisogno calorico e adattare il programma.
 L'app fornisce linee guida scientifiche generali, non un consulto medico
 personalizzato. In caso di dolore persistente o peggiorativo, consulta un
 professionista sanitario.
+
+## Un passo alla volta (`passo/`)
+
+Percorso gratuito di 28 giorni per smettere di rimandare: check-in (giorni 1, 14
+e 28), un esercizio al giorno ispirato alla terapia cognitivo-comportamentale e
+strumenti sempre disponibili (primo passo da 2 minuti, timer di concentrazione con
+parcheggio distrazioni, svuota-testa con 3 priorità, registro dei pensieri, piani
+"se… allora…", frasi per dire di no). Dati solo sul dispositivo. Non fa diagnosi.
+
+Sito: https://malichin.github.io/Feyman-AG-01/passo/

@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Un passo alla volta</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#1f6f5c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Un passo">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf8f2,#14201c);--card:light-dark(#ffffff,#1d2c27);--soft:light-dark(#f1ece1,#243731);
+--ink:light-dark(#22302b,#eef3ef);--mute:light-dark(#5f6b66,#a7b5ae);--line:light-dark(#e6dfd1,#2f453e);
+--green:#1f6f5c;--green2:light-dark(#dcefe7,#1f3e35);--amber:#f2a541;--red:#d9604c}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+h1,h2,h3{line-height:1.2;margin:0 0 8px;font-weight:800}
+h1{font-size:28px}h2{font-size:22px}h3{font-size:18px}
+p{margin:6px 0}
+main{max-width:640px;margin:0 auto;padding:18px 16px 30px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.top .back{background:none;border:0;color:var(--ink);font-size:26px;width:44px;height:44px;border-radius:50%;cursor:pointer}
+.top .back:hover{background:var(--soft)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px 18px;margin:12px 0}
+.card.hero{background:var(--green);color:#fff;border:0}
+.card.hero .mute{color:#d7ece4}
+.card.soft{background:var(--soft);border:0}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.kicker{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+.hero .kicker{color:var(--amber)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 20px;border-radius:999px;border:0;background:var(--green);color:#fff;font:800 16px Nunito,sans-serif;cursor:pointer;text-decoration:none}
+.btn.amber{background:var(--amber);color:#2a1d05}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tool{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;cursor:pointer;color:var(--ink);font:inherit;min-height:110px}
+.tool b{font-size:17px}.tool span{font-size:14px;color:var(--mute)}
+.tool i{font-style:normal;font-size:26px}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input[type=text],textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+textarea{min-height:84px;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--green)}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:8px 0;font:700 17px Nunito,sans-serif;color:var(--ink);cursor:pointer}
+.opt:hover{border-color:var(--green)}
+.opt.sel{border-color:var(--green);background:var(--green2)}
+.bar{height:12px;border-radius:999px;background:var(--soft);overflow:hidden}
+.bar>div{height:100%;border-radius:999px}
+.prog{height:6px;background:var(--soft);border-radius:999px;margin:0 0 18px;overflow:hidden}
+.prog>div{height:100%;background:var(--green)}
+.check{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.check:last-child{border:0}
+.check input{width:24px;height:24px;accent-color:var(--green);flex:none}
+.check.done span{text-decoration:line-through;color:var(--mute)}
+.check .x{margin-left:auto;background:none;border:0;color:var(--mute);font-size:20px;cursor:pointer;min-width:36px;min-height:36px}
+.week h3{margin-top:18px}
+.day{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:6px 0;font:inherit;color:var(--ink);cursor:pointer}
+.day .n{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--soft)}
+.day.done .n{background:var(--green);color:#fff}
+.day.now{border:2px solid var(--amber)}
+.day.locked{opacity:.55}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:700 14px Nunito,sans-serif;cursor:pointer}
+.chip.sel{background:var(--green);border-color:var(--green);color:#fff}
+.clock{font-size:64px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;margin:10px 0}
+.stat{display:flex;gap:10px}
+.stat>div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;text-align:center}
+.stat b{display:block;font-size:26px}
+.stat span{font-size:13px;color:var(--mute)}
+.script{background:var(--soft);border-radius:14px;padding:12px 14px;margin:8px 0;display:flex;gap:10px;align-items:flex-start}
+.script p{margin:0;flex:1}
+.script button{flex:none}
+.timerbar{position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));background:var(--amber);color:#2a1d05;font-weight:800;text-align:center;padding:8px;cursor:pointer;border:0;width:100%;font-family:Nunito,sans-serif;font-size:15px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav.tabs button{flex:1;background:none;border:0;color:var(--mute);font:700 12px Nunito,sans-serif;padding:8px 0 10px;min-height:64px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav.tabs button i{font-style:normal;font-size:22px}
+nav.tabs button.on{color:var(--green)}
+.note{border-left:4px solid var(--amber);padding:8px 12px;background:var(--soft);border-radius:0 12px 12px 0;font-size:15px}
+details summary{cursor:pointer;font-weight:700}
+ol,ul{padding-left:22px;margin:6px 0}
+.toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:700;z-index:10}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="timerslot"></div>
+<nav class="tabs" id="tabs" hidden>
+  <button data-v="oggi"><i>☀️</i>Oggi</button>
+  <button data-v="percorso"><i>🗺️</i>Percorso</button>
+  <button data-v="strumenti"><i>🧰</i>Strumenti</button>
+  <button data-v="progressi"><i>📈</i>Progressi</button>
+</nav>
+<script>
+/* ===================== Dati ===================== */
+const KEY = 'passo.v1';
+const defaults = () => ({name:'', start:null, days:{}, checkins:[], lists:{}, dump:'', sessions:[], thoughts:[], plans:[], tasks:[], parked:[], timer:null, active:[]});
+let S;
+try { S = Object.assign(defaults(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch { S = defaults(); }
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+const pad = n => String(n).padStart(2, '0');
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Math.random().toString(36).slice(2, 9);
+const fmtDate = d => new Date(d + 'T12:00').toLocaleDateString('it-IT', {day:'numeric', month:'short'});
+function markActive(){ const t = today(); if (!S.active.includes(t)) S.active.push(t); save(); }
+function toast(msg){ const el = document.createElement('div'); el.className = 'toast'; el.textContent = msg; document.body.append(el); setTimeout(() => el.remove(), 2200); }
+
+/* ===================== Check-in ===================== */
+const AREAS = {
+  avvio:{label:'Iniziare', color:'#d9604c', tip:'Il blocco sta soprattutto nel cominciare. Aiutano: il primo passo ridicolo, la regola dei 5 minuti e i piani “se… allora…”.', tools:['sblocca','piani']},
+  attenzione:{label:'Attenzione', color:'#f2a541', tip:'La mente salta da una cosa all’altra. Aiutano: sessioni di concentrazione brevi, il telefono lontano, il parcheggio delle distrazioni.', tools:['focus','svuota']},
+  finire:{label:'Portare a termine', color:'#4f8fc0', tip:'Inizi tante cose ma fatichi a chiuderle. Aiutano: definire cosa vuol dire “finito”, tre priorità al giorno e spezzare i compiti grandi.', tools:['svuota','sblocca']},
+  pensieri:{label:'Pensieri che frenano', color:'#8a63c9', tip:'Dubbio, perfezionismo e paura di deludere gli altri pesano molto. Aiutano: il registro dei pensieri, il “abbastanza buono” e imparare a dire di no.', tools:['pensieri','no']}
+};
+const QUESTIONS = [
+  ['avvio','So cosa devo fare, ma non riesco a cominciare.'],
+  ['attenzione','Mi distraggo facilmente quando un compito è noioso o mi pesa.'],
+  ['finire','Inizio molte cose e le lascio a metà.'],
+  ['pensieri','Penso che quello che faccio non sarà abbastanza buono.'],
+  ['avvio','Rimando finché la scadenza non è vicinissima.'],
+  ['attenzione','Prendo il telefono “per un attimo” e passa molto più tempo.'],
+  ['finire','Quando ci sono tante cose da fare, non so da dove partire.'],
+  ['pensieri','Dico sì alle richieste degli altri anche quando non ho tempo.'],
+  ['avvio','Prima di iniziare un compito sento un peso o un blocco.'],
+  ['attenzione','Ho la testa piena di cose diverse nello stesso momento.'],
+  ['finire','Mi perdo nei dettagli e non arrivo alla fine.'],
+  ['pensieri','Quando non faccio quello che mi ero promesso, mi critico molto.']
+];
+const SCALE = ['Mai','Raramente','A volte','Spesso','Quasi sempre'];
+function scoreOf(ans){ const s = {}; for (const a in AREAS) s[a] = 0; QUESTIONS.forEach(([a], i) => s[a] += ans[i]); for (const a in s) s[a] = Math.round(s[a] / 12 * 100); return s; }
+const levelOf = v => v >= 67 ? 'forte' : v >= 34 ? 'medio' : 'leggero';
+
+/* ===================== Percorso 28 giorni ===================== */
+const WEEKS = ['Guardare il blocco senza giudicarlo','Iniziare','I pensieri che frenano','Finire e mantenere'];
+const DAYS = [
+ {t:'Il punto di partenza', b:'Prima di cambiare qualcosa conviene guardarlo bene. Il check-in misura quattro aree: iniziare, attenzione, portare a termine e i pensieri che frenano. Non è un esame e non è una diagnosi: è una fotografia di oggi, da confrontare tra due e quattro settimane.', a:'Fai il check-in (2 minuti).', tool:'checkin', q:'Quale risultato ti sorprende di più?'},
+ {t:'Svuota la testa', b:'Tenere tutto a mente consuma energia: la testa “va a mille” anche perché fa da promemoria. Scrivere tutto fuori libera spazio e rende le cose più piccole di come sembrano.', a:'Scrivi tutto quello che hai in testa, poi scegli al massimo 3 cose per oggi.', tool:'svuota', q:'Come ti senti dopo averlo scritto?'},
+ {t:'Il primo passo ridicolo', b:'Il cervello rimanda i compiti che sembrano grandi e vaghi. Se il primo passo è così piccolo da sembrare ridicolo (aprire il file, scrivere il titolo, prendere il quaderno), la resistenza quasi sparisce.', a:'Scegli una cosa che rimandi e trova un primo passo da 2 minuti. Fallo adesso.', tool:'sblocca', q:'Cosa è successo dopo i primi 2 minuti?'},
+ {t:'Cosa provi prima di rimandare', b:'Le ricerche mostrano che rimandare serve soprattutto a scappare da un’emozione sgradevole: noia, ansia, confusione, paura di sbagliare. Non è pigrizia. Se riconosci l’emozione, puoi rispondere a quella invece che al compito.', a:'Oggi, quando rimandi qualcosa, fermati 10 secondi e dai un nome all’emozione.', tool:null, q:'Che emozione hai notato? Davanti a quale compito?'},
+ {t:'Il telefono “per un attimo”', b:'Il telefono è il modo più facile per scappare da un compito che pesa. Basta averlo vicino, anche spento, per distrarsi di più. Metterlo in un’altra stanza è più semplice che resistere.', a:'Fai una sessione di concentrazione da 25 minuti con il telefono in un’altra stanza.', tool:'focus', q:'Quante volte ti è venuta voglia di prenderlo?'},
+ {t:'3 cose, non 30', b:'Una lista di 30 cose fa sentire in ritardo ancora prima di cominciare. Tre priorità al giorno sono un obiettivo che si può davvero raggiungere. Se finisci prima, ne aggiungi un’altra.', a:'Scegli solo 3 cose per oggi e mettile nella lista di Oggi.', tool:'svuota', q:'Quali hai scelto e perché proprio quelle?'},
+ {t:'Revisione della settimana', b:'Guardare indietro senza giudicare è parte del lavoro. Non serve una settimana perfetta: serve capire cosa ha funzionato, anche poco, per rifarlo.', a:'Rispondi alle tre domande qui sotto.', tool:null, q:'1) Cosa ha funzionato? 2) Cosa è stato difficile? 3) Cosa provo la prossima settimana?'},
+
+ {t:'Se… allora…', b:'Decidere in anticipo quando e dove farai una cosa raddoppia circa le probabilità di farla davvero. La formula è semplice: “Se [succede X], allora [faccio Y]”. Per esempio: “Se finisco il caffè, allora apro il documento”.', a:'Scrivi due piani “se… allora…” per questa settimana.', tool:'piani', q:'Quale dei due ti sembra più facile da rispettare?'},
+ {t:'La regola dei 5 minuti', b:'Prometti a te stesso solo 5 minuti, con il permesso vero di smettere dopo. Spesso, una volta partiti, si continua. E se smetti, hai comunque fatto 5 minuti in più di ieri.', a:'Scegli un compito e fai 5 minuti, timer acceso.', tool:'sblocca', q:'Hai continuato dopo i 5 minuti?'},
+ {t:'Prepara il terreno', b:'Ogni piccolo ostacolo (cercare il file, liberare il tavolo, trovare la penna) è una scusa per rimandare. Prepararsi la sera prima toglie attrito alla mattina.', a:'Prepara adesso quello che ti serve per il primo compito di domani.', tool:null, q:'Cosa hai preparato?'},
+ {t:'Spezza il compito', b:'“Fare la relazione” non si può fare: è troppo grande. “Scrivere i 3 titoli dei paragrafi” sì. Un compito è pronto quando ogni pezzo richiede al massimo 15–20 minuti.', a:'Prendi un compito grande e dividilo in pezzi da massimo 20 minuti. Fai il primo.', tool:'sblocca', q:'In quanti pezzi l’hai diviso?'},
+ {t:'Due sessioni di concentrazione', b:'La concentrazione è come un muscolo: si allena con sessioni brevi e una pausa vera in mezzo. Durante la sessione, ogni pensiero che arriva va nel “parcheggio”: lo riprendi dopo.', a:'Fai due sessioni da 25 minuti con 5 minuti di pausa.', tool:'focus', q:'Cosa hai messo nel parcheggio delle distrazioni?'},
+ {t:'La scadenza vicina', b:'Molte persone rendono di più quando la scadenza è vicina. Puoi usarlo a tuo favore: crea una scadenza personale anticipata e dilla a qualcuno, così diventa reale.', a:'Scegli una cosa, fissa una scadenza 2 giorni prima di quella vera e comunicala a una persona.', tool:null, q:'A chi l’hai detto? Per quando?'},
+ {t:'Metà strada', b:'Sono passate due settimane. Rifai il check-in con le stesse domande e guarda cosa è cambiato. Anche piccoli spostamenti contano.', a:'Rifai il check-in.', tool:'checkin', q:'In quale area vedi più differenza?'},
+
+ {t:'Notare il pensiero', b:'Prima di un’azione c’è spesso un pensiero automatico: “Non sarà abbastanza buono”, “Non ce la faccio”, “Lo farò quando avrò più energia”. Non sono fatti, sono ipotesi. Il primo passo è accorgersene.', a:'Scrivi un pensiero che ti ha frenato oggi nel registro dei pensieri.', tool:'pensieri', q:'Quanto ci credevi, da 0 a 100?'},
+ {t:'Le trappole della mente', b:'Alcuni errori di pensiero sono comunissimi: tutto o niente, catastrofizzare, leggere nel pensiero degli altri, i “dovrei”, svalutare quello che va bene. Dare un nome alla trappola ne riduce la forza.', a:'Riapri un pensiero difficile e trova la trappola. Scrivi un pensiero alternativo più equilibrato.', tool:'pensieri', q:'Quale trappola ti capita più spesso?'},
+ {t:'Abbastanza buono', b:'Il perfezionismo fa rimandare: se deve essere perfetto, è più sicuro non iniziare. Una versione al 70% consegnata vale più di una versione perfetta che resta nella testa.', a:'Scegli una cosa e consegnala oggi “al 70%”.', tool:null, q:'Cosa è successo dopo averla consegnata?'},
+ {t:'Dire di no, con gentilezza', b:'Dire sempre sì agli altri vuol dire dire no alle tue priorità. Si può dire di no restando gentili: ringrazi, dici chiaramente cosa non puoi fare e, se vuoi, proponi un’alternativa.', a:'Usa una delle frasi pronte per dire no, o “non ora”, a una richiesta.', tool:'no', q:'Com’è andata? Cosa temevi?'},
+ {t:'Perdonarsi aiuta a ripartire', b:'Sembra strano, ma criticarsi duramente porta a rimandare di più. Le persone che si perdonano per aver rimandato rimandano meno la volta dopo. Trattati come tratteresti un amico.', a:'Scrivi la frase che diresti a un amico che ha rimandato quello che hai rimandato tu.', tool:null, q:'Scrivi qui la frase.'},
+ {t:'Chiedere aiuto', b:'Restare bloccati da soli allunga i tempi. Una domanda a un collega, un parere, o lavorare accanto a qualcuno (anche in silenzio) rende più facile partire.', a:'Chiedi aiuto o un parere su una cosa su cui sei bloccato.', tool:null, q:'A chi hai chiesto? Cosa è cambiato?'},
+ {t:'Revisione della settimana', b:'Questa settimana hai lavorato sui pensieri. Guarda il registro: c’è un pensiero che torna spesso?', a:'Rispondi alle domande qui sotto.', tool:null, q:'1) Il pensiero che torna più spesso 2) La risposta più utile che ho trovato 3) Cosa provo la prossima settimana'},
+
+ {t:'Chiudi una cosa aperta', b:'Le cose lasciate a metà pesano anche quando non ci lavori. Scegline una e decidi cosa vuol dire “finito” in modo preciso: spesso è meno di quanto pensavi.', a:'Scegli una cosa a metà, scrivi cosa vuol dire “finito” e portala a termine.', tool:'sblocca', q:'Come ti senti ad averla chiusa?'},
+ {t:'La lista delle cose fatte', b:'Il cervello ricorda meglio quello che manca di quello che hai fatto. Una lista delle cose completate ricorda che stai andando avanti.', a:'Scrivi tutto quello che hai completato in queste settimane, anche le cose piccole.', tool:null, q:'Scrivi qui la tua lista.'},
+ {t:'Il tuo momento migliore', b:'L’energia non è uguale tutto il giorno. Metti il compito più difficile nel momento in cui sei più lucido e le cose facili nelle ore stanche.', a:'Individua la tua fascia oraria migliore e mettici il compito più difficile di domani.', tool:null, q:'Qual è la tua fascia migliore?'},
+ {t:'Un sistema, non la forza di volontà', b:'La forza di volontà finisce. Un’abitudine fissa (stessa ora, stesso posto, stesso primo gesto) non ha bisogno di decidere ogni volta.', a:'Crea un piano “se… allora…” per una routine quotidiana fissa.', tool:'piani', q:'Che routine hai scelto?'},
+ {t:'La sessione lunga', b:'Dopo settimane di sessioni brevi puoi provare una sessione più lunga. Se non regge, va bene: torni a 25 minuti.', a:'Fai una sessione di concentrazione da 45 minuti.', tool:'focus', q:'Fino a quando sei rimasto concentrato?'},
+ {t:'Il piano per le ricadute', b:'Ci saranno giorni in cui tutto si ferma: è normale, non è un fallimento. Conta avere già deciso come ripartire, con il passo più piccolo possibile.', a:'Scrivi un piano “se… allora…” per quando ti fermi: “Se salto 2 giorni, allora…”.', tool:'piani', q:'Qual è il tuo primo passo per ripartire?'},
+ {t:'Traguardo', b:'Ventotto giorni. Rifai il check-in e confronta con il primo giorno. Qualsiasi sia il risultato, adesso hai strumenti che puoi riprendere quando servono.', a:'Fai il check-in finale e guarda i tuoi progressi.', tool:'checkin', q:'Cosa porti con te da questo percorso?'}
+];
+const daysDone = () => Object.values(S.days).filter(d => d.done).length;
+function currentDay(){ for (let i = 1; i <= 28; i++) if (!S.days[i]?.done) return i; return 29; }
+function dayState(n){
+  if (S.days[n]?.done) return 'done';
+  const c = currentDay();
+  if (n !== c) return 'locked';
+  if (n > 1 && S.days[n-1]?.done === today()) return 'tomorrow';
+  return 'now';
+}
+
+/* ===================== Strumenti ===================== */
+const TOOLS = {
+  sblocca:{i:'🔓', t:'Sblocca', d:'Trova il primo passo ridicolo e parti con 5 minuti.'},
+  focus:{i:'⏱️', t:'Concentrazione', d:'Timer con parcheggio delle distrazioni.'},
+  svuota:{i:'🧠', t:'Svuota la testa', d:'Scrivi tutto, scegli 3 cose per oggi.'},
+  pensieri:{i:'💭', t:'Registro pensieri', d:'Guarda un pensiero che ti frena e rispondigli.'},
+  piani:{i:'🔁', t:'Se… allora…', d:'Decidi prima quando e dove agirai.'},
+  no:{i:'🙅', t:'Dire di no', d:'Frasi pronte per dire no con gentilezza.'},
+  checkin:{i:'📋', t:'Check-in', d:'12 domande per vedere come stai andando.'}
+};
+const TRAPS = ['Tutto o niente','Catastrofizzare','Leggere nel pensiero','“Dovrei…”','Etichettarsi','Svalutare il positivo','Generalizzare','Prevedere il futuro'];
+const SCRIPTS = {
+  'Dire no':['Grazie di aver pensato a me, ma questa volta non riesco a prenderlo.','Ti ringrazio, però adesso ho già troppe cose aperte e non lo farei bene.'],
+  'Non ora':['Adesso non posso, ma posso guardarlo giovedì. Ti va bene?','Ci tengo a farlo bene: posso dedicarci tempo dalla settimana prossima.'],
+  'Prendere tempo':['Fammi controllare i miei impegni e ti rispondo entro domani.','Ci penso e ti faccio sapere oggi pomeriggio.'],
+  'Proporre un’alternativa':['Non riesco a fare tutto, ma posso occuparmi di questa parte.','Io non posso, ma forse [nome] può aiutarti.']
+};
+const TIPS = ['Il primo passo può essere ridicolmente piccolo. Va bene così.','Rimandare non è pigrizia: è un modo di scappare da un’emozione.','Una cosa al 70% consegnata vale più di una perfetta solo in testa.','Telefono in un’altra stanza: è più facile che resistere.','Se oggi va male, domani riparti dal passo più piccolo.','Tre priorità, non trenta.','Tratta te stesso come tratteresti un amico che rimanda.'];
+
+/* ===================== Timer ===================== */
+let tickHandle = null;
+function startTimer(min, label){
+  S.timer = {end: Date.now() + min * 60000, min, label: label || '', started: Date.now()};
+  save(); markActive(); ensureTick(); go('focus');
+}
+function stopTimer(completed){
+  if (!S.timer) return;
+  const minDone = Math.max(1, Math.round((Math.min(Date.now(), S.timer.end) - S.timer.started) / 60000));
+  if (S.timer.label !== 'Pausa') S.sessions.push({date: today(), min: completed ? S.timer.min : minDone, label: S.timer.label, full: !!completed});
+  S.timer = null; save(); markActive();
+}
+function beep(){
+  try { const ac = new (window.AudioContext || window.webkitAudioContext)(); [0, .35, .7].forEach(t => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 660; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(.2, ac.currentTime + t); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + t + .3); o.start(ac.currentTime + t); o.stop(ac.currentTime + t + .3); }); } catch {}
+  if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+}
+let justFinished = false;
+function ensureTick(){ if (!tickHandle) tickHandle = setInterval(tick, 500); tick(); }
+function tick(){
+  const slot = document.getElementById('timerslot');
+  if (!S.timer){ slot.innerHTML = ''; document.title = 'Un passo alla volta'; clearInterval(tickHandle); tickHandle = null; return; }
+  const left = S.timer.end - Date.now();
+  if (left <= 0){ justFinished = S.timer.label !== 'Pausa'; stopTimer(true); beep(); slot.innerHTML = ''; document.title = 'Un passo alla volta'; go('focus'); return; }
+  const txt = pad(Math.floor(left / 60000)) + ':' + pad(Math.floor(left / 1000) % 60);
+  document.title = '⏱ ' + txt + ' · Un passo';
+  const c = document.getElementById('clock'); if (c) c.textContent = txt;
+  if (view !== 'focus') slot.innerHTML = `<button class="timerbar" onclick="go('focus')">⏱ ${txt} · ${esc(S.timer.label || 'Concentrazione')} — tocca per aprire</button>`;
+  else slot.innerHTML = '';
+}
+
+/* ===================== Navigazione ===================== */
+let view = 'oggi', param = null, back = null;
+const app = document.getElementById('app');
+function go(v, p = null, b = null){ view = v; param = p; back = b; render(); window.scrollTo(0, 0); }
+document.querySelectorAll('#tabs button').forEach(btn => btn.onclick = () => go(btn.dataset.v));
+const topBar = (title, to = 'strumenti') => `<div class="top"><button class="back" aria-label="Indietro" onclick="go('${back || to}')">‹</button><h1 style="margin:0">${title}</h1></div>`;
+
+function render(){
+  const tabs = document.getElementById('tabs');
+  if (!S.name){ tabs.hidden = true; return renderWelcome(); }
+  tabs.hidden = false;
+  const tab = ['oggi','percorso','strumenti','progressi'].includes(view) ? view : (view === 'giorno' ? 'percorso' : 'strumenti');
+  tabs.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === tab));
+  ({oggi:renderOggi, percorso:renderPercorso, giorno:renderGiorno, strumenti:renderStrumenti, progressi:renderProgressi,
+    checkin:renderCheckin, sblocca:renderSblocca, focus:renderFocus, svuota:renderSvuota, pensieri:renderPensieri, piani:renderPiani, no:renderNo})[view]();
+  if (S.timer) ensureTick();
+}
+
+/* ---------- Benvenuto ---------- */
+function renderWelcome(){
+  app.innerHTML = `
+  <div class="card hero" style="margin-top:20px">
+    <div class="kicker">28 giorni · gratis · senza account</div>
+    <h1 style="font-size:32px;margin-top:6px">Un passo alla volta</h1>
+    <p>Un percorso per iniziare le cose, restare concentrato e portarle a termine, con esercizi brevi ispirati alla terapia cognitivo-comportamentale.</p>
+  </div>
+  <div class="card">
+    <h3>Come funziona</h3>
+    <ul><li>Ogni giorno un esercizio da 5–25 minuti.</li><li>Strumenti sempre a disposizione: timer, primo passo, registro dei pensieri, frasi per dire di no.</li><li>Un check-in al giorno 1, 14 e 28 per vedere i progressi veri, i tuoi.</li><li>Tutto resta salvato su questo telefono.</li></ul>
+    <label for="nm">Come ti chiami?</label>
+    <input type="text" id="nm" autocomplete="given-name" placeholder="Il tuo nome">
+    <div class="row"><button class="btn block" id="go">Inizia il percorso</button></div>
+  </div>
+  <p class="note">Questa app non fa diagnosi e non sostituisce un professionista. Se le difficoltà di concentrazione ti accompagnano da sempre e pesano su lavoro e vita, puoi parlarne con il medico o con uno psicologo: sono loro a poter fare una valutazione.</p>`;
+  const nm = document.getElementById('nm');
+  document.getElementById('go').onclick = () => { const v = nm.value.trim(); if (!v){ nm.focus(); return; } S.name = v; S.start = today(); save(); go('giorno', 1); };
+  nm.onkeydown = e => { if (e.key === 'Enter') document.getElementById('go').click(); };
+}
+
+/* ---------- Oggi ---------- */
+function todayList(){ const t = today(); if (!S.lists[t]) S.lists[t] = []; return S.lists[t]; }
+function renderOggi(){
+  const c = currentDay(), st = c <= 28 ? dayState(c) : null, list = todayList();
+  const h = new Date().getHours(), saluto = h < 13 ? 'Buongiorno' : h < 18 ? 'Buon pomeriggio' : 'Buonasera';
+  const tip = TIPS[new Date().getDate() % TIPS.length];
+  const dayCard = c > 28
+    ? `<div class="card hero"><div class="kicker">Percorso completato</div><h2>Hai fatto 28 giorni su 28 🎉</h2><p class="mute">Gli strumenti restano qui. Rifai il check-in quando vuoi.</p></div>`
+    : `<div class="card hero"><div class="kicker">Giorno ${c} di 28 · ${WEEKS[Math.floor((c-1)/7)]}</div><h2>${DAYS[c-1].t}</h2>
+        ${st === 'tomorrow' ? `<p class="mute">Hai già completato il giorno di oggi. Il prossimo si apre domani.</p>` : `<p class="mute">${DAYS[c-1].a}</p><div class="row"><button class="btn amber" onclick="go('giorno',${c},'oggi')">Apri il giorno ${c}</button></div>`}</div>`;
+  app.innerHTML = `
+  <p class="mute" style="margin:0">${new Date().toLocaleDateString('it-IT',{weekday:'long', day:'numeric', month:'long'})}</p>
+  <h1>${saluto}, ${esc(S.name)}</h1>
+  ${dayCard}
+  <div class="card">
+    <h2>Le 3 cose di oggi</h2>
+    <div id="lst">${list.length ? '' : '<p class="mute small">Nessuna ancora. Scegli al massimo 3 cose.</p>'}</div>
+    ${list.length < 3 ? `<div class="row" style="flex-wrap:nowrap"><input type="text" id="add" placeholder="Aggiungi una cosa…"><button class="btn" id="addb" aria-label="Aggiungi">+</button></div>` : `<p class="small mute">Hai le tue 3 cose. Se le finisci, puoi aggiungerne altre.</p>`}
+  </div>
+  <div class="grid">
+    <button class="tool" onclick="go('sblocca',null,'oggi')"><i>🔓</i><b>Sono bloccato</b><span>Trova il primo passo</span></button>
+    <button class="tool" onclick="go('focus',null,'oggi')"><i>⏱️</i><b>Concentrazione</b><span>Timer 25 minuti</span></button>
+  </div>
+  <p class="note" style="margin-top:14px">💡 ${tip}</p>`;
+  const lst = document.getElementById('lst');
+  list.forEach((it, i) => {
+    const row = document.createElement('div'); row.className = 'check' + (it.done ? ' done' : '');
+    row.innerHTML = `<input type="checkbox" ${it.done ? 'checked' : ''} aria-label="Fatto"><span>${esc(it.t)}</span><button class="x" aria-label="Togli">×</button>`;
+    row.querySelector('input').onchange = e => { it.done = e.target.checked; if (it.done){ markActive(); toast('Fatto! Una in meno 💪'); } save(); renderOggi(); };
+    row.querySelector('.x').onclick = () => { list.splice(i, 1); save(); renderOggi(); };
+    lst.append(row);
+  });
+  const add = document.getElementById('add');
+  if (add){ const doAdd = () => { const v = add.value.trim(); if (!v) return; const l = todayList(); if (l.filter(x => !x.done).length >= 3) { toast('Massimo 3 cose aperte'); return; } l.push({t:v, done:false}); save(); renderOggi(); document.getElementById('add')?.focus(); };
+    document.getElementById('addb').onclick = doAdd; add.onkeydown = e => { if (e.key === 'Enter') doAdd(); }; }
+}
+
+/* ---------- Percorso ---------- */
+function renderPercorso(){
+  let h = `<h1>Il percorso</h1><p class="mute">${daysDone()} giorni su 28 completati. Un giorno si apre dopo l’altro: se ne salti qualcuno, riparti da dove eri.</p>
+  <div class="bar" style="margin:10px 0 6px"><div style="width:${daysDone()/28*100}%;background:var(--green)"></div></div>`;
+  WEEKS.forEach((w, wi) => {
+    h += `<div class="week"><h3>Settimana ${wi+1} · ${w}</h3>`;
+    for (let n = wi*7+1; n <= wi*7+7; n++){
+      const st = dayState(n);
+      const sub = st === 'done' ? 'Fatto il ' + fmtDate(S.days[n].done) : st === 'now' ? 'Da fare oggi' : st === 'tomorrow' ? 'Si apre domani' : '';
+      h += `<button class="day ${st === 'done' ? 'done' : st === 'now' ? 'now' : st === 'locked' ? 'locked' : ''}" ${st === 'locked' ? 'disabled' : ''} onclick="go('giorno',${n},'percorso')"><span class="n">${st === 'done' ? '✓' : n}</span><span><b>${DAYS[n-1].t}</b>${sub ? `<br><span class="small mute">${sub}</span>` : ''}</span></button>`;
+    }
+    h += '</div>';
+  });
+  app.innerHTML = h;
+}
+function renderGiorno(){
+  const n = param, d = DAYS[n-1], st = dayState(n), rec = S.days[n] || {};
+  app.innerHTML = `${topBar('Giorno ' + n, 'percorso')}
+  <div class="kicker">Settimana ${Math.ceil(n/7)} · ${WEEKS[Math.floor((n-1)/7)]}</div>
+  <h1 style="margin-top:4px">${d.t}</h1>
+  <p>${d.b}</p>
+  <div class="card soft"><div class="kicker">L’esercizio di oggi</div><p style="font-weight:700">${d.a}</p>
+    ${d.tool ? `<div class="row"><button class="btn" onclick="go('${d.tool}',null,'giorno:${n}')">${TOOLS[d.tool].i} Apri ${TOOLS[d.tool].t}</button></div>` : ''}</div>
+  <label for="nt">${d.q}</label>
+  <textarea id="nt" placeholder="Scrivi qui (anche solo due parole)">${esc(rec.note || '')}</textarea>
+  <div class="row">${st === 'done' ? `<button class="btn ghost block" id="sv">Salva la nota</button>` : st === 'tomorrow' ? `<p class="mute">Hai già fatto un giorno oggi: questo si apre domani. Puoi già leggere e scrivere la nota.</p><button class="btn ghost block" id="sv">Salva la nota</button>` : `<button class="btn block" id="dn">✓ Ho fatto l’esercizio</button>`}</div>`;
+  const nt = document.getElementById('nt');
+  const sv = document.getElementById('sv'); if (sv) sv.onclick = () => { S.days[n] = Object.assign(S.days[n] || {}, {note: nt.value}); save(); toast('Salvato'); };
+  const dn = document.getElementById('dn'); if (dn) dn.onclick = () => { S.days[n] = {done: today(), note: nt.value}; save(); markActive(); toast(n === 28 ? 'Percorso completato! 🎉' : 'Giorno ' + n + ' fatto!'); go('percorso'); };
+}
+// "back" può puntare a un giorno: giorno:N
+const _go = go;
+go = function(v, p = null, b = null){ if (typeof v === 'string' && v.startsWith('giorno:')) return _go('giorno', +v.split(':')[1], 'percorso'); return _go(v, p, b); };
+
+/* ---------- Strumenti ---------- */
+function renderStrumenti(){
+  app.innerHTML = `<h1>Strumenti</h1><p class="mute">Usali quando servono, anche fuori dal percorso.</p>
+  <div class="grid">${Object.entries(TOOLS).map(([k, t]) => `<button class="tool" onclick="go('${k}',null,'strumenti')"><i>${t.i}</i><b>${t.t}</b><span>${t.d}</span></button>`).join('')}</div>`;
+}
+
+/* ---------- Check-in ---------- */
+let ci = null;
+function renderCheckin(){
+  if (!ci) ci = {i:0, ans:[]};
+  if (ci.done) return renderCheckinResult();
+  const [area, text] = QUESTIONS[ci.i];
+  app.innerHTML = `${topBar('Check-in')}
+  <div class="prog"><div style="width:${ci.i/QUESTIONS.length*100}%"></div></div>
+  <p class="mute small">${ci.i+1} di ${QUESTIONS.length} · Rispondi pensando alle ultime due settimane</p>
+  <h2 style="font-size:24px">“${text}”</h2>
+  <div>${SCALE.map((s, v) => `<button class="opt ${ci.ans[ci.i] === v ? 'sel' : ''}" data-v="${v}">${s}</button>`).join('')}</div>
+  ${ci.i > 0 ? `<button class="btn ghost" id="prev" style="margin-top:8px">‹ Domanda precedente</button>` : ''}`;
+  app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+    ci.ans[ci.i] = +b.dataset.v;
+    if (ci.i < QUESTIONS.length - 1){ ci.i++; renderCheckin(); }
+    else { const s = scoreOf(ci.ans); S.checkins.push({date: today(), scores: s, ans: ci.ans}); save(); markActive(); ci.done = true; renderCheckin(); }
+  });
+  const prev = document.getElementById('prev'); if (prev) prev.onclick = () => { ci.i--; renderCheckin(); };
+}
+function areaBars(s, first){
+  return Object.entries(AREAS).map(([k, a]) => `
+    <div style="margin:12px 0"><div style="display:flex;justify-content:space-between"><b>${a.label}</b><span class="mute small">${s[k]}% · ${levelOf(s[k])}${first && first !== s ? ` (prima ${first[k]}%)` : ''}</span></div>
+    <div class="bar"><div style="width:${Math.max(3, s[k])}%;background:${a.color}"></div></div></div>`).join('');
+}
+function renderCheckinResult(){
+  const last = S.checkins[S.checkins.length - 1], first = S.checkins.length > 1 ? S.checkins[0].scores : null, s = last.scores;
+  const sorted = Object.keys(AREAS).sort((a, b) => s[b] - s[a]), main = sorted[0], second = sorted[1];
+  ci = null;
+  app.innerHTML = `${topBar('Il tuo check-in')}
+  <p class="mute">${fmtDate(last.date)} · Più la barra è lunga, più quell’area ti mette in difficoltà adesso.</p>
+  <div class="card">${areaBars(s, first)}</div>
+  ${first ? `<div class="card soft"><b>Rispetto al primo check-in (${fmtDate(S.checkins[0].date)})</b><p>${Object.entries(AREAS).map(([k, a]) => { const d = first[k] - s[k]; return `${a.label}: ${d > 0 ? '▼ ' + d + ' punti, meglio' : d < 0 ? '▲ ' + (-d) + ' punti' : 'uguale'}`; }).join('<br>')}</p></div>` : ''}
+  <div class="card"><div class="kicker">Dove lavorare per primo</div><h3>${AREAS[main].label}</h3><p>${AREAS[main].tip}</p>
+    <div class="row">${AREAS[main].tools.map(t => `<button class="btn ghost" onclick="go('${t}',null,'strumenti')">${TOOLS[t].i} ${TOOLS[t].t}</button>`).join('')}</div></div>
+  <div class="card"><div class="kicker">Poi</div><h3>${AREAS[second].label}</h3><p>${AREAS[second].tip}</p></div>
+  <p class="note">Questo risultato descrive come ti senti adesso, non chi sei. Non dice se sei neurodivergente e non è una diagnosi: per quello serve un professionista.</p>`;
+}
+
+/* ---------- Sblocca ---------- */
+function renderSblocca(){
+  const open = S.tasks.filter(t => !t.done);
+  app.innerHTML = `${topBar('Sblocca')}
+  <p>Quando sai cosa fare ma non parti, il problema di solito non è il compito intero: è il primo passo, troppo grande o troppo vago.</p>
+  <div class="card">
+    <label for="tk">1. Cosa stai rimandando?</label><input type="text" id="tk" placeholder="es. preparare la presentazione">
+    <label for="fn">2. Cosa vuol dire “finito”? <span class="mute small">(facoltativo)</span></label><input type="text" id="fn" placeholder="es. 5 slide, anche brutte, inviate a Luca">
+    <label for="st">3. Il primo passo ridicolo, da 2 minuti</label><input type="text" id="st" placeholder="es. aprire il file e scrivere il titolo">
+    <div class="chips" style="margin-top:8px">${['Aprire il file','Scrivere il titolo','Prendere il quaderno','Scrivere 3 righe brutte','Rileggere l’ultima email','Mettere tutto sul tavolo'].map(x => `<button class="chip" data-x="${x}">${x}</button>`).join('')}</div>
+    <div class="row"><button class="btn amber block" id="go5">Fai 5 minuti adesso</button><button class="btn ghost block" id="later">Salva per dopo</button></div>
+  </div>
+  ${open.length ? `<h2>Da sbloccare</h2><div class="card">${open.map(t => `<div class="check"><span><b>${esc(t.t)}</b><br><span class="small mute">Primo passo: ${esc(t.step || '—')}${t.fin ? ' · Finito = ' + esc(t.fin) : ''}</span></span><button class="btn ghost" style="margin-left:auto;min-height:40px;padding:0 12px" data-start="${t.id}">5′</button><button class="btn" style="min-height:40px;padding:0 12px" data-done="${t.id}">✓</button></div>`).join('')}</div>` : ''}`;
+  const st = document.getElementById('st');
+  app.querySelectorAll('.chip').forEach(c => c.onclick = () => { st.value = c.dataset.x; });
+  const make = () => { const t = document.getElementById('tk').value.trim(); if (!t){ document.getElementById('tk').focus(); return null; } const task = {id: uid(), t, fin: document.getElementById('fn').value.trim(), step: st.value.trim(), date: today(), done: false}; S.tasks.push(task); save(); markActive(); return task; };
+  document.getElementById('go5').onclick = () => { const t = make(); if (t) startTimer(5, t.step || t.t); };
+  document.getElementById('later').onclick = () => { if (make()){ toast('Salvato'); renderSblocca(); } };
+  app.querySelectorAll('[data-start]').forEach(b => b.onclick = () => { const t = S.tasks.find(x => x.id === b.dataset.start); startTimer(5, t.step || t.t); });
+  app.querySelectorAll('[data-done]').forEach(b => b.onclick = () => { const t = S.tasks.find(x => x.id === b.dataset.done); t.done = today(); save(); markActive(); toast('Chiuso! 🎉'); renderSblocca(); });
+}
+
+/* ---------- Concentrazione ---------- */
+let focusMin = 25;
+function renderFocus(){
+  if (justFinished){
+    justFinished = false;
+    const last = S.sessions[S.sessions.length - 1];
+    app.innerHTML = `${topBar('Concentrazione')}
+    <div class="card hero" style="text-align:center"><div style="font-size:48px">🎉</div><h2>${last.min} minuti fatti</h2><p class="mute">${esc(last.label || '')}</p></div>
+    <p>Fai una pausa vera di 5 minuti: alzati, bevi, guarda lontano. Poi decidi se continuare.</p>
+    ${parkedHtml()}
+    <div class="row"><button class="btn block" onclick="startTimer(5,'Pausa')">☕ Pausa 5 minuti</button><button class="btn ghost block" onclick="go('focus')">Un’altra sessione</button></div>`;
+    bindParked(); return;
+  }
+  if (S.timer){
+    app.innerHTML = `${topBar('Concentrazione', back || 'strumenti')}
+    <p class="mute" style="text-align:center;margin:0">${esc(S.timer.label || 'Sessione di concentrazione')}</p>
+    <div class="clock" id="clock">--:--</div>
+    <p class="small mute" style="text-align:center">Ti viene in mente altro? Scrivilo qui sotto e torna al compito. Lo riprendi dopo.</p>
+    ${parkedHtml(true)}
+    <div class="row"><button class="btn ghost block" id="stop">Ferma la sessione</button></div>`;
+    bindParked();
+    document.getElementById('stop').onclick = () => { if (confirm('Fermare la sessione? Il tempo fatto viene comunque salvato.')){ stopTimer(false); renderFocus(); } };
+    tick(); return;
+  }
+  const todayMin = S.sessions.filter(s => s.date === today()).reduce((a, s) => a + s.min, 0);
+  app.innerHTML = `${topBar('Concentrazione', back || 'strumenti')}
+  <p>Una cosa sola, per un tempo deciso. Telefono in un’altra stanza, notifiche spente.</p>
+  <div class="card">
+    <label>Quanto tempo?</label>
+    <div class="chips">${[5,10,15,25,45].map(m => `<button class="chip ${m === focusMin ? 'sel' : ''}" data-m="${m}">${m} min</button>`).join('')}</div>
+    <label for="lb">Su cosa lavori?</label><input type="text" id="lb" placeholder="es. scrivere l’introduzione">
+    <div class="row"><button class="btn amber block" id="start">▶ Inizia</button></div>
+  </div>
+  <p class="mute small">Oggi: ${todayMin} minuti di concentrazione.</p>
+  ${S.parked.length ? parkedHtml() : ''}`;
+  app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { focusMin = +b.dataset.m; renderFocus(); });
+  document.getElementById('start').onclick = () => startTimer(focusMin, document.getElementById('lb').value.trim());
+  bindParked();
+}
+function parkedHtml(input){
+  return `<div class="card"><h3>🅿️ Parcheggio distrazioni</h3>
+  ${input ? `<div class="row" style="flex-wrap:nowrap;margin-top:0"><input type="text" id="pk" placeholder="es. rispondere a Marta"><button class="btn" id="pkb" aria-label="Parcheggia">+</button></div>` : ''}
+  ${S.parked.map((p, i) => `<div class="check"><span>${esc(p.t)}</span><button class="x" data-pi="${i}" aria-label="Fatto, togli">×</button></div>`).join('') || '<p class="small mute">Vuoto.</p>'}</div>`;
+}
+function bindParked(){
+  const pk = document.getElementById('pk');
+  if (pk){ const add = () => { const v = pk.value.trim(); if (!v) return; S.parked.push({t: v, date: today()}); save(); renderFocus(); document.getElementById('pk')?.focus(); };
+    document.getElementById('pkb').onclick = add; pk.onkeydown = e => { if (e.key === 'Enter') add(); }; }
+  app.querySelectorAll('[data-pi]').forEach(b => b.onclick = () => { S.parked.splice(+b.dataset.pi, 1); save(); renderFocus(); });
+}
+
+/* ---------- Svuota la testa ---------- */
+function renderSvuota(){
+  const lines = S.dump.split('\n').map(s => s.trim()).filter(Boolean), list = todayList();
+  app.innerHTML = `${topBar('Svuota la testa')}
+  <p>Scrivi tutto quello che hai in testa, una cosa per riga: lavoro, casa, persone, idee, preoccupazioni. Non ordinare, non giudicare.</p>
+  <textarea id="dp" style="min-height:180px" placeholder="chiamare il commercialista&#10;finire la relazione&#10;regalo per…">${esc(S.dump)}</textarea>
+  <div class="row"><button class="btn block" id="sv">Salva</button></div>
+  ${lines.length ? `<h2 style="margin-top:20px">Scegli al massimo 3 cose per oggi</h2><p class="small mute">Tocca una riga per metterla nella lista di Oggi. Le altre restano qui, al sicuro.</p>
+  <div class="card">${lines.map((l, i) => { const inList = list.some(x => x.t === l); return `<button class="opt ${inList ? 'sel' : ''}" data-l="${i}">${inList ? '✓ ' : ''}${esc(l)}</button>`; }).join('')}</div>` : ''}`;
+  document.getElementById('sv').onclick = () => { S.dump = document.getElementById('dp').value; save(); markActive(); renderSvuota(); };
+  app.querySelectorAll('[data-l]').forEach(b => b.onclick = () => {
+    const l = lines[+b.dataset.l], li = todayList(), idx = li.findIndex(x => x.t === l);
+    if (idx >= 0) li.splice(idx, 1);
+    else { if (li.filter(x => !x.done).length >= 3){ toast('Hai già 3 cose per oggi'); return; } li.push({t: l, done: false}); }
+    S.dump = document.getElementById('dp').value; save(); renderSvuota();
+  });
+}
+
+/* ---------- Registro pensieri ---------- */
+function renderPensieri(){
+  app.innerHTML = `${topBar('Registro pensieri')}
+  <p>Un pensiero non è un fatto. Scriverlo e guardarlo da fuori lo rende meno pesante.</p>
+  <div class="card">
+    <label for="si">Situazione: cosa stava succedendo?</label><input type="text" id="si" placeholder="es. dovevo mandare il preventivo">
+    <label for="pe">Pensiero automatico</label><input type="text" id="pe" placeholder="es. non è abbastanza buono, faranno brutta figura">
+    <label for="em">Emozione</label><input type="text" id="em" placeholder="es. ansia, vergogna, noia">
+    <label for="i1">Quanto è forte? <span id="i1v">60</span>/100</label><input type="range" id="i1" min="0" max="100" value="60">
+    <label>Riconosci una trappola?</label><div class="chips" id="tr">${TRAPS.map(t => `<button class="chip" data-t="${t}">${t}</button>`).join('')}</div>
+    <label for="pro">Cosa sostiene questo pensiero?</label><textarea id="pro"></textarea>
+    <label for="con">Cosa lo contraddice? Cosa direbbe un amico?</label><textarea id="con"></textarea>
+    <label for="alt">Pensiero alternativo, più equilibrato</label><textarea id="alt" placeholder="es. è una prima versione, possono chiedermi modifiche"></textarea>
+    <label for="i2">E adesso, quanto è forte l’emozione? <span id="i2v">40</span>/100</label><input type="range" id="i2" min="0" max="100" value="40">
+    <div class="row"><button class="btn block" id="sv">Salva</button></div>
+  </div>
+  <details class="card soft"><summary>Le trappole della mente, spiegate</summary><ul class="small">
+    <li><b>Tutto o niente</b>: o perfetto o un fallimento.</li><li><b>Catastrofizzare</b>: immaginare il peggio come certo.</li><li><b>Leggere nel pensiero</b>: “penseranno che sono incapace”.</li><li><b>“Dovrei…”</b>: regole rigide che fanno sentire in colpa.</li><li><b>Etichettarsi</b>: “sono un disastro” invece di “ho rimandato questa cosa”.</li><li><b>Svalutare il positivo</b>: “quello che ho fatto non conta”.</li><li><b>Generalizzare</b>: “non finisco mai niente”.</li><li><b>Prevedere il futuro</b>: “tanto andrà male”.</li></ul></details>
+  ${S.thoughts.length ? `<h2>I tuoi pensieri</h2>${S.thoughts.slice().reverse().slice(0, 10).map(t => `<div class="card"><p class="small mute">${fmtDate(t.date)} · ${esc(t.si)}</p><p>💭 <s>${esc(t.pe)}</s></p><p>🌱 <b>${esc(t.alt || '—')}</b></p><p class="small mute">${esc(t.em)} ${t.i1} → ${t.i2}${t.traps.length ? ' · ' + t.traps.map(esc).join(', ') : ''}</p></div>`).join('')}` : ''}`;
+  ['i1','i2'].forEach(id => { const r = document.getElementById(id); r.oninput = () => document.getElementById(id + 'v').textContent = r.value; });
+  app.querySelectorAll('#tr .chip').forEach(c => c.onclick = () => c.classList.toggle('sel'));
+  document.getElementById('sv').onclick = () => {
+    const g = id => document.getElementById(id).value.trim();
+    if (!g('pe')){ document.getElementById('pe').focus(); return; }
+    S.thoughts.push({date: today(), si: g('si'), pe: g('pe'), em: g('em'), i1: +g('i1'), i2: +g('i2'), pro: g('pro'), con: g('con'), alt: g('alt'), traps: [...app.querySelectorAll('#tr .chip.sel')].map(c => c.dataset.t)});
+    save(); markActive(); toast('Salvato'); renderPensieri();
+  };
+}
+
+/* ---------- Se… allora… ---------- */
+function renderPiani(){
+  app.innerHTML = `${topBar('Se… allora…')}
+  <p>Decidi in anticipo <b>quando</b> e <b>dove</b> agirai. Così non devi decidere nel momento in cui hai meno voglia.</p>
+  <div class="card">
+    <label for="se">Se…</label><input type="text" id="se" placeholder="es. finisco il caffè della mattina">
+    <label for="al">…allora</label><input type="text" id="al" placeholder="es. apro il documento e scrivo per 10 minuti">
+    <div class="row"><button class="btn block" id="sv">Aggiungi piano</button></div>
+    <p class="small mute" style="margin-top:12px">Altri esempi: “Se prendo il telefono per scrollare, allora prima faccio 2 minuti del compito.” · “Se salto 2 giorni, allora riparto con il primo passo ridicolo.” · “Se qualcuno mi chiede qualcosa di nuovo, allora rispondo ‘ti faccio sapere entro domani’.”</p>
+  </div>
+  ${S.plans.map((p, i) => `<div class="card"><div class="check" style="border:0;padding:0"><span><b>Se</b> ${esc(p.se)}, <b>allora</b> ${esc(p.al)}</span><button class="x" data-i="${i}" aria-label="Elimina">×</button></div></div>`).join('')}`;
+  document.getElementById('sv').onclick = () => { const se = document.getElementById('se').value.trim(), al = document.getElementById('al').value.trim(); if (!se || !al) return toast('Completa tutti e due i campi'); S.plans.push({se, al, date: today()}); save(); markActive(); renderPiani(); };
+  app.querySelectorAll('[data-i]').forEach(b => b.onclick = () => { S.plans.splice(+b.dataset.i, 1); save(); renderPiani(); });
+}
+
+/* ---------- Dire di no ---------- */
+function renderNo(){
+  app.innerHTML = `${topBar('Dire di no')}
+  <p>Ogni sì a qualcosa che non vuoi o non puoi fare è un no alle tue priorità. Una buona risposta ha tre parti: <b>ringrazi</b>, dici <b>chiaramente</b> cosa non puoi fare, e se vuoi <b>proponi</b> un’alternativa. Non serve giustificarsi a lungo.</p>
+  ${Object.entries(SCRIPTS).map(([k, list]) => `<h3 style="margin-top:16px">${k}</h3>${list.map(s => `<div class="script"><p>${s}</p><button class="btn ghost" style="min-height:38px;padding:0 12px" data-c="${esc(s)}">Copia</button></div>`).join('')}`).join('')}
+  <p class="note" style="margin-top:16px">Se ti senti in colpa dopo aver detto no, è normale: è il segnale che stai cambiando un’abitudine, non che hai sbagliato.</p>`;
+  app.querySelectorAll('[data-c]').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.c); toast('Copiato'); } catch { toast('Tieni premuto il testo per copiarlo'); } markActive(); });
+}
+
+/* ---------- Progressi ---------- */
+function streak(){ let n = 0; const d = new Date(); if (!S.active.includes(today())) d.setDate(d.getDate() - 1);
+  for (;;){ const k = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); if (S.active.includes(k)){ n++; d.setDate(d.getDate() - 1); } else break; } return n; }
+function renderProgressi(){
+  const mins = S.sessions.reduce((a, s) => a + s.min, 0);
+  const doneTasks = S.tasks.filter(t => t.done).length + Object.values(S.lists).flat().filter(x => x.done).length;
+  const last = S.checkins[S.checkins.length - 1], first = S.checkins[0];
+  app.innerHTML = `<h1>Progressi</h1>
+  <div class="stat"><div><b>${streak()}</b><span>giorni di fila</span></div><div><b>${daysDone()}/28</b><span>giorni del percorso</span></div></div>
+  <div class="stat" style="margin-top:10px"><div><b>${mins}</b><span>minuti concentrato</span></div><div><b>${doneTasks}</b><span>cose finite</span></div><div><b>${S.thoughts.length}</b><span>pensieri guardati</span></div></div>
+  <div class="card"><h2>Check-in</h2>${last ? `<p class="small mute">Ultimo: ${fmtDate(last.date)}${S.checkins.length > 1 ? ' · tra parentesi il primo, del ' + fmtDate(first.date) : ''}</p>${areaBars(last.scores, S.checkins.length > 1 ? first.scores : null)}` : '<p class="mute">Ancora nessun check-in.</p>'}
+    <div class="row"><button class="btn ghost" onclick="go('checkin',null,'progressi')">📋 Fai il check-in</button></div></div>
+  ${S.tasks.some(t => t.done) ? `<div class="card"><h3>Cose sbloccate e chiuse</h3>${S.tasks.filter(t => t.done).slice(-10).reverse().map(t => `<div class="check done"><span>${esc(t.t)}</span><span class="small mute" style="margin-left:auto">${fmtDate(t.done)}</span></div>`).join('')}</div>` : ''}
+  <details class="card"><summary>Su cosa si basa questa app</summary><ul class="small">
+    <li>Steel, P. (2007). <i>The nature of procrastination: a meta-analytic and theoretical review.</i> Psychological Bulletin, 133(1).</li>
+    <li>Sirois, F. & Pychyl, T. (2013). <i>Procrastination and the priority of short-term mood regulation.</i> Social and Personality Psychology Compass, 7(2).</li>
+    <li>Gollwitzer, P. & Sheeran, P. (2006). <i>Implementation intentions and goal achievement: a meta-analysis.</i> Advances in Experimental Social Psychology, 38.</li>
+    <li>Wohl, M., Pychyl, T. & Bennett, S. (2010). <i>I forgive myself, now I can study.</i> Personality and Individual Differences, 48(7).</li>
+    <li>Rozental, A. et al. (2015). <i>Internet-based cognitive-behavior therapy for procrastination: a randomized controlled trial.</i> Journal of Consulting and Clinical Psychology, 83(4).</li>
+    <li>Ward, A. et al. (2017). <i>Brain drain: the mere presence of one’s own smartphone reduces available cognitive capacity.</i> Journal of the Association for Consumer Research, 2(2).</li>
+  </ul><p class="small mute">L’app non fa diagnosi e non sostituisce un professionista.</p></details>
+  <details class="card"><summary>Dati e impostazioni</summary>
+    <p class="small">Tutto è salvato solo in questo browser. Puoi scaricare una copia o ricominciare.</p>
+    <div class="row"><button class="btn ghost" id="ex">Scarica i miei dati</button><button class="btn ghost" id="rn">Cambia nome</button><button class="btn ghost" id="rs" style="color:var(--red)">Cancella tutto</button></div></details>`;
+  document.getElementById('ex').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(S, null, 2)], {type: 'application/json'})); a.download = 'un-passo-alla-volta-' + today() + '.json'; a.click(); };
+  document.getElementById('rn').onclick = () => { const n = prompt('Il tuo nome', S.name); if (n && n.trim()){ S.name = n.trim(); save(); toast('Fatto'); } };
+  document.getElementById('rs').onclick = () => { if (confirm('Cancellare tutti i dati di questa app? Non si può annullare.')){ localStorage.removeItem(KEY); S = defaults(); go('oggi'); } };
+}
+
+/* ===================== Avvio ===================== */
+if (S.timer && S.timer.end <= Date.now()){ justFinished = S.timer.label !== 'Pausa'; stopTimer(true); view = 'focus'; }
+render();
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S.timer) tick(); });
+</script>
+</body>
+</html>
