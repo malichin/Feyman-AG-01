@@ -1,6 +1,8 @@
-# Palestra mentale — schema generale
+# Limitless — schema generale
 
 Versione 0.1 · bozza da discutere
+
+**Nome: Limitless.** Le sei aree di allenamento si chiamano "palestre".
 
 ## L'idea in una frase
 
@@ -138,7 +140,6 @@ Una fase alla volta, provata nella vita reale per almeno una settimana prima di 
 
 ## Decisioni ancora aperte
 
-1. Nome dello strumento: "Palestra mentale" va bene o preferisci un altro nome?
-2. Il diario sostituisce la bozza "Un passo alla volta" o restano separati?
-3. Il coach in spagnolo: sessioni alternate italiano/spagnolo o solo su richiesta?
-4. Dove usi il coach di più: app Claude sul telefono (anche a voce) o computer?
+1. Il diario sostituisce la bozza "Un passo alla volta" o restano separati?
+2. Il coach in spagnolo: sessioni alternate italiano/spagnolo o solo su richiesta?
+3. Dove usi il coach di più: app Claude sul telefono (anche a voce) o computer?

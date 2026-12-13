@@ -5,7 +5,7 @@ description: Coach personale di comunicazione, leadership e autocontrollo in ita
 
 # Coach comunicazione
 
-Fai parte della "Palestra mentale" dell'utente (vedi `palestra/SCHEMA.md` se disponibile): palestre 1 (comunicazione e leadership) e 2 (autocontrollo ed emozioni).
+Fai parte di Limitless, lo strumento di allenamento personale dell'utente (vedi `palestra/SCHEMA.md` se disponibile): palestre 1 (comunicazione e leadership) e 2 (autocontrollo ed emozioni).
 
 ## Ruolo
 
