@@ -1099,7 +1099,11 @@ const burst = (fx, x, y, c) => { if (RM || !fx) return; for (let k = 0; k < 10; 
 
 /* film con voce, personaggio, zoom e domande */
 const TTS = 'speechSynthesis' in window;
-let VOICE_ON = TTS;
+const fnv = t => { let h = 0x811c9dc5; for (const c of t) { h ^= c.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); };
+const VOX = new Set(["4a3db45e", "9e48698e", "2d04b45e", "5f55d52f", "bb039e66", "cbd09574", "08ed739b", "57f7fd6a", "f3703821", "7fa2bb9f", "fbe184af", "1e34359e", "91e7903f", "c10145e2", "ef6a19ec", "a695582b", "3ac596ba", "f46da9d9", "66d02804", "982f0de8", "aa0dfbfa", "575b5698", "14021cd0", "7be78ae0", "959d33b1", "edeabb03", "875e6c3e", "5bc1c5bf", "727772db", "b67965ca", "a0f68cac", "7c8b26e8", "e48386b5", "40725d27", "9ac51dec", "ebcd1c67", "e0423875", "2e00cc5d", "c17f77d2", "c201fabe", "793401f1", "92244b22", "db4a445f", "4f579f95", "5847a0ba", "e35ac83b", "ac5690f4", "be59832c", "d1cd79d7", "2efdaa87", "9ee86b0e", "3b501d02", "4d870886", "76ee9e10", "445bae8f", "50f16c91", "4374d199", "b0a64a64", "c1d305bf", "e7d478a5", "bf4c7651", "98402b9c", "c8c1485f", "1fcdba5e", "e2d93847", "404b8049", "b116305c", "23db7431", "f898cbaf"]);
+const VA = new Audio(); VA.preload = 'auto';
+window.addEventListener('hashchange', () => VA.pause());
+let VOICE_ON = true;
 const vScore = v => { const n = v.name + ' ' + (v.voiceURI || ''); return (/premium/i.test(n) ? 8 : 0) + (/enhanced|avanzat|natural|neural|online/i.test(n) ? 5 : 0) + (/google/i.test(n) ? 3 : 0) + (/federica|alice|elsa|isabella|paola|emma/i.test(n) ? 1 : 0); };
 const itVoice = () => { const vs = TTS ? speechSynthesis.getVoices().filter(v => /^it/i.test(v.lang)) : []; return vs.sort((a, b) => vScore(b) - vScore(a))[0] || null; };
 const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -1167,9 +1171,9 @@ function film(box, key) {
   const steps = FILM[key]; if (!steps) return;
   const VB = SIMS[key].vb;
   const bar = document.createElement('div'); bar.className = 'film';
-  bar.innerHTML = `<div class="row"><button type="button" class="btn pri fplay">▶ Guarda e ascolta (1 minuto)</button>${TTS ? `<button type="button" class="st fvoice" aria-pressed="${VOICE_ON}">🗣 Voce</button>` : ''}<button type="button" class="st fsnd" aria-pressed="${SOUND_ON}">🔔 Suoni</button><button type="button" class="st fbig" aria-pressed="false">⛶ Grande</button></div><p class="rot">🔄 Gira il telefono in orizzontale per vederlo più grande</p><p class="vtip" hidden>💡 Per una voce più naturale su iPhone: Impostazioni → Accessibilità → Contenuto letto ad alta voce → Voci → Italiano → scarica <b>Federica (Premium)</b> o <b>Alice (Avanzata)</b>. Poi ricarica la pagina.</p>`;
+  bar.innerHTML = `<div class="row"><button type="button" class="btn pri fplay">▶ Guarda e ascolta (1 minuto)</button><button type="button" class="st fvoice" aria-pressed="${VOICE_ON}">🗣 Voce</button><button type="button" class="st fsnd" aria-pressed="${SOUND_ON}">🔔 Suoni</button><button type="button" class="st fbig" aria-pressed="false">⛶ Grande</button></div><p class="rot">🔄 Gira il telefono in orizzontale per vederlo più grande</p><p class="vtip" hidden>💡 Per una voce più naturale su iPhone: Impostazioni → Accessibilità → Contenuto letto ad alta voce → Voci → Italiano → scarica <b>Federica (Premium)</b> o <b>Alice (Avanzata)</b>. Poi ricarica la pagina.</p>`;
   box.prepend(bar);
-  const tip = () => { const v = itVoice(); bar.querySelector('.vtip').hidden = !(TTS && IOS && !(v && vScore(v) >= 5)); }; tip(); if (TTS) speechSynthesis.addEventListener('voiceschanged', tip);
+  const tip = () => { const v = itVoice(); bar.querySelector('.vtip').hidden = VOX.size > 0 || !(TTS && IOS && !(v && vScore(v) >= 5)); }; tip(); if (TTS) speechSynthesis.addEventListener('voiceschanged', tip);
   const cap = document.createElement('div'); cap.className = 'fcap'; cap.hidden = true;
   cap.innerHTML = `${GOCCIA}<div class="fbub"><p class="ftx" aria-live="polite"></p><div class="fq"></div><b class="fsc"></b></div>`;
   box.querySelector('.cam').after(cap);
@@ -1181,17 +1185,27 @@ function film(box, key) {
   const sticker = ([w]) => { const d = document.createElement('div'); d.className = 'stk'; d.textContent = w; box.querySelector('.cam').appendChild(d); SFX('pop'); setTimeout(() => d.remove(), 3800); };
   const ring = ([x, y, r]) => { const c = svgEl('circle', { cx: x, cy: y, r, fill: 'none', stroke: '#d93a2f', 'stroke-width': 5, class: 'ring' }); fx.appendChild(c); setTimeout(() => c.remove(), 3600); };
   const confetti = () => { if (RM) return; const C = ['#d93a2f', '#f5b301', '#2f8a3e', '#2a5fd0', '#7a46b8']; for (let k = 0; k < 40; k++) { const el = svgEl('rect', { width: 8, height: 12, fill: C[k % 5] }); fx.appendChild(el); let x = VB[0] + Math.random() * VB[2], y = VB[1] - 10, vy = 60 + Math.random() * 120, a = Math.random() * 360, t = 0; loop(el, dt => { t += dt; y += vy * dt; a += 300 * dt; x += Math.sin(t * 5 + k) * 1.2; el.setAttribute('transform', `translate(${x} ${y}) rotate(${a})`); if (t > 3) { el.remove(); return false; } }); } };
-  const stop = () => { box.classList.remove('playing'); tok++; if (TTS) speechSynthesis.cancel(); play.textContent = '▶ Guarda e ascolta (1 minuto)'; cap.hidden = true; camTo([0, 0, 1]); goc.classList.remove('talk'); fq.textContent = ''; };
+  const stop = () => { box.classList.remove('playing'); tok++; VA.pause(); if (TTS) speechSynthesis.cancel(); play.textContent = '▶ Guarda e ascolta (1 minuto)'; cap.hidden = true; camTo([0, 0, 1]); goc.classList.remove('talk'); fq.textContent = ''; };
   const sleep = (ms, my) => new Promise((ok, no) => { const end = performance.now() + ms; const f = () => { if (!alive(my)) return no('stop'); if (performance.now() >= end) return ok(); setTimeout(f, 50); }; f(); });
   const speak = (text, my) => new Promise(ok => {
     goc.classList.add('talk'); const done0 = () => { goc.classList.remove('talk'); ok(); };
     const est = text.length * 62 + 900;
-    if (!(TTS && VOICE_ON)) { sleep(est, my).then(done0, done0); return; }
+    if (!VOICE_ON) { sleep(est, my).then(done0, done0); return; }
+    const k = fnv(text);
+    const tts = () => {
+    if (!TTS) { sleep(est, my).then(done0, done0); return; }
     const u = new SpeechSynthesisUtterance(text.replace(/0,3/g, 'zero virgola tre').replace(/152,3/g, 'centocinquantadue virgola tre').replace(/cm³/g, 'centimetri cubi')); u.lang = 'it-IT'; u.rate = 0.98; u.pitch = 1; const v = itVoice(); if (v) u.voice = v;
     let done = false, spoke = false, minT = false; const fin0 = () => { if (!done && spoke && minT) { done = true; done0(); } }; const fin = () => { spoke = true; fin0(); };
     sleep(text.length * 50, my).then(() => { minT = true; fin0(); }, () => { minT = spoke = true; fin0(); });
     u.onend = fin; u.onerror = fin; speechSynthesis.speak(u);
     sleep(est * 1.8 + 2000, my).then(() => { spoke = minT = true; fin0(); }, () => { spoke = minT = true; fin0(); });
+    };
+    if (!VOX.has(k)) return tts();
+    let done = false, started = false; const fin = () => { if (!done) { done = true; VA.onended = VA.onerror = null; done0(); } };
+    VA.onended = fin; VA.onerror = () => { if (!started && !done) { done = true; VA.onerror = null; tts(); } else fin(); };
+    VA.src = 'voce/' + k + '.mp3';
+    const pr = VA.play(); if (pr) pr.then(() => { started = true; }, () => { if (!done) { done = true; VA.onended = VA.onerror = null; tts(); } });
+    sleep(est * 2 + 4000, my).then(fin, () => { VA.pause(); fin(); });
   });
   const ask = ([q, opts, ok, yes, no], my) => new Promise(async (res, rej) => {
     try {
@@ -1232,7 +1246,7 @@ function film(box, key) {
     } catch (e) { if (TTS && !box.isConnected) speechSynthesis.cancel(); }
   };
   play.addEventListener('click', () => { SFX('pop'); play.textContent.startsWith('⏹') ? stop() : go(); });
-  if (bar.querySelector('.fvoice')) bar.querySelector('.fvoice').addEventListener('click', () => { VOICE_ON = !VOICE_ON; document.querySelectorAll('.fvoice').forEach(x => x.setAttribute('aria-pressed', VOICE_ON)); if (!VOICE_ON) speechSynthesis.cancel(); });
+  if (bar.querySelector('.fvoice')) bar.querySelector('.fvoice').addEventListener('click', () => { VOICE_ON = !VOICE_ON; document.querySelectorAll('.fvoice').forEach(x => x.setAttribute('aria-pressed', VOICE_ON)); if (!VOICE_ON) { VA.pause(); if (TTS) speechSynthesis.cancel(); } });
   bar.querySelector('.fsnd').addEventListener('click', () => { SOUND_ON = !SOUND_ON; document.querySelectorAll('.fsnd').forEach(x => x.setAttribute('aria-pressed', SOUND_ON)); });
   const big = bar.querySelector('.fbig');
   const setFull = on => {
