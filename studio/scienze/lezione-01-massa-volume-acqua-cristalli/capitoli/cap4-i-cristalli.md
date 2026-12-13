@@ -18,7 +18,7 @@ La **cristallizzazione** è il modo in cui nascono i cristalli. Succede:
 
 - per **evaporazione di una soluzione**: si scioglie un sale nell’acqua; quando l’acqua evapora, il sale resta e si ordina in cristalli (le saline, il nostro esperimento);
 - per **solidificazione lenta di un liquido**: il magma che si raffredda diventa minerali, l’acqua diventa ghiaccio;
-- per **brinamento di un gas**: il vapore diventa direttamente cristalli di ghiaccio, come la neve e la brina. _Negli appunti c’è scritto “sublimazione”: nel libro il passaggio da gas a solido si chiama brinamento._
+- per **brinamento di un gas**: il vapore diventa direttamente cristalli di ghiaccio, come la neve e la brina. _(Negli appunti c’è scritto «sublimazione»: vedi il riquadro “Da controllare” nel capitolo 3.)_
 
 I cristalli possono avere **forme diverse** se cambiano la **temperatura**, la **pressione** e la **velocità di evaporazione**. Se l’acqua evapora piano, i cristalli crescono **grandi**; se evapora in fretta, restano piccoli.
 

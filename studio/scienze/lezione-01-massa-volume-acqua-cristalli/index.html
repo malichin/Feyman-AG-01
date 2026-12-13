@@ -167,7 +167,31 @@ p{margin:0 0 12px;max-width:68ch}
 .hrow .back{color:#fff;text-decoration:none;font:700 16px "Baloo 2",sans-serif;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 12px;min-height:34px;display:inline-flex;align-items:center}
 .hrow .back:focus-visible{outline:3px solid var(--gold)}
 .sim{max-width:900px}.sim>p{margin:6px 0 10px}
-.simsvg{display:block;width:100%;height:auto;background:#f4f8ff;border:2px solid var(--line);border-radius:16px;margin:8px 0}
+.cam{position:relative;overflow:hidden;border:2px solid var(--line);border-radius:16px;background:#f4f8ff;margin:8px 0}
+.simsvg{display:block;width:100%;height:auto;transform-origin:0 0;transition:transform .9s cubic-bezier(.4,0,.2,1)}
+.fla,.flb{transform-box:fill-box;transform-origin:50% 100%;transition:transform .3s}
+.ring{transform-box:fill-box;transform-origin:center;animation:ring 1.1s ease-out 3}
+@keyframes ring{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.twk{transform-box:fill-box;transform-origin:center;animation:twk 1.2s ease-in-out infinite both}
+@keyframes twk{0%,100%{scale:.2;opacity:0}50%{scale:1.2;opacity:1}}
+.stk{position:absolute;left:50%;top:10px;translate:-50% 0;background:var(--gold);color:#14213d;border:3px solid #14213d;border-radius:999px;padding:4px 18px;font:800 clamp(16px,3.4vw,26px) "Baloo 2",sans-serif;white-space:nowrap;animation:stk 3.8s cubic-bezier(.3,1.6,.5,1) both;pointer-events:none;box-shadow:0 4px 0 #14213d}
+@keyframes stk{0%{scale:0;rotate:-12deg}12%{scale:1;rotate:-3deg}85%{scale:1;opacity:1}100%{scale:.8;opacity:0}}
+.fcap{display:flex;gap:10px;align-items:flex-start;margin:-2px 0 10px}
+.goc{width:72px;flex:none;margin-top:4px}
+.goc .gb{animation:bob 2.2s ease-in-out infinite;transform-origin:50% 100%;transform-box:fill-box}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.goc .mouth{transform-box:fill-box;transform-origin:center;scale:1 .5}
+.goc.talk .mouth{animation:talk .22s ease-in-out infinite alternate}
+@keyframes talk{0%{scale:1 .4}100%{scale:1 1.6}}
+.goc .eyes{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,94%,100%{scale:1 1}97%{scale:1 .1}}
+.fbub{position:relative;flex:1;background:#14213d;color:#fff;border-radius:16px;padding:12px 16px}
+.fbub::before{content:"";position:absolute;left:-10px;top:22px;border:10px solid transparent;border-right-color:#14213d;border-left:0}
+.ftx{margin:0;font:700 19px/1.4 "Baloo 2",sans-serif}
+.fq{display:grid;gap:8px;margin-top:8px}.fq:empty{display:none}
+.fq .opt{margin:0;font-size:17px}
+.fsc{display:block;color:var(--gold);font:800 16px "Baloo 2",sans-serif;margin-top:4px}.fsc:empty{display:none}
+@media (prefers-reduced-motion:reduce){.simsvg,.stk,.goc *{transition:none!important;animation:none!important}}
 .simsvg .tl{fill:#14213d;font-family:"Baloo 2",sans-serif;font-weight:700;paint-order:stroke;stroke:#f4f8ff;stroke-width:4px}
 .oo{gap:8px;flex-wrap:wrap}
 .ctr{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0}
@@ -180,7 +204,7 @@ p{margin:0 0 12px;max-width:68ch}
 .simlab{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font:700 18px "Baloo 2",sans-serif}
 .simrange{flex:1;min-width:220px;height:44px;accent-color:#d93a2f}
 .film{margin:4px 0 12px}.film .row{gap:10px;flex-wrap:wrap}
-.fcap{margin:-2px 0 10px;background:#14213d;color:#fff;font:700 19px/1.4 "Baloo 2",sans-serif;border-radius:14px;padding:12px 16px}
+.dub{margin:12px 0;padding:10px 14px;border:2px dashed #e07b00;background:color-mix(in srgb,#e07b00 10%,transparent);border-radius:12px;max-width:68ch}.dub b:first-child{display:block;color:#b35f00}
 </style>
 </head>
 <body>
@@ -441,7 +465,8 @@ sections: [
 <ul><li><b>solido</b>: ha <b>forma e volume propri</b>. Le particelle sono vicine, ordinate e vibrano sul posto. Esempio: il ghiaccio;</li>
 <li><b>liquido</b>: ha un <b>volume proprio</b> ma prende la <b>forma del recipiente</b>. Le particelle sono vicine ma scorrono. Esempio: l’acqua;</li>
 <li><b>aeriforme</b> (gas): <b>non ha né forma né volume propri</b> e occupa tutto lo spazio che trova. Le particelle sono lontane e velocissime. Esempio: il vapore acqueo.</li></ul>`, 'Solido: forma e volume fissi. Liquido: volume fisso, forma del recipiente. Gas: niente di fisso.'],
-['I passaggi di stato', `<p><i>Come li spiega il libro di scienze.</i> Se diamo o togliamo <b>calore</b>, la materia cambia stato. I <span class="k">passaggi di stato</span> sono sei:</p>
+['I passaggi di stato', `<p class="dub"><b>⚠ Da controllare</b> Questa parte l’abbiamo aggiunta noi, come la spiegano di solito i libri di scienze: il vostro libro non l’abbiamo visto. Controllate che i nomi siano gli stessi. Negli appunti il passaggio da gas a solido si chiama «sublimazione»; molti libri lo chiamano «brinamento» (o «sublimazione inversa»). Alla verifica usate il nome del vostro libro.</p>
+<p>Se diamo o togliamo <b>calore</b>, la materia cambia stato. I <span class="k">passaggi di stato</span> sono sei:</p>
 <ul><li><b>fusione</b>: da solido a liquido (il ghiaccio si scioglie);</li>
 <li><b>solidificazione</b>: da liquido a solido (l’acqua diventa ghiaccio);</li>
 <li><b>vaporizzazione</b>: da liquido a gas. Può essere <b>evaporazione</b> (avviene solo in superficie, a qualsiasi temperatura) o <b>ebollizione</b> (avviene in tutto il liquido, a una temperatura precisa);</li>
@@ -451,6 +476,7 @@ sections: [
 <p>Fusione, vaporizzazione e sublimazione <b>assorbono calore</b>; solidificazione, condensazione e brinamento <b>cedono calore</b>.</p>
 <p>L’acqua pura <b>fonde e solidifica a 0 °C</b> e <b>bolle a 100 °C</b> (al livello del mare).</p>`, 'Sei passaggi: fusione, solidificazione, vaporizzazione, condensazione, sublimazione, brinamento.'],
 ['L’evaporazione: il nostro esperimento', `<p>Il 15 ottobre abbiamo messo <b>100 ml d’acqua</b> in tanti contenitori diversi (beuta, cilindro graduato, becher grande e piccolo, vaschetta alta e bassa, matraccio) e li abbiamo lasciati in tre posti: <b>aula aperta</b>, <b>aula chiusa</b> e <b>frigorifero</b>. Ogni settimana abbiamo misurato quanta acqua restava.</p>
+<p class="dub"><b>⚠ Da controllare</b> Le misure fatte in classe non le abbiamo: qui sotto ci sono le conclusioni che di solito dà questo esperimento. Confrontatele con la tabella del quaderno: se i vostri numeri dicono altro, vale la tabella.</p>
 <p>L’acqua <span class="k">evapora</span> più in fretta quando:</p>
 <ul><li>la <b>temperatura è più alta</b>: in frigorifero evapora pochissimo;</li>
 <li>la <b>superficie è più larga</b>: la vaschetta bassa perde più acqua del cilindro o del matraccio, che sono stretti;</li>
@@ -511,7 +537,7 @@ sections: [
 ['Come si formano i cristalli', `<p>La <b>cristallizzazione</b> è il modo in cui nascono i cristalli. Succede:</p>
 <ul><li>per <b>evaporazione di una soluzione</b>: si scioglie un sale nell’acqua; quando l’acqua evapora, il sale resta e si ordina in cristalli (le saline, il nostro esperimento);</li>
 <li>per <b>solidificazione lenta di un liquido</b>: il magma che si raffredda diventa minerali, l’acqua diventa ghiaccio;</li>
-<li>per <b>brinamento di un gas</b>: il vapore diventa direttamente cristalli di ghiaccio, come la neve e la brina. <i>Negli appunti c’è scritto “sublimazione”: nel libro il passaggio da gas a solido si chiama brinamento.</i></li></ul>
+<li>per <b>brinamento di un gas</b>: il vapore diventa direttamente cristalli di ghiaccio, come la neve e la brina. <i>(Negli appunti c’è scritto «sublimazione»: vedi il riquadro “Da controllare” nel capitolo 3.)</i></li></ul>
 <p>I cristalli possono avere <b>forme diverse</b> se cambiano la <b>temperatura</b>, la <b>pressione</b> e la <b>velocità di evaporazione</b>. Se l’acqua evapora piano, i cristalli crescono <b>grandi</b>; se evapora in fretta, restano piccoli.</p>`, 'I cristalli nascono quando l’acqua di una soluzione evapora, quando un liquido solidifica piano, o dal vapore.'],
 ['Solidi cristallini e solidi amorfi', `<p>I solidi possono essere:</p>
 <ul><li><span class="k">cristallini</span>: le particelle hanno una <b>disposizione ordinata e periodica</b>. Esempi: sale, zucchero, quarzo, ghiaccio, diamante;</li>
@@ -585,6 +611,7 @@ addEventListener('hashchange', () => { sub = 'riassunto'; route(); });
 function home() {
   app.innerHTML = `<h1>Massa, volume, acqua e cristalli</h1>
   <p class="lead">Il quaderno di Scienze per la verifica di giovedì 17 dicembre, in 4 capitoli. In ognuno trovi il riassunto semplice con i disegni, il vocabolario, le domande "spiegalo tu" e il quiz. Alla fine ci sono i giochi e la verifica.</p>
+<p class="dub"><b>⚠ Da controllare</b> Nel diario, tra gli argomenti della verifica, c’è anche «5 casi»: non sappiamo ancora a che cosa si riferisce, quindi qui non c’è. Chiedetelo al maestro. I riquadri arancioni come questo segnano i punti da controllare con il libro o con il quaderno.</p>
   <div class="home">${CH.map(c => {
     const vn = (S.vocab[c.id] || []).length, vt = vTotal(c), q = S.quiz[c.id];
     return `<a class="ccard" href="#${c.id}" style="--c:${c.c}"><span class="n">Capitolo ${c.n}</span><h3>${c.title}</h3><p>${c.sub}</p>
@@ -797,119 +824,181 @@ function finale(st) {
 const NS = 'http://www.w3.org/2000/svg';
 const svgEl = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const loop = (el, fn) => { let last = performance.now(); const f = t => { if (!el.isConnected) return; const dt = Math.min(50, t - last) / 1000; last = t; if (fn(dt) !== false) requestAnimationFrame(f); }; requestAnimationFrame(f); };
+const loop = (el, fn) => { let last = performance.now(); const f = t => { if (!el.isConnected) return; const dt = Math.min(50, t - last) / 1000; last = t; if (fn(dt, t / 1000) !== false) requestAnimationFrame(f); }; requestAnimationFrame(f); };
 const fmt1 = x => (Math.round(x * 10) / 10).toFixed(1).replace('.', ',');
 const fmtN = x => String(x).replace('.', ',');
+const lerp = (a, b, t) => a + (b - a) * t;
+const mix = (c1, c2, t) => { const h = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)); const a = h(c1), b = h(c2); return '#' + a.map((v, i) => Math.round(lerp(v, b[i], t)).toString(16).padStart(2, '0')).join(''); };
 const pick = (box, sel, attr, cb) => box.querySelector(sel).addEventListener('click', e => { const b = e.target.closest('[' + attr + ']'); if (!b) return; box.querySelectorAll(sel + ' [' + attr + ']').forEach(x => x.setAttribute('aria-pressed', x === b)); cb(b.getAttribute(attr)); });
+/* suoni (Web Audio, nessun file) */
+let SOUND_ON = true, AC = null;
+const SFX = (name) => {
+  if (!SOUND_ON) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume();
+    const t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain(); o.connect(g); g.connect(AC.destination);
+    const env = (a, d, v = 0.18) => { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); o.start(t); o.stop(t + a + d + 0.05); };
+    if (name === 'tick') { o.type = 'square'; o.frequency.setValueAtTime(900, t); env(0.005, 0.05, 0.06); }
+    else if (name === 'pop') { o.type = 'sine'; o.frequency.setValueAtTime(380, t); o.frequency.exponentialRampToValueAtTime(900, t + 0.12); env(0.01, 0.14); }
+    else if (name === 'ding') { o.type = 'triangle'; o.frequency.setValueAtTime(1046, t); o.frequency.setValueAtTime(1568, t + 0.12); env(0.01, 0.6, 0.2); }
+    else if (name === 'ok') { o.type = 'triangle'; o.frequency.setValueAtTime(660, t); o.frequency.setValueAtTime(880, t + 0.1); o.frequency.setValueAtTime(1320, t + 0.2); env(0.01, 0.45, 0.2); }
+    else if (name === 'no') { o.type = 'sawtooth'; o.frequency.setValueAtTime(220, t); o.frequency.exponentialRampToValueAtTime(140, t + 0.3); env(0.01, 0.32, 0.08); }
+    else if (name === 'splash' || name === 'whoosh') {
+      o.disconnect(); const n = AC.createBufferSource(), len = name === 'splash' ? 0.5 : 0.7, buf = AC.createBuffer(1, AC.sampleRate * len, AC.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, name === 'splash' ? 3 : 1.2);
+      const f = AC.createBiquadFilter(); f.type = name === 'splash' ? 'lowpass' : 'bandpass'; f.frequency.value = name === 'splash' ? 1400 : 700;
+      n.buffer = buf; n.connect(f); f.connect(g); g.gain.setValueAtTime(name === 'splash' ? 0.5 : 0.2, t); n.start(t);
+    }
+  } catch (e) { }
+};
 const SIMS = {
-ohaus: { t: 'Pesa con la bilancia Ohaus', run(box) {
-  const OBJ = [['Mela', 152.3, '#e23b2e'], ['Astuccio', 287.4, '#2a5fd0'], ['Gomma', 23.6, '#f5b301']];
+ohaus: { t: 'Pesa con la bilancia Ohaus', vb: [0, -10, 760, 310], run(box) {
+  const OBJ = [['Mela', 152.3, 'mela'], ['Astuccio', 287.4, 'astuccio'], ['Gomma', 23.6, 'gomma']];
   const R = [[100, 5], [10, 9], [1, 9], [0.1, 9]];
-  let oi = 0, st = [0, 0, 0, 0], ang = 0;
+  let oi = 0, st = [0, 0, 0, 0], ang = 0, av = 0, pos = [0, 0, 0, 0], oy = -60, ov = 0, wasEq = false;
+  const ART = { mela: '<circle r="22" fill="#e23b2e" stroke="#33302a" stroke-width="2"/><path d="M0-22c2-8 6-11 10-12" stroke="#5b3a1a" stroke-width="3" fill="none"/><path d="M2-24c6-6 14-4 16 0c-6 4-12 4-16 0z" fill="#3fa34d"/><ellipse cx="-8" cy="-8" rx="5" ry="8" fill="#fff" opacity=".35"/>', astuccio: '<rect x="-38" y="-16" width="76" height="34" rx="12" fill="#2a5fd0" stroke="#33302a" stroke-width="2"/><path d="M-30-2h60" stroke="#f5b301" stroke-width="3"/><circle cx="30" cy="-2" r="4" fill="#f5b301"/>', gomma: '<rect x="-20" y="0" width="40" height="18" rx="4" fill="#f5b301" stroke="#33302a" stroke-width="2"/><rect x="-20" y="0" width="16" height="18" rx="4" fill="#2a5fd0"/>' };
   box.innerHTML = `<p>Scegli un oggetto. Poi sposta i pesetti con <b>−</b> e <b>+</b>, dal più grande al più piccolo, finché l’indice arriva sullo <b>zero</b>.</p>
   <div class="row oo" role="group" aria-label="Oggetto da pesare">${OBJ.map(([n], i) => `<button type="button" class="st" data-o="${i}" aria-pressed="${i === 0}">${n}</button>`).join('')}</div>
-  <svg class="simsvg" viewBox="0 -10 760 310" role="img" aria-label="Bilancia Ohaus con l’oggetto sul piatto e i quattro pesetti">
+  <div class="cam"><svg class="simsvg" viewBox="0 -10 760 310" role="img" aria-label="Bilancia Ohaus con l’oggetto sul piatto e i quattro pesetti">
   <rect x="60" y="268" width="640" height="18" rx="6" fill="#c9c2b6" stroke="#5b5346" stroke-width="3"/><rect x="408" y="170" width="24" height="100" fill="#8c8c8c" stroke="#5b5346" stroke-width="3"/>
-  <path d="M736 90v66M730 123h14" stroke="#33302a" stroke-width="3"/><text class="tl" x="750" y="128" font-size="16">0</text>
+  <rect x="726" y="88" width="20" height="70" rx="4" fill="#fff" stroke="#33302a" stroke-width="2"/><path d="M726 123h20" stroke="#2f8a3e" stroke-width="3"/><text class="tl" x="752" y="128" font-size="16">0</text>
   <g class="beam"><rect x="90" y="78" width="610" height="90" rx="8" fill="#e6e2da" stroke="#5b5346" stroke-width="3"/>
   ${R.map(([v, M], i) => `<path d="M150 ${92 + i * 20}H680" stroke="#5b5346" stroke-width="3"/>${Array.from({ length: M + 1 }, (_, k) => `<path d="M${150 + k * 530 / M} ${87 + i * 20}v10" stroke="#5b5346" stroke-width="1.5"/>`).join('')}<text class="tl" x="144" y="${97 + i * 20}" text-anchor="end" font-size="13">${fmtN(v)} g</text><rect class="rd" data-i="${i}" x="140" y="${83 + i * 20}" width="20" height="18" rx="3" fill="#f5b301" stroke="#33302a" stroke-width="2"/>`).join('')}
-  <path d="M700 123h30" stroke="#d93a2f" stroke-width="4"/><path d="M420 168l-14 6h28z" fill="#33302a"/></g>
-  <g class="pan"><rect x="-5" y="-34" width="10" height="34" fill="#8c8c8c" stroke="#5b5346" stroke-width="2"/><circle class="obj" cx="0" cy="-60" r="22" fill="#e23b2e" stroke="#33302a" stroke-width="2"/><ellipse cx="0" cy="-36" rx="56" ry="9" fill="#c9ccd2" stroke="#5b5346" stroke-width="3"/></g>
-  </svg>
+  <path d="M700 123h40" stroke="#d93a2f" stroke-width="4"/><path d="M420 168l-14 6h28z" fill="#33302a"/></g>
+  <g class="pan"><rect x="-5" y="-34" width="10" height="34" fill="#8c8c8c" stroke="#5b5346" stroke-width="2"/><g class="obj"></g><ellipse cx="0" cy="-36" rx="56" ry="9" fill="#c9ccd2" stroke="#5b5346" stroke-width="3"/></g>
+  <g class="fx"></g></svg></div>
   <div class="ctr">${R.map(([v], i) => `<div class="cur"><span>${fmtN(v)} g</span><button type="button" data-d="-1" data-i="${i}" aria-label="Togli una tacca al pesetto da ${fmtN(v)} grammi">−</button><output data-o="${i}">0</output><button type="button" data-d="1" data-i="${i}" aria-label="Aggiungi una tacca al pesetto da ${fmtN(v)} grammi">+</button></div>`).join('')}</div>
   <p class="simmsg" aria-live="polite"></p>`;
-  const beam = box.querySelector('.beam'), pan = box.querySelector('.pan'), msg = box.querySelector('.simmsg');
+  const beam = box.querySelector('.beam'), pan = box.querySelector('.pan'), obj = box.querySelector('.obj'), msg = box.querySelector('.simmsg');
   const sumT = () => st[0] * 1000 + st[1] * 100 + st[2] * 10 + st[3];
-  const target = () => Math.max(-6, Math.min(6, (sumT() - Math.round(OBJ[oi][1] * 10)) * 0.02));
+  const target = () => Math.max(-7, Math.min(7, (sumT() - Math.round(OBJ[oi][1] * 10)) * 0.02));
   const draw = () => {
     beam.setAttribute('transform', `rotate(${ang} 420 170)`);
+    R.forEach(([, M], i) => box.querySelector(`.rd[data-i="${i}"]`).setAttribute('x', 140 + pos[i] * 530 / M));
     const a = ang * Math.PI / 180, x = 420 + (100 - 420) * Math.cos(a) - (78 - 170) * Math.sin(a), y = 170 + (100 - 420) * Math.sin(a) + (78 - 170) * Math.cos(a);
-    pan.setAttribute('transform', `translate(${x} ${y})`);
+    pan.setAttribute('transform', `translate(${x} ${y})`); obj.setAttribute('transform', `translate(0 ${oy})`);
   };
   const update = () => {
-    R.forEach(([, M], i) => { box.querySelector(`.rd[data-i="${i}"]`).setAttribute('x', 140 + st[i] * 530 / M); box.querySelector(`output[data-o="${i}"]`).textContent = st[i]; });
-    box.querySelector('.obj').setAttribute('fill', OBJ[oi][2]);
+    R.forEach((_, i) => { box.querySelector(`output[data-o="${i}"]`).textContent = st[i]; });
     const d = sumT() - Math.round(OBJ[oi][1] * 10), parts = R.map(([v], i) => st[i] * v).filter(x => x).map(x => Math.round(x * 10) / 10);
-    if (d === 0) msg.innerHTML = `✅ In equilibrio! ${parts.map(fmtN).join(' g + ')} g = <b>${fmt1(sumT() / 10)} g</b>. Questa è la massa: ${OBJ[oi][0].toLowerCase()}.`;
+    if (d === 0) { msg.innerHTML = `✅ In equilibrio! ${parts.map(fmtN).join(' g + ')} g = <b>${fmt1(sumT() / 10)} g</b>. Questa è la massa: ${OBJ[oi][0].toLowerCase()}.`; if (!wasEq) { SFX('ding'); burst(box.querySelector('.fx'), 740, 123, '#2f8a3e'); } }
     else if (d > 0) msg.textContent = 'Troppo: il braccio si abbassa. Torna indietro di una tacca e prova con un pesetto più piccolo.';
     else msg.textContent = sumT() === 0 ? 'Inizia dal pesetto da 100 g.' : 'Ancora poco: l’indice è sopra lo zero. Aggiungi.';
-    if (RM) { ang = target(); draw(); }
+    wasEq = d === 0;
+    if (RM) { ang = target(); pos = [...st]; oy = -60; draw(); }
   };
-  box.querySelector('.ctr').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; const i = +b.dataset.i; st[i] = Math.max(0, Math.min(R[i][1], st[i] + +b.dataset.d)); update(); });
-  pick(box, '.oo', 'data-o', v => { oi = +v; st = [0, 0, 0, 0]; update(); });
-  update(); draw();
-  if (!RM) loop(box, dt => { ang += (target() - ang) * Math.min(1, dt * 6); draw(); });
+  const setObj = () => { obj.innerHTML = ART[OBJ[oi][2]]; oy = RM ? -60 : -260; ov = 0; };
+  box.querySelector('.ctr').addEventListener('click', e => { const b = e.target.closest('[data-d]'); if (!b) return; const i = +b.dataset.i, n = Math.max(0, Math.min(R[i][1], st[i] + +b.dataset.d)); if (n !== st[i]) SFX('tick'); st[i] = n; update(); });
+  pick(box, '.oo', 'data-o', v => { oi = +v; st = [0, 0, 0, 0]; wasEq = false; setObj(); SFX('whoosh'); update(); });
+  setObj(); update(); draw();
+  if (!RM) loop(box, dt => {
+    av += ((target() - ang) * 55 - av * 4.5) * dt; ang += av * dt;
+    for (let i = 0; i < 4; i++) pos[i] += (st[i] - pos[i]) * Math.min(1, dt * 10);
+    const was = oy; ov += 1600 * dt; oy += ov * dt; if (oy > -60) { oy = -60; if (Math.abs(ov) > 120) { ov = -ov * 0.35; if (was < -61) SFX('pop'); } else ov = 0; }
+    draw();
+  });
 } },
-pietra: { t: 'Il volume della pietra', run(box) {
+pietra: { t: 'Il volume della pietra', vb: [0, 0, 760, 320], run(box) {
   const ST = [['Piccola', 12], ['Media', 20], ['Grande', 35]];
-  let si = 1, busy = false;
+  let si = 1, busy = false, lvl = 50, amp = 0, sy = 20, rot = 0, drops = [], bub = [], inWater = false;
   const Y0 = 290, PX = 2.4, START = 50;
   box.innerHTML = `<p>Scegli una pietra e premi <b>Immergi la pietra</b>. Guarda di quanto sale l’acqua: quella è il volume della pietra.</p>
   <div class="row oo" role="group" aria-label="Pietra">${ST.map(([n], i) => `<button type="button" class="st" data-s="${i}" aria-pressed="${i === 1}">${n}</button>`).join('')}</div>
-  <svg class="simsvg" viewBox="0 0 760 320" role="img" aria-label="Cilindro graduato con l’acqua; la pietra cade dentro e il livello sale">
+  <div class="cam"><svg class="simsvg" viewBox="0 0 760 320" role="img" aria-label="Cilindro graduato con l’acqua; la pietra cade dentro e il livello sale">
   <rect x="300" y="${Y0}" width="160" height="12" rx="4" fill="#9aa5b8"/>
-  <rect class="wat" x="330" y="0" width="100" height="0" fill="#7cc4f2"/>
-  <path class="stone" d="" fill="#8a7b6b" stroke="#33302a" stroke-width="2"/>
+  <defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#3f9be0"/></linearGradient></defs>
+  <path class="wat" d="" fill="url(#wg)"/>
+  <g class="bub"></g>
+  <g class="stone"><path d="" fill="#8a7b6b" stroke="#33302a" stroke-width="2"/><path class="sh" d="" fill="#a99886"/></g>
+  <rect x="332" y="44" width="10" height="240" rx="5" fill="#fff" opacity=".35"/>
   <path d="M330 40V${Y0}h100V40" fill="none" stroke="#5a6b85" stroke-width="4"/>
   ${Array.from({ length: 10 }, (_, k) => `<path d="M430 ${Y0 - (k + 1) * 10 * PX}h-14" stroke="#5a6b85" stroke-width="2"/><text class="tl" x="440" y="${Y0 - (k + 1) * 10 * PX + 5}" font-size="13">${(k + 1) * 10}</text>`).join('')}
   <text class="tl" x="380" y="24" font-size="15">ml</text>
-  <g class="lvl"><path d="M300 0h-8" stroke="#d93a2f" stroke-width="3"/></g>
-  <text class="tl r1" x="170" y="120" font-size="20" text-anchor="middle">Prima: 50 ml</text><text class="tl r2" x="590" y="120" font-size="20" text-anchor="middle"></text>
+  <g class="drops"></g>
+  <path class="mk0" d="M300 ${Y0 - START * PX}h28" stroke="#d93a2f" stroke-width="3" stroke-dasharray="5 4"/>
+  <path class="mk1" d="" stroke="#2f8a3e" stroke-width="3" stroke-dasharray="5 4"/>
+  <text class="tl r1" x="170" y="${Y0 - START * PX + 6}" font-size="20" text-anchor="middle" fill="#d93a2f">Prima: 50 ml</text><text class="tl r2" x="590" y="120" font-size="20" text-anchor="middle"></text>
   <text class="tl r3" x="380" y="316" font-size="18" text-anchor="middle"></text>
-  </svg>
+  <g class="fx"></g></svg></div>
   <p class="row"><button type="button" class="btn pri go">Immergi la pietra</button><button type="button" class="btn again" style="background:var(--bg)">Ricomincia</button></p>
   <p class="simmsg" aria-live="polite"></p>`;
-  const wat = box.querySelector('.wat'), stone = box.querySelector('.stone'), msg = box.querySelector('.simmsg');
-  const stonePath = (cx, cy, s) => `M${cx - s} ${cy}q-2-${s * 1.1} ${s * 0.9}-${s * 1.2}q${s * 1.3} 0 ${s * 1.1} ${s * 1.2}q-${s * 0.2} ${s * 0.9}-${s} ${s * 0.8}q-${s} 0-${s * 1.1}-${s * 0.8}z`;
-  const setW = ml => { wat.setAttribute('y', Y0 - ml * PX); wat.setAttribute('height', ml * PX); };
-  const reset = () => { busy = false; setW(START); stone.setAttribute('d', stonePath(380, 20, 10 + si * 6)); ['r2', 'r3'].forEach(k => box.querySelector('.' + k).textContent = ''); msg.textContent = ''; };
-  const finish = () => { const v = ST[si][1], after = START + v; box.querySelector('.r2').textContent = `Dopo: ${after} ml`; box.querySelector('.r3').textContent = `Volume della pietra = ${after} − ${START} = ${v} cm³`; msg.textContent = `L’acqua è salita da ${START} a ${after} ml: la pietra occupa ${v} ml, cioè ${v} cm³.`; busy = false; };
+  const wat = box.querySelector('.wat'), stone = box.querySelector('.stone'), msg = box.querySelector('.simmsg'), dg = box.querySelector('.drops'), bg = box.querySelector('.bub');
+  const sz = () => 10 + si * 6;
+  const stonePath = s => `M${-s} 0q-2-${s * 1.1} ${s * 0.9}-${s * 1.2}q${s * 1.3} 0 ${s * 1.1} ${s * 1.2}q-${s * 0.2} ${s * 0.9}-${s} ${s * 0.8}q-${s} 0-${s * 1.1}-${s * 0.8}z`;
+  const drawW = t => { const y = Y0 - lvl * PX; let d = `M330 ${Y0}V${y}`; for (let x = 330; x <= 430; x += 5) d += `L${x} ${(y + Math.sin(x / 9 + t * 9) * amp + Math.sin(x / 5 - t * 6) * amp * 0.4).toFixed(1)}`; wat.setAttribute('d', d + `L430 ${Y0}z`); };
+  const drawS = () => { const s = sz(); stone.setAttribute('transform', `translate(380 ${sy}) rotate(${rot})`); stone.firstElementChild.setAttribute('d', stonePath(s)); stone.querySelector('.sh').setAttribute('d', `M${-s * 0.4} ${-s * 0.6}q${s * 0.4}-${s * 0.4} ${s * 0.8}-${s * 0.2}q-${s * 0.3} ${s * 0.2}-${s * 0.8} ${s * 0.2}z`); };
+  const reset = () => { busy = false; inWater = false; lvl = START; amp = 0; sy = 20; rot = 0; drops.forEach(d => d.el.remove()); drops = []; drawS(); drawW(0); box.querySelector('.mk1').setAttribute('d', ''); ['r2', 'r3'].forEach(k => box.querySelector('.' + k).textContent = ''); msg.textContent = ''; };
+  const finish = () => { const v = ST[si][1], after = START + v; const yy = Y0 - after * PX; box.querySelector('.mk1').setAttribute('d', `M432 ${yy}h40`); const r2 = box.querySelector('.r2'); r2.setAttribute('y', yy + 6); r2.setAttribute('fill', '#2f8a3e'); r2.textContent = `Dopo: ${after} ml`; box.querySelector('.r3').textContent = `Volume della pietra = ${after} − ${START} = ${v} cm³`; msg.textContent = `L’acqua è salita da ${START} a ${after} ml: la pietra occupa ${v} ml, cioè ${v} cm³.`; busy = false; SFX('ding'); };
+  const splash = () => { SFX('splash'); amp = 7; for (let k = 0; k < 12; k++) { const el = svgEl('circle', { r: 3 + Math.random() * 3, fill: '#6fc2f5' }); dg.appendChild(el); drops.push({ el, x: 380 + (Math.random() - 0.5) * 50, y: Y0 - lvl * PX, vx: (Math.random() - 0.5) * 260, vy: -200 - Math.random() * 220, life: 1 }); } };
   box.querySelector('.go').addEventListener('click', () => {
-    if (busy) return; busy = true; const v = ST[si][1], s = 10 + si * 6, yEnd = Y0 - 4;
-    if (RM) { stone.setAttribute('d', stonePath(380, yEnd, s)); setW(START + v); finish(); return; }
-    let t = 0;
-    loop(box, dt => { t += dt; const p = Math.min(1, t / 1.1); stone.setAttribute('d', stonePath(380, 20 + (yEnd - 20) * p * p, s)); const q = Math.max(0, Math.min(1, (t - 0.8) / 0.9)); setW(START + v * q); if (t > 1.8) { finish(); return false; } });
+    if (busy) return; if (sy > 30) reset(); busy = true; const v = ST[si][1], yEnd = Y0 - 4;
+    if (RM) { sy = yEnd; lvl = START + v; drawS(); drawW(0); finish(); return; }
+    let t = 0, vy = 0, rising = false;
+    loop(box, dt => {
+      t += dt;
+      if (sy < yEnd) { const inW = sy > Y0 - lvl * PX; vy += (inW ? 300 : 1400) * dt; if (inW) vy = Math.min(vy, 160); sy = Math.min(yEnd, sy + vy * dt); rot += (inW ? 60 : 220) * dt; if (inW && !inWater) { inWater = true; splash(); rising = true; } if (inW && Math.random() < 0.4) { const el = svgEl('circle', { r: 2 + Math.random() * 3, fill: 'none', stroke: '#fff', 'stroke-width': 1.5 }); bg.appendChild(el); bub.push({ el, x: 380 + (Math.random() - 0.5) * 30, y: sy, life: 1 }); } drawS(); }
+      if (rising) { lvl = Math.min(START + v, lvl + v * dt * 1.2); if (lvl >= START + v) { rising = false; finish(); } }
+      if (!busy && sy >= yEnd) return false;
+    });
   });
   box.querySelector('.again').addEventListener('click', reset);
-  pick(box, '.oo', 'data-s', v => { si = +v; reset(); });
+  pick(box, '.oo', 'data-s', v => { si = +v; reset(); SFX('pop'); });
   reset();
+  if (!RM) loop(box, (dt, T) => {
+    amp *= Math.pow(0.4, dt); if (amp < 0.6 && !busy) amp = Math.max(amp, 0.6);
+    drops = drops.filter(d => { d.vy += 900 * dt; d.x += d.vx * dt; d.y += d.vy * dt; d.life -= dt * 1.3; d.el.setAttribute('cx', d.x); d.el.setAttribute('cy', d.y); d.el.setAttribute('opacity', Math.max(0, d.life)); if (d.life <= 0) { d.el.remove(); return false; } return true; });
+    bub = bub.filter(b => { b.y -= 90 * dt; b.x += Math.sin(b.y / 8) * 0.6; b.life -= dt * 0.9; b.el.setAttribute('cx', b.x); b.el.setAttribute('cy', b.y); if (b.y < Y0 - lvl * PX + 4 || b.life <= 0) { b.el.remove(); return false; } return true; });
+    drawW(T);
+  });
 } },
-stati: { t: 'Le particelle e i passaggi di stato', run(box) {
-  const N = 36, X0 = 170, X1 = 610, YT = 40, YB = 290, r = 9;
+stati: { t: 'Le particelle e i passaggi di stato', vb: [0, 0, 760, 330], run(box) {
+  const N = 36, X0 = 170, X1 = 610, YT = 40, YB = 270, r = 9;
   let T = -10, mode = 'S';
   box.innerHTML = `<p>Sposta la <b>temperatura</b> e guarda come si muovono le particelle dell’acqua. Prova a scaldare il ghiaccio fino a farlo bollire, poi raffredda.</p>
   <label class="simlab">Temperatura: <b class="tv">−10 °C</b><input class="simrange" type="range" min="-20" max="120" step="1" value="-10" aria-label="Temperatura in gradi"></label>
-  <svg class="simsvg" viewBox="0 0 760 330" role="img" aria-label="Contenitore con particelle d’acqua che cambiano movimento con la temperatura">
-  <rect x="${X0 - 6}" y="${YT - 6}" width="${X1 - X0 + 12}" height="${YB - YT + 12}" rx="10" fill="#fff" stroke="#5a6b85" stroke-width="4"/>
-  <rect x="70" y="40" width="26" height="250" rx="13" fill="#fff" stroke="#5a6b85" stroke-width="3"/><circle cx="83" cy="300" r="20" fill="#d93a2f"/><rect class="tm" x="77" y="200" width="12" height="100" fill="#d93a2f"/>
-  <text class="tl" x="104" y="${290 - (0 + 20) / 140 * 250 + 5}" font-size="13">0 °C</text><text class="tl" x="104" y="${290 - (100 + 20) / 140 * 250 + 5}" font-size="13">100 °C</text>
+  <div class="cam"><svg class="simsvg" viewBox="0 0 760 330" role="img" aria-label="Contenitore con particelle d’acqua che cambiano movimento con la temperatura; sotto una fiamma scalda, il ghiaccio raffredda">
+  <rect class="boxbg" x="${X0 - 6}" y="${YT - 6}" width="${X1 - X0 + 12}" height="${YB - YT + 12}" rx="10" fill="#fff" stroke="#5a6b85" stroke-width="4"/>
+  <rect class="frost" x="${X0 - 4}" y="${YT - 4}" width="${X1 - X0 + 8}" height="${YB - YT + 8}" rx="8" fill="url(#fr)" opacity="0"/>
+  <defs><pattern id="fr" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M20 8v24M8 20h24M11 11l18 18M29 11l-18 18" stroke="#bfe6ff" stroke-width="2"/></pattern></defs>
   <g class="pp"></g>
+  <g class="fl" transform="translate(390 302)"><rect x="-70" y="14" width="140" height="12" rx="4" fill="#5a6b85"/>${[-48, -24, 0, 24, 48].map(x => `<path class="fla" d="M${x} 14c-12-10-6-24 0-34c6 10 12 24 0 34z" fill="#ff8a1f"/><path class="flb" d="M${x} 14c-6-6-3-14 0-20c3 6 6 14 0 20z" fill="#ffd23f"/>`).join('')}</g>
+  <g class="ice" opacity="0">${[200, 300, 480, 580].map((x, i) => `<text x="${x}" y="${312 - (i % 2) * 6}" font-size="22">❄</text>`).join('')}</g>
+  <rect x="70" y="40" width="26" height="230" rx="13" fill="#fff" stroke="#5a6b85" stroke-width="3"/><circle cx="83" cy="282" r="20" fill="#d93a2f"/><rect class="tm" x="77" y="200" width="12" height="80" fill="#d93a2f"/>
+  <text class="tl" x="104" y="${270 - 20 / 140 * 230 + 5}" font-size="13">0 °C</text><text class="tl" x="104" y="${270 - 120 / 140 * 230 + 5}" font-size="13">100 °C</text>
   <text class="tl stx" x="690" y="150" font-size="22" text-anchor="middle"></text><text class="tl stx2" x="690" y="176" font-size="14" text-anchor="middle"></text>
-  </svg>
+  <g class="fx"></g></svg></div>
   <p class="simmsg" aria-live="polite"></p>`;
   const g = box.querySelector('.pp'), msg = box.querySelector('.simmsg'), tv = box.querySelector('.tv'), tm = box.querySelector('.tm');
+  const fl = box.querySelector('.fl'), ice = box.querySelector('.ice'), frost = box.querySelector('.frost'), bb = box.querySelector('.boxbg');
   const P = Array.from({ length: N }, (_, i) => { const c = i % 6, rw = Math.floor(i / 6); const tx = 390 - 2.5 * 22 + c * 22, ty = YB - r - rw * 22; const el = svgEl('circle', { r, fill: '#2a7fd0', stroke: '#14213d', 'stroke-width': 1.5 }); g.appendChild(el); return { x: tx, y: ty, vx: 0, vy: 0, tx, ty, el }; });
   const LIQ = 62;
   const label = { S: ['SOLIDO', 'in ordine, vibrano'], L: ['LIQUIDO', 'vicine, scorrono'], G: ['GAS (vapore)', 'lontane, veloci'] };
   const modeOf = t => t < 0 ? 'S' : t < 100 ? 'L' : 'G';
   const evap = () => mode === 'L' ? Math.floor(T / 25) : 0;
   const place = () => P.forEach((p, i) => { if (mode === 'S') { p.x = p.tx; p.y = p.ty; } else if (mode === 'G' || i < evap()) { p.x = X0 + r + Math.random() * (X1 - X0 - 2 * r); p.y = YT + r + Math.random() * (mode === 'G' ? YB - YT - 2 * r : 80); } else { p.x = X0 + r + Math.random() * (X1 - X0 - 2 * r); p.y = YB - r - Math.random() * LIQ; } });
-  const paint = () => P.forEach(p => { p.el.setAttribute('cx', p.x.toFixed(1)); p.el.setAttribute('cy', p.y.toFixed(1)); p.el.setAttribute('fill', mode === 'S' ? '#9fd3ff' : '#2a7fd0'); });
+  const col = () => T < 0 ? '#9fd3ff' : T < 100 ? mix('#2a7fd0', '#7a46b8', T / 100) : '#e2553a';
+  const paint = () => { const c = col(); P.forEach(p => { p.el.setAttribute('cx', p.x.toFixed(1)); p.el.setAttribute('cy', p.y.toFixed(1)); p.el.setAttribute('fill', c); }); };
+  const scene = () => {
+    const h = Math.max(0, T) / 120; fl.setAttribute('opacity', T > 0 ? 1 : 0); fl.querySelectorAll('.fla,.flb').forEach(f => f.style.transform = `scaleY(${0.3 + h * 1.1})`);
+    ice.setAttribute('opacity', T < 0 ? Math.min(1, -T / 10) : 0); frost.setAttribute('opacity', T < 0 ? Math.min(0.8, -T / 20) : 0);
+    bb.setAttribute('fill', T < 0 ? '#eef8ff' : mix('#ffffff', '#fff0dd', Math.min(1, T / 120)));
+  };
   const set = t => {
     const old = mode; T = t; mode = modeOf(t);
-    tv.textContent = `${String(t).replace('-', '−')} °C`; const h = (t + 20) / 140 * 250; tm.setAttribute('y', 290 - h); tm.setAttribute('height', h + 10);
+    tv.textContent = `${String(t).replace('-', '−')} °C`; const h = (t + 20) / 140 * 230; tm.setAttribute('y', 270 - h); tm.setAttribute('height', h + 10);
     box.querySelector('.stx').textContent = label[mode][0]; box.querySelector('.stx2').textContent = label[mode][1];
     const ev = { SL: 'Fusione (0 °C): il ghiaccio diventa acqua. Le particelle lasciano i loro posti e iniziano a scorrere.', LS: 'Solidificazione (0 °C): l’acqua diventa ghiaccio. Le particelle si mettono in ordine.', LG: 'Ebollizione (100 °C): l’acqua bolle e diventa vapore. Le particelle si staccano da tutto il liquido, non solo dalla superficie.', GL: 'Condensazione: il vapore torna liquido. Le particelle rallentano e si avvicinano.', SG: 'Fusione e poi ebollizione: dal ghiaccio al vapore.', GS: 'Condensazione e poi solidificazione: dal vapore al ghiaccio.' }[old + mode];
-    if (ev) msg.textContent = ev;
+    if (ev) { msg.textContent = ev; SFX(mode === 'G' || old === 'S' ? 'whoosh' : 'pop'); }
     else if (mode === 'L' && evap() > 0) msg.textContent = 'Evaporazione: anche sotto i 100 °C alcune particelle scappano dalla superficie. Più è caldo, più ne scappano.';
     else if (mode === 'L') msg.textContent = 'Acqua liquida: le particelle restano vicine ma si muovono.';
     else if (mode === 'S') msg.textContent = 'Ghiaccio: le particelle stanno in ordine e vibrano sul posto. Più fa freddo, meno vibrano.';
-    if (RM) { place(); paint(); }
+    scene(); if (RM) { place(); paint(); }
   };
   box.querySelector('.simrange').addEventListener('input', e => set(+e.target.value));
   set(-10); paint();
-  if (!RM) loop(box, dt => {
+  if (!RM) loop(box, (dt, tt) => {
     const sp = mode === 'G' ? 240 + T : 50 + T * 0.8, ne = evap();
+    fl.querySelectorAll('.fla').forEach((f, i) => f.style.opacity = 0.75 + Math.sin(tt * 13 + i * 2) * 0.25);
     P.forEach((p, i) => {
       if (mode === 'S') { const a = 0.6 + (T + 20) / 10; p.x += (p.tx - p.x) * Math.min(1, dt * 6) + (Math.random() - 0.5) * a; p.y += (p.ty - p.y) * Math.min(1, dt * 6) + (Math.random() - 0.5) * a; return; }
       const free = mode === 'G' || i < ne;
@@ -923,144 +1012,198 @@ stati: { t: 'Le particelle e i passaggi di stato', run(box) {
     paint();
   });
 } },
-cristalli: { t: 'Come cresce un cristallo', run(box) {
-  const N = 64, X0 = 240, X1 = 520, YB = 286, TOP = 80;
-  let speed = 'L', busy = false;
+cristalli: { t: 'Come cresce un cristallo', vb: [0, 0, 760, 330], run(box) {
+  const N = 64, X0 = 240, X1 = 520, YB = 296, TOP = 120;
+  let speed = 'L', busy = false, wisps = [];
   box.innerHTML = `<p>Nel becher c’è acqua con il <b>solfato di rame</b> sciolto. Scegli se far evaporare l’acqua <b>lentamente</b> o <b>in fretta</b> e guarda che cristalli nascono.</p>
   <div class="row oo" role="group" aria-label="Velocità di evaporazione"><button type="button" class="st" data-v="L" aria-pressed="true">Lentamente</button><button type="button" class="st" data-v="F" aria-pressed="false">In fretta</button></div>
-  <svg class="simsvg" viewBox="0 0 760 320" role="img" aria-label="Becher con soluzione azzurra che evapora e cristalli che crescono sul fondo">
-  <rect class="sol" x="${X0}" y="${TOP}" width="${X1 - X0}" height="${YB - TOP}" fill="#9fd6ff" opacity=".8"/>
-  <g class="pp"></g>
-  <path d="M${X0 - 10} 40h10V${YB}h${X1 - X0}V40h10" fill="none" stroke="#5a6b85" stroke-width="4"/>
-  <text class="tl day" x="${(X0 + X1) / 2}" y="312" font-size="18" text-anchor="middle">Giorno 0</text>
-  <text class="tl" x="130" y="150" font-size="16" text-anchor="middle">particelle</text><text class="tl" x="130" y="170" font-size="16" text-anchor="middle">sciolte</text><circle cx="130" cy="190" r="5" fill="#1c7fd1"/>
-  <text class="tl" x="640" y="150" font-size="16" text-anchor="middle">particelle</text><text class="tl" x="640" y="170" font-size="16" text-anchor="middle">nel cristallo</text><rect x="635" y="185" width="10" height="10" fill="#0d4f99"/>
-  </svg>
+  <div class="cam"><svg class="simsvg" viewBox="0 0 760 330" role="img" aria-label="Becher con soluzione azzurra che evapora; il sole e la luna fanno passare i giorni e sul fondo crescono i cristalli">
+  <rect class="sky" x="0" y="0" width="760" height="100" fill="#bfe6ff"/>
+  <g class="sun"><circle r="18" fill="#ffd23f"/></g><g class="moon" opacity="0"><circle r="14" fill="#fff6c8"/><circle cx="6" cy="-4" r="12" class="mcut" fill="#1d2a55"/></g>
+  <rect x="0" y="100" width="760" height="230" fill="#f4f8ff"/>
+  <rect class="sol" x="${X0}" y="${TOP}" width="${X1 - X0}" height="${YB - TOP}" fill="#9fd6ff" opacity=".85"/>
+  <g class="pp"></g><g class="wis"></g>
+  <path d="M${X0 - 10} 106h10V${YB}h${X1 - X0}V106h10" fill="none" stroke="#5a6b85" stroke-width="4"/>
+  <g class="heat" opacity="0" transform="translate(380 318)">${[-60, -20, 20, 60].map(x => `<path class="fla" d="M${x} 8c-10-8-5-20 0-28c5 8 10 20 0 28z" fill="#ff8a1f"/>`).join('')}</g>
+  <text class="tl day" x="640" y="160" font-size="22" text-anchor="middle">Giorno 0</text>
+  <text class="tl" x="120" y="170" font-size="15" text-anchor="middle">particelle sciolte</text><circle cx="120" cy="188" r="5" fill="#1c7fd1"/>
+  <text class="tl" x="120" y="226" font-size="15" text-anchor="middle">nel cristallo</text><rect x="115" y="238" width="10" height="10" fill="#0d4f99"/>
+  <g class="fx"></g></svg></div>
   <p class="row"><button type="button" class="btn pri go">Fai evaporare l’acqua</button><button type="button" class="btn again" style="background:var(--bg)">Ricomincia</button></p>
   <p class="simmsg" aria-live="polite"></p>`;
-  const g = box.querySelector('.pp'), sol = box.querySelector('.sol'), msg = box.querySelector('.simmsg'), day = box.querySelector('.day');
-  let P = [], seeds = [];
+  const g = box.querySelector('.pp'), sol = box.querySelector('.sol'), msg = box.querySelector('.simmsg'), day = box.querySelector('.day'), wg = box.querySelector('.wis');
+  const sky = box.querySelector('.sky'), sun = box.querySelector('.sun'), moon = box.querySelector('.moon'), mcut = box.querySelector('.mcut'), heat = box.querySelector('.heat');
+  let P = [], seeds = [], lvNow = TOP;
+  const BL = ['#0d4f99', '#1a6fc4', '#2b8be0', '#145fb0'];
   const sites = (sx) => { const out = []; for (let k = 0; k < 9; k++) for (let dy = 0; dy <= k; dy++) for (let dx = -k; dx <= k; dx++) if (Math.max(Math.abs(dx), dy) === k) out.push([sx + dx * 11, YB - 7 - dy * 11]); return out; };
+  const setSky = d => { const f = d - Math.floor(d), b = f < 0.68 ? 1 : f < 0.76 ? (0.76 - f) / 0.08 : f > 0.95 ? (f - 0.95) / 0.05 : 0; const c = mix('#5b6fa8', '#bfe6ff', b); sky.setAttribute('fill', c); mcut.setAttribute('fill', c); const x = 40 + Math.min(1, f / 0.72) * 680; sun.setAttribute('transform', `translate(${x} ${90 - Math.sin(Math.min(1, f / 0.72) * Math.PI) * 70})`); sun.setAttribute('opacity', b); moon.setAttribute('transform', `translate(${40 + (f - 0.68) / 0.32 * 680} 34)`); moon.setAttribute('opacity', 1 - b); };
   const reset = () => {
-    busy = false; g.textContent = ''; sol.setAttribute('y', TOP); sol.setAttribute('height', YB - TOP); day.textContent = 'Giorno 0'; msg.textContent = '';
+    busy = false; g.textContent = ''; wg.textContent = ''; wisps = []; lvNow = TOP; sol.setAttribute('y', TOP); sol.setAttribute('height', YB - TOP); day.textContent = 'Giorno 0'; msg.textContent = ''; setSky(0.3); heat.setAttribute('opacity', 0); box.querySelector('.fx').textContent = '';
     P = Array.from({ length: N }, () => { const el = svgEl('circle', { r: 4.5, fill: '#1c7fd1' }); g.appendChild(el); return { x: X0 + 10 + Math.random() * (X1 - X0 - 20), y: TOP + 10 + Math.random() * (YB - TOP - 20), el, site: null }; });
     const xs = speed === 'L' ? [(X0 + X1) / 2] : Array.from({ length: 7 }, (_, i) => X0 + 22 + i * (X1 - X0 - 44) / 6);
     seeds = xs.map(x => ({ list: sites(x), n: 0 }));
     P.forEach(p => { p.el.setAttribute('cx', p.x); p.el.setAttribute('cy', p.y); });
   };
-  const deposit = () => { const free = P.filter(p => !p.site); if (!free.length) return; const p = free[Math.floor(Math.random() * free.length)]; const sd = speed === 'L' ? seeds[0] : seeds[Math.floor(Math.random() * seeds.length)]; p.site = sd.list[sd.n++]; const sq = svgEl('rect', { width: 10, height: 10, fill: '#0d4f99', stroke: '#9fd6ff', 'stroke-width': 1 }); p.el.replaceWith(sq); p.el = sq; };
+  const deposit = () => { const free = P.filter(p => !p.site); if (!free.length) return; const p = free[Math.floor(Math.random() * free.length)]; const sd = speed === 'L' ? seeds[0] : seeds[Math.floor(Math.random() * seeds.length)]; p.site = sd.list[sd.n++]; const sq = svgEl('rect', { width: 10, height: 10, fill: BL[Math.floor(Math.random() * 4)], stroke: '#cfeeff', 'stroke-width': 1 }); p.el.replaceWith(sq); p.el = sq; if (Math.random() < 0.3) SFX('tick'); };
   const paint = (lv) => P.forEach(p => { if (p.site) { p.x += (p.site[0] - p.x) * 0.25; p.y += (p.site[1] - p.y) * 0.25; p.el.setAttribute('x', (p.x - 5).toFixed(1)); p.el.setAttribute('y', (p.y - 5).toFixed(1)); } else { p.x += (Math.random() - 0.5) * 3; p.y += (Math.random() - 0.5) * 3; p.x = Math.max(X0 + 6, Math.min(X1 - 6, p.x)); p.y = Math.max(lv + 6, Math.min(YB - 6, p.y)); p.el.setAttribute('cx', p.x.toFixed(1)); p.el.setAttribute('cy', p.y.toFixed(1)); } });
-  const end = () => { busy = false; msg.innerHTML = speed === 'L' ? '<b>Evaporazione lenta:</b> le particelle hanno avuto il tempo di mettersi <b>in ordine</b>, una accanto all’altra. È nato <b>un cristallo grande</b>.' : '<b>Evaporazione veloce:</b> le particelle si sono attaccate dove capitava. Sono nati <b>tanti cristalli piccoli</b>.'; };
+  const sparkle = () => { const fx = box.querySelector('.fx'); const done = P.filter(p => p.site); for (let k = 0; k < 7; k++) { const p = done[Math.floor(Math.random() * done.length)]; if (!p) break; const s = svgEl('path', { d: 'M0-9L2-2L9 0L2 2L0 9L-2 2L-9 0L-2-2Z', fill: '#fff', class: 'twk', transform: `translate(${p.site[0]} ${p.site[1] - 4})`, style: `animation-delay:${k * 0.2}s` }); fx.appendChild(s); } };
+  const end = () => { busy = false; heat.setAttribute('opacity', 0); SFX('ding'); sparkle(); msg.innerHTML = speed === 'L' ? '<b>Evaporazione lenta:</b> le particelle hanno avuto il tempo di mettersi <b>in ordine</b>, una accanto all’altra. È nato <b>un cristallo grande</b>.' : '<b>Evaporazione veloce:</b> le particelle si sono attaccate dove capitava. Sono nati <b>tanti cristalli piccoli</b>.'; };
   box.querySelector('.go').addEventListener('click', () => {
     if (busy) return; if (P.every(p => p.site)) reset(); busy = true;
     const dur = speed === 'L' ? 9 : 3.5, days = speed === 'L' ? 14 : 2;
+    heat.setAttribute('opacity', speed === 'F' ? 1 : 0);
     if (RM) { while (P.some(p => !p.site)) deposit(); P.forEach(p => { p.x = p.site[0]; p.y = p.site[1]; }); sol.setAttribute('y', YB - 6); sol.setAttribute('height', 6); paint(YB - 6); day.textContent = `Giorno ${days}`; end(); return; }
     let t = 0;
-    loop(box, dt => {
-      t += dt; const p = Math.min(1, t / dur), lv = TOP + (YB - 6 - TOP) * p;
-      sol.setAttribute('y', lv); sol.setAttribute('height', YB - lv); day.textContent = `Giorno ${Math.round(p * days)}`;
+    loop(box, (dt, tt) => {
+      t += dt; const p = Math.min(1, t / dur), lv = TOP + (YB - 6 - TOP) * p; lvNow = lv;
+      sol.setAttribute('y', lv); sol.setAttribute('height', YB - lv); day.textContent = `Giorno ${Math.round(p * days)}`; setSky(0.3 + p * days);
+      heat.querySelectorAll('.fla').forEach((f, i) => f.style.opacity = 0.7 + Math.sin(tt * 14 + i) * 0.3);
+      if (p < 1 && Math.random() < (speed === 'F' ? 0.6 : 0.2)) { const el = svgEl('path', { d: 'M0 0c-6-8 6-14 0-22c-6-8 6-14 0-22', stroke: '#9fb6cc', 'stroke-width': 3, fill: 'none', 'stroke-linecap': 'round' }); wg.appendChild(el); wisps.push({ el, x: X0 + 20 + Math.random() * (X1 - X0 - 40), y: lv, life: 1 }); }
       const want = Math.round(N * Math.pow(p, 0.9)); while (P.filter(q => q.site).length < want) deposit();
       paint(lv);
       if (p >= 1 && t > dur + 0.8) { end(); return false; }
     });
   });
   box.querySelector('.again').addEventListener('click', reset);
-  pick(box, '.oo', 'data-v', v => { speed = v; reset(); });
+  pick(box, '.oo', 'data-v', v => { speed = v; reset(); SFX('pop'); });
   reset();
+  if (!RM) loop(box, dt => { wisps = wisps.filter(w => { w.y -= 70 * dt; w.life -= dt * 0.8; w.el.setAttribute('transform', `translate(${w.x} ${w.y})`); w.el.setAttribute('opacity', Math.max(0, w.life)); if (w.life <= 0) { w.el.remove(); return false; } return true; }); });
 } }
 };
+const burst = (fx, x, y, c) => { if (RM || !fx) return; for (let k = 0; k < 10; k++) { const a = k / 10 * Math.PI * 2, el = svgEl('circle', { r: 4, fill: c, cx: x, cy: y }); fx.appendChild(el); let t = 0; loop(el, dt => { t += dt; el.setAttribute('cx', x + Math.cos(a) * t * 90); el.setAttribute('cy', y + Math.sin(a) * t * 90); el.setAttribute('opacity', Math.max(0, 1 - t * 1.6)); if (t > 0.7) { el.remove(); return false; } }); } };
 
-/* film con voce */
+/* film con voce, personaggio, zoom e domande */
 const TTS = 'speechSynthesis' in window;
 let VOICE_ON = TTS;
 const itVoice = () => { const vs = TTS ? speechSynthesis.getVoices().filter(v => /^it/i.test(v.lang)) : []; return vs.find(v => v.localService) || vs[0] || null; };
 if (TTS) { speechSynthesis.getVoices(); window.addEventListener('hashchange', () => speechSynthesis.cancel()); }
 const tap = (box, sel) => { const b = box.querySelector(sel); if (b) b.click(); };
+const GOCCIA = `<svg class="goc" viewBox="0 0 80 96" aria-hidden="true"><g class="gb"><path d="M40 4C28 26 10 42 10 62a30 30 0 0 0 60 0C70 42 52 26 40 4z" fill="#3fa7ee" stroke="#14213d" stroke-width="3"/><ellipse cx="27" cy="50" rx="6" ry="10" fill="#fff" opacity=".45"/>
+<g class="eyes"><circle cx="30" cy="60" r="7" fill="#fff" stroke="#14213d" stroke-width="2"/><circle cx="52" cy="60" r="7" fill="#fff" stroke="#14213d" stroke-width="2"/><circle cx="31" cy="61" r="3.2" fill="#14213d"/><circle cx="53" cy="61" r="3.2" fill="#14213d"/></g>
+<path d="M22 50q8-5 15 0M45 50q8-5 15 0" stroke="#14213d" stroke-width="2.5" fill="none"/><ellipse class="mouth" cx="41" cy="77" rx="8" ry="4" fill="#8a1c1c" stroke="#14213d" stroke-width="2"/><circle cx="20" cy="72" r="4" fill="#ff8fa3" opacity=".7"/><circle cx="62" cy="72" r="4" fill="#ff8fa3" opacity=".7"/></g></svg>`;
 const FILM = {
 ohaus: [
-  { t: 'Questa è la bilancia Ohaus. Serve a misurare la massa: quanta materia c’è in un oggetto.', d: b => tap(b, '[data-o="0"]') },
-  { t: 'Mettiamo la mela sul piatto. Poi spostiamo i pesetti, dal più grande al più piccolo.' },
-  { t: 'Il pesetto da 100 grammi: una tacca. L’indice è ancora in alto: la mela pesa di più.', d: b => tap(b, '[data-d="1"][data-i="0"]') },
-  { t: 'Due tacche sono troppe: il braccio si abbassa! Torniamo indietro di una.', d: async (b, z) => { tap(b, '[data-d="1"][data-i="0"]'); await z(2600); tap(b, '[data-d="-1"][data-i="0"]'); } },
-  { t: 'Ora il pesetto da 10 grammi: cinque tacche, cioè 50 grammi.', d: async (b, z) => { for (let k = 0; k < 5; k++) { tap(b, '[data-d="1"][data-i="1"]'); await z(450); } } },
-  { t: 'Poi quello da 1 grammo: due tacche.', d: async (b, z) => { for (let k = 0; k < 2; k++) { tap(b, '[data-d="1"][data-i="2"]'); await z(450); } } },
-  { t: 'Infine quello da un decimo di grammo: tre tacche. L’indice è sullo zero: la bilancia è in equilibrio!', d: async (b, z) => { for (let k = 0; k < 3; k++) { tap(b, '[data-d="1"][data-i="3"]'); await z(450); } } },
-  { t: 'Sommiamo i pesetti: 100 più 50 più 2 più 0,3. La massa della mela è 152,3 grammi.' },
-  { t: 'Ricorda: la massa non cambia se porti la mela sulla Luna. Cambia solo il peso.' },
-  { t: 'Adesso prova tu: scegli l’astuccio o la gomma e pesali!' }
+  { t: 'Ciao! Sono la Prof. Goccia. Oggi pesiamo una mela con la bilancia Ohaus.', d: b => tap(b, '[data-o="0"]'), cam: [380, 150, 1] },
+  { t: 'La massa è la quantità di materia di un oggetto. Si misura in grammi.', k: ['MASSA = quanta materia', 380, 40] },
+  { t: 'Guarda qui: quattro pesetti, da 100, da 10, da 1 e da un decimo di grammo.', cam: [300, 120, 1.7], hl: [150, 92, 18] },
+  { t: 'Il pesetto da 100 grammi: una tacca. L’indice è ancora in alto: la mela pesa di più.', d: b => tap(b, '[data-d="1"][data-i="0"]'), cam: [380, 150, 1] },
+  { q: ['Indovina! Se sposto il pesetto da 100 a due tacche, cioè 200 grammi, cosa fa il braccio?', ['Si abbassa', 'Si alza', 'Resta fermo'], 0, 'Esatto! 200 grammi sono più della mela: il braccio si abbassa.', 'Non proprio: 200 grammi sono più della mela, quindi il braccio si abbassa.'] },
+  { t: 'Ecco: si abbassa! Troppo. Torniamo indietro di una tacca.', d: async (b, z) => { tap(b, '[data-d="1"][data-i="0"]'); await z(2200); tap(b, '[data-d="-1"][data-i="0"]'); }, cam: [600, 130, 1.5], hl: [736, 123, 26] },
+  { t: 'Ora il pesetto da 10 grammi: cinque tacche, cioè 50 grammi.', d: async (b, z) => { for (let k = 0; k < 5; k++) { tap(b, '[data-d="1"][data-i="1"]'); await z(420); } }, cam: [380, 150, 1] },
+  { t: 'Poi quello da 1 grammo: due tacche. E quello da un decimo: tre tacche.', d: async (b, z) => { for (let k = 0; k < 2; k++) { tap(b, '[data-d="1"][data-i="2"]'); await z(420); } for (let k = 0; k < 3; k++) { tap(b, '[data-d="1"][data-i="3"]'); await z(420); } } },
+  { t: 'L’indice è sullo zero: la bilancia è in equilibrio!', cam: [640, 130, 1.6], hl: [736, 123, 26] },
+  { t: 'Sommiamo: 100 più 50 più 2 più 0,3. La mela ha una massa di 152,3 grammi.', k: ['152,3 g', 380, 40], cam: [380, 150, 1] },
+  { q: ['Ultima domanda: se portiamo la mela sulla Luna, la sua massa…', ['Resta 152,3 grammi', 'Diventa 6 volte più piccola', 'Diventa zero'], 0, 'Bravo! La massa non cambia: cambia solo il peso.', 'Attento: sulla Luna cambia il peso, ma la massa resta la stessa.'] },
+  { t: 'Adesso tocca a te: pesa l’astuccio o la gomma!' }
 ],
 pietra: [
-  { t: 'Come si misura il volume di una pietra? Non ha una forma regolare: il righello non basta.', d: b => tap(b, '[data-s="1"]') },
-  { t: 'Usiamo un cilindro graduato con l’acqua. Guarda il livello: 50 millilitri.' },
-  { t: 'Ora immergiamo la pietra nell’acqua.', d: b => tap(b, '.go'), w: 800 },
-  { t: 'L’acqua è salita fino a 70 millilitri: la pietra ha spinto via l’acqua per farsi spazio.' },
-  { t: 'Facciamo la sottrazione: 70 meno 50 fa 20.' },
-  { t: 'Il volume della pietra è 20 millilitri, cioè 20 centimetri cubi. Un millilitro è uguale a un centimetro cubo.' },
-  { t: 'Proviamo con una pietra più grande.', d: async (b, z) => { tap(b, '[data-s="2"]'); await z(700); tap(b, '.go'); }, w: 800 },
-  { t: 'Ora l’acqua arriva a 85 millilitri: 85 meno 50 fa 35 centimetri cubi.' },
-  { t: 'Più la pietra è grande, più l’acqua sale. Il volume è lo spazio che un corpo occupa.' },
-  { t: 'Adesso prova tu con la pietra piccola!' }
+  { t: 'Ciao! Sono la Prof. Goccia. Come misuriamo il volume di una pietra? Non ha una forma regolare!', d: b => tap(b, '[data-s="1"]'), cam: [380, 160, 1] },
+  { t: 'Il volume è lo spazio che un corpo occupa. Usiamo un cilindro graduato con l’acqua.', k: ['VOLUME = spazio occupato', 380, 40] },
+  { t: 'Leggi il livello dell’acqua: 50 millilitri.', cam: [380, 170, 1.8], hl: [380, 170, 30] },
+  { q: ['Indovina! Se metto la pietra nell’acqua, il livello…', ['Sale', 'Scende', 'Resta uguale'], 0, 'Giusto! La pietra prende il posto dell’acqua e il livello sale.', 'Non proprio: la pietra spinge via l’acqua, quindi il livello sale.'] },
+  { t: 'Splash! Ecco la pietra.', d: async (b, z) => { tap(b, '.go'); await z(1900); }, cam: [380, 190, 1.4] },
+  { t: 'L’acqua è salita fino a 70 millilitri.', cam: [400, 150, 1.8], hl: [430, 122, 26] },
+  { q: ['Allora, quanto è il volume della pietra?', ['20 centimetri cubi', '70 centimetri cubi', '120 centimetri cubi'], 0, 'Perfetto! 70 meno 50 fa 20.', 'Quasi: bisogna fare la sottrazione, 70 meno 50, cioè 20.'] },
+  { t: 'Il volume della pietra è 20 centimetri cubi. Ricorda: un millilitro è uguale a un centimetro cubo.', k: ['1 ml = 1 cm³', 380, 40], cam: [380, 160, 1] },
+  { t: 'Proviamo con una pietra grande!', d: async (b, z) => { tap(b, '[data-s="2"]'); await z(600); tap(b, '.go'); await z(2200); } },
+  { t: 'Ora l’acqua arriva a 85: 85 meno 50 fa 35 centimetri cubi. Più la pietra è grande, più l’acqua sale.' },
+  { t: 'Adesso tocca a te: prova con la pietra piccola!' }
 ],
 stati: [
-  { t: 'Qui vediamo l’acqua da vicinissimo: ogni pallina è una particella. A meno dieci gradi è ghiaccio, cioè solido.', d: (b, z, r) => r(-10) },
-  { t: 'Nel solido le particelle stanno in ordine, strette, e vibrano sul posto.' },
-  { t: 'Scaldiamo. A zero gradi il ghiaccio fonde: è la fusione. Ora l’acqua è liquida.', d: (b, z, r) => r(20) },
-  { t: 'Nel liquido le particelle sono ancora vicine, ma scorrono una sull’altra.' },
-  { t: 'Scaldiamo ancora: alcune particelle scappano dalla superficie. È l’evaporazione, e succede anche sotto i cento gradi.', d: (b, z, r) => r(75) },
-  { t: 'A cento gradi l’acqua bolle: è l’ebollizione. Diventa vapore, un gas: le particelle sono lontane e velocissime.', d: (b, z, r) => r(112) },
-  { t: 'Ora raffreddiamo. Il vapore torna liquido: è la condensazione.', d: (b, z, r) => r(50) },
-  { t: 'Sotto zero gradi l’acqua diventa di nuovo ghiaccio: è la solidificazione.', d: (b, z, r) => r(-10) },
-  { t: 'Ci sono anche la sublimazione, da solido a gas, e il brinamento, da gas a solido, senza passare dal liquido.' },
-  { t: 'Calore in più: da solido a liquido a gas. Calore in meno: si torna indietro. Adesso prova tu con il cursore!' }
+  { t: 'Ciao! Sono la Prof. Goccia. Ti porto dentro l’acqua: ogni pallina è una particella.', d: (b, z, r) => r(-10), cam: [390, 160, 1] },
+  { t: 'A meno dieci gradi l’acqua è ghiaccio: è solida. Le particelle stanno in ordine e vibrano sul posto.', k: ['SOLIDO', 390, 30], cam: [390, 220, 1.7] },
+  { t: 'Accendiamo il fuoco e scaldiamo!', d: (b, z, r) => r(20), cam: [390, 160, 1] },
+  { t: 'A zero gradi il ghiaccio fonde: è la fusione! Le particelle scorrono una sull’altra.', k: ['FUSIONE', 390, 30] },
+  { q: ['Indovina! Se scaldo ancora, ma resto sotto i cento gradi, cosa succede?', ['Alcune particelle scappano dalla superficie', 'Non succede niente', 'L’acqua torna ghiaccio'], 0, 'Esatto! È l’evaporazione: succede anche sotto i cento gradi.', 'Non proprio: anche sotto i cento gradi alcune particelle scappano. È l’evaporazione.'] },
+  { t: 'Guarda: alcune scappano! È l’evaporazione.', d: (b, z, r) => r(80), k: ['EVAPORAZIONE', 390, 30], cam: [390, 140, 1.4] },
+  { t: 'A cento gradi l’acqua bolle: è l’ebollizione. Diventa vapore, un gas: le particelle volano veloci dappertutto.', d: (b, z, r) => r(115), k: ['EBOLLIZIONE', 390, 30], cam: [390, 160, 1] },
+  { q: ['Ora raffreddiamo. Il vapore cosa diventa?', ['Acqua liquida', 'Ghiaccio subito', 'Sparisce'], 0, 'Bravo! Il vapore torna liquido: è la condensazione.', 'No: raffreddando, il vapore torna liquido. È la condensazione.'] },
+  { t: 'Condensazione! Il vapore torna liquido.', d: (b, z, r) => r(40), k: ['CONDENSAZIONE', 390, 30] },
+  { t: 'E sotto zero gradi l’acqua torna ghiaccio: è la solidificazione.', d: (b, z, r) => r(-12), k: ['SOLIDIFICAZIONE', 390, 30] },
+  { t: 'Ci sono anche due passaggi che saltano il liquido: la sublimazione, da solido a gas, e il brinamento, da gas a solido.' },
+  { t: 'Ricorda: calore in più, solido, liquido, gas. Calore in meno, si torna indietro. Adesso tocca a te!' }
 ],
 cristalli: [
-  { t: 'Nel becher c’è acqua con il solfato di rame sciolto: le particelle blu sono sparse nell’acqua.', d: b => tap(b, '[data-v="L"]') },
-  { t: 'Lasciamo evaporare l’acqua lentamente, per tanti giorni, in un posto tranquillo.', d: b => tap(b, '.go') },
-  { t: 'L’acqua se ne va e le particelle non riescono più a stare sciolte: si attaccano una all’altra, in ordine.', w: 1200 },
-  { t: 'È nato un cristallo grande e regolare. Questa è la cristallizzazione.' },
-  { t: 'Ora facciamo evaporare l’acqua in fretta, per esempio con il caldo.', d: async (b, z) => { tap(b, '[data-v="F"]'); await z(500); tap(b, '.go'); } },
-  { t: 'Le particelle non hanno il tempo di mettersi in ordine: si attaccano dove capita.', w: 600 },
-  { t: 'Risultato: tanti cristalli piccoli.' },
-  { t: 'Ricorda: evaporazione lenta, cristalli grandi. Evaporazione veloce, cristalli piccoli. Adesso prova tu!' }
+  { t: 'Ciao! Sono la Prof. Goccia. Nel becher c’è acqua con il solfato di rame sciolto.', d: b => tap(b, '[data-v="L"]'), cam: [380, 200, 1] },
+  { t: 'Le palline blu sono le particelle del solfato di rame, sparse nell’acqua.', cam: [380, 210, 1.8], hl: [380, 210, 40] },
+  { q: ['Indovina! Se l’acqua evapora, il solfato di rame…', ['Resta nel becher', 'Evapora anche lui', 'Diventa acqua'], 0, 'Esatto! Evapora solo l’acqua: il solfato resta.', 'Non proprio: evapora solo l’acqua, il solfato di rame resta nel becher.'] },
+  { t: 'Lasciamo evaporare l’acqua lentamente. Guarda il sole e la luna: passano i giorni!', d: b => tap(b, '.go'), cam: [380, 165, 1] },
+  { t: 'Le particelle non stanno più sciolte e si attaccano una all’altra, in ordine.', w: 1600 },
+  { t: 'Dopo due settimane è nato un cristallo grande e regolare. Questa è la cristallizzazione!', k: ['CRISTALLIZZAZIONE', 380, 140], cam: [380, 250, 1.6] },
+  { q: ['E se l’acqua evapora in fretta, con il caldo, i cristalli saranno…', ['Tanti e piccoli', 'Uno solo, grandissimo', 'Non nascono'], 0, 'Bravo! Non hanno tempo di mettersi in ordine.', 'Guarda bene: in fretta nascono tanti cristalli piccoli.'] },
+  { t: 'Proviamo con il fuoco: in due giorni l’acqua è sparita.', d: async (b, z) => { tap(b, '[data-v="F"]'); await z(500); tap(b, '.go'); await z(4600); }, cam: [380, 165, 1] },
+  { t: 'Tanti cristalli piccoli: le particelle si sono attaccate dove capitava.', cam: [380, 250, 1.4] },
+  { t: 'Ricorda: evaporazione lenta, cristalli grandi. Evaporazione veloce, cristalli piccoli. Adesso tocca a te!', cam: [380, 165, 1] }
 ]
 };
 function film(box, key) {
   const steps = FILM[key]; if (!steps) return;
+  const VB = SIMS[key].vb;
   const bar = document.createElement('div'); bar.className = 'film';
-  bar.innerHTML = `<div class="row"><button type="button" class="btn pri fplay">▶ Guarda e ascolta (1 minuto)</button>${TTS ? `<button type="button" class="st fvoice" aria-pressed="${VOICE_ON}">🔊 Voce</button>` : ''}</div><p class="fcap" aria-live="polite" hidden></p>`;
+  bar.innerHTML = `<div class="row"><button type="button" class="btn pri fplay">▶ Guarda e ascolta (1 minuto)</button>${TTS ? `<button type="button" class="st fvoice" aria-pressed="${VOICE_ON}">🗣 Voce</button>` : ''}<button type="button" class="st fsnd" aria-pressed="${SOUND_ON}">🔔 Suoni</button></div>`;
   box.prepend(bar);
-  box.querySelector('.simsvg').after(bar.querySelector('.fcap'));
-  const play = bar.querySelector('.fplay'), cap = box.querySelector('.fcap'), vb = bar.querySelector('.fvoice');
-  let tok = 0;
+  const cap = document.createElement('div'); cap.className = 'fcap'; cap.hidden = true;
+  cap.innerHTML = `${GOCCIA}<div class="fbub"><p class="ftx" aria-live="polite"></p><div class="fq"></div><b class="fsc"></b></div>`;
+  box.querySelector('.cam').after(cap);
+  const play = bar.querySelector('.fplay'), tx = cap.querySelector('.ftx'), fq = cap.querySelector('.fq'), sc = cap.querySelector('.fsc'), goc = cap.querySelector('.goc');
+  const svg = box.querySelector('.simsvg'), fx = svg.querySelector('.fx');
+  let tok = 0, score = 0, asked = 0;
   const alive = my => my === tok && box.isConnected;
-  const stop = () => { tok++; if (TTS) speechSynthesis.cancel(); play.textContent = '▶ Guarda e ascolta (1 minuto)'; cap.hidden = true; };
+  const camTo = (c) => { if (!c) return; const [x, y, s] = c, fxp = (x - VB[0]) / VB[2], fyp = (y - VB[1]) / VB[3]; const cl = v => Math.max((1 - s) * 100, Math.min(0, v)); svg.style.transform = s === 1 ? '' : `translate(${cl((0.5 - fxp * s) * 100)}%, ${cl((0.5 - fyp * s) * 100)}%) scale(${s})`; };
+  const sticker = ([w]) => { const d = document.createElement('div'); d.className = 'stk'; d.textContent = w; box.querySelector('.cam').appendChild(d); SFX('pop'); setTimeout(() => d.remove(), 3800); };
+  const ring = ([x, y, r]) => { const c = svgEl('circle', { cx: x, cy: y, r, fill: 'none', stroke: '#d93a2f', 'stroke-width': 5, class: 'ring' }); fx.appendChild(c); setTimeout(() => c.remove(), 3600); };
+  const confetti = () => { if (RM) return; const C = ['#d93a2f', '#f5b301', '#2f8a3e', '#2a5fd0', '#7a46b8']; for (let k = 0; k < 40; k++) { const el = svgEl('rect', { width: 8, height: 12, fill: C[k % 5] }); fx.appendChild(el); let x = VB[0] + Math.random() * VB[2], y = VB[1] - 10, vy = 60 + Math.random() * 120, a = Math.random() * 360, t = 0; loop(el, dt => { t += dt; y += vy * dt; a += 300 * dt; x += Math.sin(t * 5 + k) * 1.2; el.setAttribute('transform', `translate(${x} ${y}) rotate(${a})`); if (t > 3) { el.remove(); return false; } }); } };
+  const stop = () => { tok++; if (TTS) speechSynthesis.cancel(); play.textContent = '▶ Guarda e ascolta (1 minuto)'; cap.hidden = true; camTo([0, 0, 1]); goc.classList.remove('talk'); fq.textContent = ''; };
   const sleep = (ms, my) => new Promise((ok, no) => { const end = performance.now() + ms; const f = () => { if (!alive(my)) return no('stop'); if (performance.now() >= end) return ok(); setTimeout(f, 50); }; f(); });
   const speak = (text, my) => new Promise(ok => {
+    goc.classList.add('talk'); const done0 = () => { goc.classList.remove('talk'); ok(); };
     const est = text.length * 62 + 900;
-    if (!(TTS && VOICE_ON)) { sleep(est, my).then(ok, ok); return; }
-    const u = new SpeechSynthesisUtterance(text.replace(/0,3/g, 'zero virgola tre')); u.lang = 'it-IT'; u.rate = 0.95; const v = itVoice(); if (v) u.voice = v;
-    let done = false, spoke = false, minT = false; const fin0 = () => { if (!done && spoke && minT) { done = true; ok(); } }; const fin = () => { spoke = true; fin0(); }; sleep(text.length * 50, my).then(() => { minT = true; fin0(); }, () => { minT = spoke = true; fin0(); });
+    if (!(TTS && VOICE_ON)) { sleep(est, my).then(done0, done0); return; }
+    const u = new SpeechSynthesisUtterance(text.replace(/0,3/g, 'zero virgola tre').replace(/152,3/g, 'centocinquantadue virgola tre').replace(/cm³/g, 'centimetri cubi')); u.lang = 'it-IT'; u.rate = 1; u.pitch = 1.15; const v = itVoice(); if (v) u.voice = v;
+    let done = false, spoke = false, minT = false; const fin0 = () => { if (!done && spoke && minT) { done = true; done0(); } }; const fin = () => { spoke = true; fin0(); };
+    sleep(text.length * 50, my).then(() => { minT = true; fin0(); }, () => { minT = spoke = true; fin0(); });
     u.onend = fin; u.onerror = fin; speechSynthesis.speak(u);
     sleep(est * 1.8 + 2000, my).then(() => { spoke = minT = true; fin0(); }, () => { spoke = minT = true; fin0(); });
+  });
+  const ask = ([q, opts, ok, yes, no], my) => new Promise(async (res, rej) => {
+    tx.textContent = q; asked++;
+    const order = opts.map((o, i) => i).sort(() => Math.random() - 0.5);
+    fq.innerHTML = order.map(i => `<button type="button" class="opt" data-k="${i}">${opts[i]}</button>`).join('');
+    const sp = speak(q, my);
+    const k = await new Promise(r => { fq.onclick = e => { const b = e.target.closest('[data-k]'); if (b) r(+b.dataset.k); }; const chk = () => alive(my) ? setTimeout(chk, 200) : r(-1); chk(); });
+    if (k < 0) return rej('stop');
+    if (TTS) speechSynthesis.cancel(); await sp;
+    fq.querySelectorAll('.opt').forEach(b => { b.disabled = true; if (+b.dataset.k === ok) b.classList.add('ok'); else if (+b.dataset.k === k) b.classList.add('no'); });
+    if (k === ok) { score++; SFX('ok'); burst(fx, VB[0] + VB[2] / 2, VB[1] + 40, '#2f8a3e'); } else SFX('no');
+    sc.textContent = '⭐'.repeat(score) + ` ${score}/${asked}`;
+    tx.textContent = k === ok ? yes : no;
+    try { await speak(k === ok ? yes : no, my); await sleep(500, my); } catch (e) { return rej('stop'); }
+    fq.textContent = ''; res();
   });
   const ramp = (to, my) => new Promise((ok, no) => { const r = box.querySelector('.simrange'); const f = () => { if (!alive(my)) return no('stop'); let v = +r.value; if (v === to) return ok(); v += Math.sign(to - v) * Math.min(2, Math.abs(to - v)); r.value = v; r.dispatchEvent(new Event('input')); setTimeout(f, 60); }; f(); });
   const go = async () => {
     const my = ++tok; if (TTS) speechSynthesis.cancel();
-    play.textContent = '⏹ Ferma'; cap.hidden = false;
+    score = 0; asked = 0; sc.textContent = ''; play.textContent = '⏹ Ferma'; cap.hidden = false; fq.textContent = '';
+    cap.scrollIntoView({ block: 'nearest', behavior: RM ? 'auto' : 'smooth' });
     try {
       for (const s of steps) {
         if (!alive(my)) throw 'stop';
-        cap.textContent = s.t;
+        if (s.cam) camTo(s.cam);
+        if (s.q) { await ask(s.q, my); continue; }
+        tx.textContent = s.t;
+        if (s.k) setTimeout(() => alive(my) && sticker(s.k), 500);
+        if (s.hl) setTimeout(() => alive(my) && ring(s.hl), 700);
         const a = s.d ? Promise.resolve(s.d(box, ms => sleep(ms, my), to => ramp(to, my))) : Promise.resolve();
         await Promise.all([a, speak(s.t, my)]);
         await sleep(s.w || 350, my);
       }
-      if (alive(my)) { tok++; play.textContent = '↺ Guarda di nuovo'; }
+      if (alive(my)) { tok++; camTo([0, 0, 1]); confetti(); SFX('ding'); tx.textContent = `Finito! Hai indovinato ${score} ${score === 1 ? 'domanda' : 'domande'} su ${asked}. ${score === asked ? 'Fantastico!' : 'Riguardalo e prova di nuovo!'}`; play.textContent = '↺ Guarda di nuovo'; }
     } catch (e) { if (TTS && !box.isConnected) speechSynthesis.cancel(); }
   };
-  play.addEventListener('click', () => play.textContent.startsWith('⏹') ? stop() : go());
-  if (vb) vb.addEventListener('click', () => { VOICE_ON = !VOICE_ON; document.querySelectorAll('.fvoice').forEach(x => x.setAttribute('aria-pressed', VOICE_ON)); if (!VOICE_ON) speechSynthesis.cancel(); });
-  box.addEventListener('pointerdown', e => { if (!e.target.closest('.film') && play.textContent.startsWith('⏹')) stop(); });
+  play.addEventListener('click', () => { SFX('pop'); play.textContent.startsWith('⏹') ? stop() : go(); });
+  if (bar.querySelector('.fvoice')) bar.querySelector('.fvoice').addEventListener('click', () => { VOICE_ON = !VOICE_ON; document.querySelectorAll('.fvoice').forEach(x => x.setAttribute('aria-pressed', VOICE_ON)); if (!VOICE_ON) speechSynthesis.cancel(); });
+  bar.querySelector('.fsnd').addEventListener('click', () => { SOUND_ON = !SOUND_ON; document.querySelectorAll('.fsnd').forEach(x => x.setAttribute('aria-pressed', SOUND_ON)); });
+  box.addEventListener('pointerdown', e => { if (!e.target.closest('.film,.fcap') && play.textContent.startsWith('⏹')) stop(); });
 }
 
 /* verifica */

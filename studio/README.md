@@ -6,6 +6,21 @@ Funziona nel browser, senza account: i progressi restano sul dispositivo.
 
 Sito: https://malichin.github.io/Feyman-AG-01/studio/
 
+## Regole di lavoro
+
+1. **Il contenuto viene dalla scuola.** Si parte sempre da quello che hanno fatto in classe:
+   dispense, quaderno, diario, libro. Non si inventano argomenti.
+2. **Si controlla che sia giusto.** Ogni informazione va verificata. Se c'è un dubbio
+   (un appunto poco chiaro, un nome diverso dal libro, un dato che non torna) si **evidenzia**
+   nella lezione e si chiede, non si corregge in silenzio.
+3. **Le aggiunte si segnano.** Quello che aggiungiamo noi per spiegare meglio è marcato "In più".
+4. **Vocabolario:** possiamo proporre parole e spiegazioni nostre, purché siano semplici
+   e comprensibili per un ragazzo di 12 anni.
+5. **Il resto resta com'è:** riassunto, Spiegalo tu, quiz, giochi, verifica.
+6. **Animazioni:** devono essere vive e coinvolgenti, non statiche. Movimento, voce,
+   domande "indovina cosa succede", effetti, un personaggio che guida.
+7. Prima di pubblicare sul sito si chiede conferma.
+
 ## Com'è organizzata
 
 ```

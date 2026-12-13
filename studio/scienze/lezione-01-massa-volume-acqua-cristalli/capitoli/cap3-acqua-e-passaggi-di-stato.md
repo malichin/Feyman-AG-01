@@ -16,7 +16,9 @@ La materia si può trovare in tre stati fisici:
 
 ### 2. I passaggi di stato
 
-_Come li spiega il libro di scienze._ Se diamo o togliamo **calore**, la materia cambia stato. I passaggi di stato sono sei:
+**⚠ Da controllare** Questa parte l’abbiamo aggiunta noi, come la spiegano di solito i libri di scienze: il vostro libro non l’abbiamo visto. Controllate che i nomi siano gli stessi. Negli appunti il passaggio da gas a solido si chiama «sublimazione»; molti libri lo chiamano «brinamento» (o «sublimazione inversa»). Alla verifica usate il nome del vostro libro.
+
+Se diamo o togliamo **calore**, la materia cambia stato. I passaggi di stato sono sei:
 
 - **fusione**: da solido a liquido (il ghiaccio si scioglie);
 - **solidificazione**: da liquido a solido (l’acqua diventa ghiaccio);
@@ -34,6 +36,8 @@ L’acqua pura **fonde e solidifica a 0 °C** e **bolle a 100 °C** (al livello 
 ### 3. L’evaporazione: il nostro esperimento
 
 Il 15 ottobre abbiamo messo **100 ml d’acqua** in tanti contenitori diversi (beuta, cilindro graduato, becher grande e piccolo, vaschetta alta e bassa, matraccio) e li abbiamo lasciati in tre posti: **aula aperta**, **aula chiusa** e **frigorifero**. Ogni settimana abbiamo misurato quanta acqua restava.
+
+**⚠ Da controllare** Le misure fatte in classe non le abbiamo: qui sotto ci sono le conclusioni che di solito dà questo esperimento. Confrontatele con la tabella del quaderno: se i vostri numeri dicono altro, vale la tabella.
 
 L’acqua evapora più in fretta quando:
 
