@@ -55,7 +55,7 @@ Rami principali e sotto-rami:
 Centro: una goccia d'acqua con accanto un cubetto di ghiaccio e una nuvola di vapore, titolo "L'ACQUA".
 Rami principali e sotto-rami:
 1. Ramo blu "STATI" → "solido", "liquido", "aeriforme" (disegno: ghiaccio, bicchiere, vapore)
-2. Ramo rosso "PASSAGGI" → "fusione", "solidificazione", "vaporizzazione", "condensazione", "sublimazione", "brinamento" (disegno: frecce tra ghiaccio, acqua e vapore)
+2. Ramo rosso "PASSAGGI" → "fusione", "solidificazione", "vaporizzazione", "condensazione", "sublimazione S→G", "sublimazione G→S (brinamento)" (disegno: frecce tra ghiaccio, acqua e vapore)
 3. Ramo arancione "VAPORIZZAZIONE" → "evaporazione: in superficie", "ebollizione: 100 °C"
 4. Ramo verde "ESPERIMENTO" → "caldo", "superficie larga", "aria che si muove" (disegno: vaschetta bassa e frigorifero)
 5. Ramo azzurro "DOLCE E SALATA" → "fiumi e laghi: pochi sali", "mare: tanti sali", "evapora solo l'acqua", "saline"
@@ -63,7 +63,7 @@ Rami principali e sotto-rami:
 7. Ramo grigio "PERMAFROST" → "sempre ghiacciato, almeno 2 anni", "gas serra", "frane"
 ```
 
-> ⚠ **Da controllare:** i nomi dei passaggi (soprattutto **brinamento** / **sublimazione**) vanno confrontati con il libro di scuola, come segnato nella lezione.
+> ⚠ **Nota:** negli appunti di classe il passaggio da gas a solido si chiama **sublimazione**, come quello da solido a gas; molti libri lo chiamano **brinamento**. Usiamo il nome della classe e mettiamo l’altro tra parentesi.
 
 ## Capitolo 4 · I cristalli
 
@@ -71,11 +71,11 @@ Rami principali e sotto-rami:
 Centro: un grande cristallo azzurro di solfato di rame che brilla, titolo "I CRISTALLI".
 Rami principali e sotto-rami:
 1. Ramo blu "CRISTALLO" → "particelle in ordine", "reticolo cristallino", "forma geometrica" (disegno: sale a cubetti, quarzo a prisma)
-2. Ramo verde "COME NASCONO" → "evaporazione", "solidificazione lenta", "brinamento"
+2. Ramo verde "COME NASCONO" → "evaporazione", "solidificazione lenta", "sublimazione di un gas (brinamento)"
 3. Ramo arancione "VELOCITÀ" → "lenta: cristalli grandi", "veloce: cristalli piccoli" (disegno: tartaruga e lepre)
 4. Ramo viola "SOLIDI" → "cristallini: sale, zucchero, quarzo, ghiaccio, diamante", "amorfi: vetro, ambra, ossidiana"
 5. Ramo azzurro "LABORATORIO" → "solfato di rame: azzurro", "permanganato: viola → marrone", "guanti" (disegno: becher e guanti)
 6. Ramo rosso "SCALA DI MOHS" → "durezza = resistere al graffio", "1 talco … 10 diamante", "l'unghia graffia il gesso" (disegno: una scala a 10 gradini)
 ```
 
-> ⚠ **Da controllare:** negli appunti il passaggio da gas a solido è chiamato "sublimazione"; nella mappa c'è "brinamento". Usate il nome del vostro libro.
+> ⚠ **Nota:** in classe il passaggio da gas a solido si chiama "sublimazione"; molti libri dicono "brinamento".

@@ -10,6 +10,10 @@ Il cristallo è una **formazione minerale solida** in cui le particelle (gli **a
 
 Questa disposizione forma una struttura a rete detta reticolo cristallino. Per questo i cristalli hanno una **forma geometrica precisa**: i granelli di sale sono cubetti, il quarzo forma prismi a punta.
 
+Le forme dei cristalli sono di **7 tipi** (i **sistemi cristallini**): per esempio il cubo del sale e il prisma del quarzo.
+
+**⚠ Da controllare** Negli appunti c’è scritto solo «sono 7». Pensiamo che parli dei 7 tipi di forme dei cristalli: chiedetelo alla maestra. Non serve sapere i loro nomi.
+
 > **In parole semplici:** Cristallo = particelle in fila ordinata, sempre uguali: per questo ha una forma geometrica.
 
 ### 2. Come si formano i cristalli
@@ -18,7 +22,7 @@ La **cristallizzazione** è il modo in cui nascono i cristalli. Succede:
 
 - per **evaporazione di una soluzione**: si scioglie un sale nell’acqua; quando l’acqua evapora, il sale resta e si ordina in cristalli (le saline, il nostro esperimento);
 - per **solidificazione lenta di un liquido**: il magma che si raffredda diventa minerali, l’acqua diventa ghiaccio;
-- per **brinamento di un gas**: il vapore diventa direttamente cristalli di ghiaccio, come la neve e la brina. _(Negli appunti c’è scritto «sublimazione»: vedi il riquadro “Da controllare” nel capitolo 3.)_
+- per **sublimazione di un gas**, cioè da gas direttamente a solido (molti libri dicono **brinamento**): il vapore diventa cristalli di ghiaccio, come la neve e la brina.
 
 I cristalli possono avere **forme diverse** se cambiano la **temperatura**, la **pressione** e la **velocità di evaporazione**. Se l’acqua evapora piano, i cristalli crescono **grandi**; se evapora in fretta, restano piccoli.
 
@@ -29,9 +33,9 @@ I cristalli possono avere **forme diverse** se cambiano la **temperatura**, la *
 I solidi possono essere:
 
 - cristallini: le particelle hanno una **disposizione ordinata e periodica**. Esempi: sale, zucchero, quarzo, ghiaccio, diamante;
-- amorfi: **a-morfo** vuol dire **“senza forma”**. Sono sostanze **prive di una struttura cristallina precisa**: le particelle sono in disordine. Esempi: il **vetro**, l’ambra, l’ossidiana (un vetro dei vulcani).
+- amorfi: **a-morfo** vuol dire **“senza forma”**. Sono sostanze **prive di una struttura cristallina precisa**: le particelle sono in disordine. Un po’ di ordine c’è solo tra le particelle **vicine** (si dice «ordine a corto raggio»), ma non in tutto il solido. Esempi: il **vetro**, l’ambra, l’ossidiana (un vetro dei vulcani).
 
-> **In parole semplici:** Cristallino = particelle in ordine. Amorfo = particelle in disordine, come nel vetro.
+> **In parole semplici:** Cristallino = particelle in ordine. Amorfo = particelle in disordine, come nel vetro: in ordine solo con le vicine.
 
 ### 4. In laboratorio: solfato di rame e permanganato
 
@@ -58,12 +62,12 @@ Ogni minerale **graffia** quelli con il numero più basso ed è graffiato da que
 
 ## Parole chiave in fila
 
-Formazione minerale solida → Ordinata e periodica → Reticolo cristallino → Forma geometrica → Evaporazione della soluzione → Solidificazione lenta → Brinamento → Cristallino → Amorfo → CuSO₄ azzurro → KMnO₄ viola → Scala di Mohs
+Formazione minerale solida → Ordinata e periodica → Reticolo cristallino → Forma geometrica → Evaporazione della soluzione → Solidificazione lenta → Sublimazione di un gas → Cristallino → Amorfo → CuSO₄ azzurro → KMnO₄ viola → Scala di Mohs
 
 ## Frasi da ricordare
 
 1. Il cristallo è un solido con le particelle disposte in modo ordinato e periodico: il reticolo cristallino.
-2. I cristalli si formano per evaporazione di una soluzione, per solidificazione lenta di un liquido o per brinamento di un gas.
+2. I cristalli si formano per evaporazione di una soluzione, per solidificazione lenta di un liquido o per sublimazione di un gas (brinamento).
 3. I solidi cristallini sono ordinati, i solidi amorfi (come il vetro) no.
 4. La scala di Mohs misura la durezza dei minerali, da 1 (talco) a 10 (diamante).
 
@@ -119,7 +123,7 @@ Formazione minerale solida → Ordinata e periodica → Reticolo cristallino →
 1. Che cos’è un cristallo? Perché ha una forma geometrica?  
    _Aiuto:_ È una formazione minerale solida con le particelle in ordine e ripetute (reticolo cristallino): per questo ha una forma precisa.
 2. In quali modi si formano i cristalli?  
-   _Aiuto:_ Per evaporazione di una soluzione, per solidificazione lenta di un liquido, per brinamento di un gas.
+   _Aiuto:_ Per evaporazione di una soluzione, per solidificazione lenta di un liquido, per sublimazione di un gas (brinamento).
 3. Che cosa cambia la forma dei cristalli? Come si ottengono cristalli grandi?  
    _Aiuto:_ Temperatura, pressione e velocità di evaporazione. Facendo evaporare l’acqua lentamente.
 4. Che differenza c’è tra un solido cristallino e uno amorfo? Fai un esempio per tipo.  
@@ -181,11 +185,11 @@ _Il viola è il permanganato di potassio._
 
 **7. Il passaggio da gas a solido, come per la neve, si chiama…**
 
-- Sublimazione
-- ✅ Brinamento
+- ✅ Sublimazione (o brinamento)
 - Fusione
+- Condensazione
 
-_La sublimazione è da solido a gas._
+_In classe si chiama sublimazione; molti libri dicono brinamento. La condensazione è da gas a liquido._
 
 **8. Nella scala di Mohs il diamante ha il numero…**
 
@@ -215,9 +219,9 @@ _Parole da dire:_ ordinata e periodica, reticolo cristallino, forma geometrica
 
 **24. Come si formano i cristalli?**
 
-Per evaporazione di una soluzione, per solidificazione lenta di un liquido (magma, acqua), per brinamento di un gas (neve, brina).
+Per evaporazione di una soluzione, per solidificazione lenta di un liquido (magma, acqua), per sublimazione di un gas, detta anche brinamento (neve, brina).
 
-_Parole da dire:_ evaporazione, solidificazione, brinamento
+_Parole da dire:_ evaporazione, solidificazione, sublimazione di un gas
 
 **25. Da che cosa dipende la forma dei cristalli?**
 

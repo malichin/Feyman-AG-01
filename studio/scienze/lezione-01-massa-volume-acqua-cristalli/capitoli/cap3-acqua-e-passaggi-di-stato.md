@@ -16,22 +16,22 @@ La materia si può trovare in tre stati fisici:
 
 ### 2. I passaggi di stato
 
-**⚠ Da controllare** Questa parte l’abbiamo aggiunta noi, come la spiegano di solito i libri di scienze: il vostro libro non l’abbiamo visto. Controllate che i nomi siano gli stessi. Negli appunti il passaggio da gas a solido si chiama «sublimazione»; molti libri lo chiamano «brinamento» (o «sublimazione inversa»). Alla verifica usate il nome del vostro libro.
+**⚠ Da controllare** Questa parte l’abbiamo aggiunta noi, come la spiegano di solito i libri di scienze: il vostro libro non l’abbiamo visto. Negli appunti di classe (anche in quelli di un compagno) il passaggio da gas a solido si chiama «sublimazione», come quello da solido a gas. Molti libri lo chiamano «brinamento». Qui usiamo il nome della classe e mettiamo l’altro tra parentesi.
 
 Se diamo o togliamo **calore**, la materia cambia stato. I passaggi di stato sono sei:
 
 - **fusione**: da solido a liquido (il ghiaccio si scioglie);
 - **solidificazione**: da liquido a solido (l’acqua diventa ghiaccio);
 - **vaporizzazione**: da liquido a gas. Può essere **evaporazione** (avviene solo in superficie, a qualsiasi temperatura) o **ebollizione** (avviene in tutto il liquido, a una temperatura precisa);
-- **condensazione**: da gas a liquido (il vapore forma goccioline sul vetro freddo);
+- **condensazione**: da gas a liquido (il vapore forma goccioline sul vetro freddo; così nascono anche le nuvole, la **nebbia** e la **rugiada**);
 - **sublimazione**: da solido direttamente a gas (la naftalina, il ghiaccio secco);
-- **brinamento**: da gas direttamente a solido (la brina sui prati d’inverno).
+- **sublimazione** anche al contrario: da gas direttamente a solido (la brina sui prati d’inverno). Molti libri chiamano questo passaggio **brinamento**.
 
-Fusione, vaporizzazione e sublimazione **assorbono calore**; solidificazione, condensazione e brinamento **cedono calore**.
+Fusione, vaporizzazione e sublimazione **assorbono calore**; solidificazione, condensazione e sublimazione da gas a solido (brinamento) **cedono calore**.
 
 L’acqua pura **fonde e solidifica a 0 °C** e **bolle a 100 °C** (al livello del mare).
 
-> **In parole semplici:** Sei passaggi: fusione, solidificazione, vaporizzazione, condensazione, sublimazione, brinamento.
+> **In parole semplici:** Sei passaggi: fusione, solidificazione, vaporizzazione, condensazione e sublimazione nei due sensi (da gas a solido si dice anche brinamento).
 
 ### 3. L’evaporazione: il nostro esperimento
 
@@ -84,12 +84,12 @@ Quando il permafrost **si scongela**:
 
 ## Parole chiave in fila
 
-Solido, liquido, aeriforme → Fusione → Solidificazione → Evaporazione → Ebollizione → Condensazione → Sublimazione → Brinamento → Caldo, superficie, aria → I sali restano → Ghiaccio: più volume → Galleggia → Permafrost
+Solido, liquido, aeriforme → Fusione → Solidificazione → Evaporazione → Ebollizione → Condensazione → Sublimazione S→G → Sublimazione G→S (brinamento) → Caldo, superficie, aria → I sali restano → Ghiaccio: più volume → Galleggia → Permafrost
 
 ## Frasi da ricordare
 
 1. La materia può essere solida, liquida o aeriforme, e cambia stato se riceve o perde calore.
-2. I passaggi di stato sono fusione, solidificazione, vaporizzazione, condensazione, sublimazione e brinamento.
+2. I passaggi di stato sono fusione, solidificazione, vaporizzazione, condensazione e sublimazione (da solido a gas e da gas a solido, detta anche brinamento).
 3. L’acqua evapora più in fretta con il caldo, con una superficie larga e con l’aria che si muove.
 4. Gelando l’acqua aumenta di volume: il ghiaccio galleggia e spacca le rocce.
 
@@ -119,8 +119,11 @@ Solido, liquido, aeriforme → Fusione → Solidificazione → Evaporazione → 
 | **Evaporazione** | Vaporizzazione lenta, solo in superficie. |
 | **Ebollizione** | Vaporizzazione in tutto il liquido, con le bolle. |
 | **Condensazione** | Da gas a liquido. |
-| **Sublimazione** | Da solido direttamente a gas. |
-| **Brinamento** | Da gas direttamente a solido. |
+| **Sublimazione** | Da solido direttamente a gas. In classe si chiama così anche il passaggio da gas a solido. |
+| **Brinamento** | Da gas direttamente a solido: è il nome che usano molti libri. |
+| **Nebbia** | Goccioline d’acqua sospese nell’aria vicino a terra: è vapore condensato. |
+| **Rugiada** | Goccioline d’acqua che al mattino si formano sull’erba fredda. |
+| **Molecola** | Il pezzettino più piccolo di una sostanza: l’acqua è fatta di molecole H₂O. |
 
 ### L’esperimento
 
@@ -156,7 +159,7 @@ Solido, liquido, aeriforme → Fusione → Solidificazione → Evaporazione → 
 1. Che differenza c’è tra un solido, un liquido e un gas?  
    _Aiuto:_ Solido: forma e volume propri. Liquido: volume proprio, forma del recipiente. Gas: né forma né volume propri.
 2. Elenca i sei passaggi di stato e di’ da che stato a che stato vanno.  
-   _Aiuto:_ Fusione S→L, solidificazione L→S, vaporizzazione L→G, condensazione G→L, sublimazione S→G, brinamento G→S.
+   _Aiuto:_ Fusione S→L, solidificazione L→S, vaporizzazione L→G, condensazione G→L, sublimazione S→G e G→S (da gas a solido nei libri si dice anche brinamento).
 3. Che differenza c’è tra evaporazione ed ebollizione?  
    _Aiuto:_ L’evaporazione è lenta e solo in superficie, a qualsiasi temperatura; l’ebollizione è in tutto il liquido, a una temperatura precisa (100 °C per l’acqua).
 4. Racconta il nostro esperimento: dove evapora più acqua e perché?  
@@ -188,11 +191,11 @@ _Fusione: il ghiaccio si scioglie._
 
 **3. La brina sui prati è un esempio di…**
 
-- ✅ Brinamento
-- Sublimazione
+- ✅ Sublimazione da gas a solido (brinamento)
 - Fusione
+- Evaporazione
 
-_Il vapore diventa direttamente solido._
+_Il vapore diventa direttamente solido, senza passare dal liquido._
 
 **4. Il passaggio da gas a liquido si chiama…**
 
@@ -278,7 +281,7 @@ _Parole da dire:_ forma, volume, recipiente
 
 **15. Elenca i passaggi di stato con un esempio.**
 
-Fusione (ghiaccio che si scioglie), solidificazione (acqua che gela), vaporizzazione (acqua che evapora o bolle), condensazione (goccioline sul vetro), sublimazione (naftalina), brinamento (brina).
+Fusione (ghiaccio che si scioglie), solidificazione (acqua che gela), vaporizzazione (acqua che evapora o bolle), condensazione (goccioline sul vetro), sublimazione da solido a gas (naftalina) e da gas a solido, detta anche brinamento (brina).
 
 _Parole da dire:_ sei passaggi, esempi
 

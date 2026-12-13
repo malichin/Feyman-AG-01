@@ -1,6 +1,6 @@
 # Verifica · tutte le domande con le risposte
 
-30 domande come quelle del maestro, divise per capitolo.
+33 domande come quelle del maestro, divise per capitolo.
 
 ## Capitolo 1 · La massa
 
@@ -94,7 +94,7 @@ _Parole da dire:_ forma, volume, recipiente
 
 **15. Elenca i passaggi di stato con un esempio.**
 
-Fusione (ghiaccio che si scioglie), solidificazione (acqua che gela), vaporizzazione (acqua che evapora o bolle), condensazione (goccioline sul vetro), sublimazione (naftalina), brinamento (brina).
+Fusione (ghiaccio che si scioglie), solidificazione (acqua che gela), vaporizzazione (acqua che evapora o bolle), condensazione (goccioline sul vetro), sublimazione da solido a gas (naftalina) e da gas a solido, detta anche brinamento (brina).
 
 _Parole da dire:_ sei passaggi, esempi
 
@@ -150,9 +150,9 @@ _Parole da dire:_ ordinata e periodica, reticolo cristallino, forma geometrica
 
 **24. Come si formano i cristalli?**
 
-Per evaporazione di una soluzione, per solidificazione lenta di un liquido (magma, acqua), per brinamento di un gas (neve, brina).
+Per evaporazione di una soluzione, per solidificazione lenta di un liquido (magma, acqua), per sublimazione di un gas, detta anche brinamento (neve, brina).
 
-_Parole da dire:_ evaporazione, solidificazione, brinamento
+_Parole da dire:_ evaporazione, solidificazione, sublimazione di un gas
 
 **25. Da che cosa dipende la forma dei cristalli?**
 
@@ -189,3 +189,23 @@ _Parole da dire:_ durezza, talco 1, diamante 10
 Il quarzo graffia la calcite perché ha un numero più alto; la calcite non può graffiare il quarzo.
 
 _Parole da dire:_ numero più alto graffia
+
+## Capitolo 5 · I casi: massa e volume
+
+**31. Massa e volume sono la stessa cosa? Spiega la differenza.**
+
+No. La massa è la quantità di materia (kg, bilancia); il volume è lo spazio occupato (litri, cm³, cilindro graduato).
+
+_Parole da dire:_ quantità di materia, spazio occupato
+
+**32. Caso 1: mescolo 50 ml di acqua e 20 ml di alcol. Che cosa segna il cilindro graduato? Che cosa osservi?**
+
+Circa 68 ml, non 70. Il volume finale non è uguale alla somma dei volumi delle sostanze. La massa invece si somma sempre.
+
+_Parole da dire:_ circa 68 ml, non è la somma, la massa si somma
+
+**33. Caso 2: in una stanza molto calda, due bottiglie da 1 litro piene d’aria contengono 2 grammi d’aria?**
+
+No: il volume dipende dalla temperatura. Con il caldo l’aria si dilata e in ogni litro c’è meno materia. Per questo non posso usare il volume per sapere quanta materia c’è: serve la massa.
+
+_Parole da dire:_ temperatura, dilatazione, serve la massa
