@@ -153,6 +153,14 @@ p{margin:0 0 12px;max-width:68ch}
 .fcs .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
 .fcs .chips .chip{font-size:15px;white-space:normal}
 .tip{color:var(--mute);font-size:16px}
+.ohw{position:relative;max-width:900px;margin:10px 0;border-radius:14px;overflow:hidden;border:2px solid var(--line);background:#fff}
+.ohw img{display:block;width:100%;height:auto}
+.ohs{position:absolute;transform:translate(-50%,-50%);width:clamp(30px,6vw,46px);height:clamp(30px,6vw,46px);border-radius:50%;border:3px solid #fff;background:#2a5fd0;color:#fff;font:800 clamp(15px,2.6vw,22px) "Baloo 2",sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3);padding:0}
+.ohs.ok{background:var(--ok);cursor:default}
+.ohs.no{animation:shake .35s;background:#d93a2f}
+.ohn{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.ohn .tile{min-height:46px}
+.ohl{margin:8px 0 0;padding-left:26px;font-size:17px;line-height:1.5;max-width:68ch}
 .maps{display:grid;gap:22px;margin-top:14px}
 .map{margin:0;background:var(--card);border-radius:20px;padding:12px;border-top:10px solid #8a4fd8}
 .map figcaption{font:800 20px "Baloo 2",sans-serif;margin:0 4px 8px}
@@ -649,7 +657,7 @@ function route() {
 addEventListener('hashchange', () => { sub = 'riassunto'; route(); });
 
 /* mappe */
-const MAPPE = [['cap1-massa', 'Capitolo 1 · La massa'], ['cap2-volume', 'Capitolo 2 · Il volume'], ['cap3-acqua', 'Capitolo 3 · L’acqua e i passaggi di stato'], ['cap4-cristalli', 'Capitolo 4 · I cristalli'], ['vocabolario', 'Vocabolario di Scienze', '<p class="dub"><b>⚠ Da controllare</b>Nel riquadro del parallelepipedo la formula giusta è <b>V = l × l × h</b> (lunghezza × larghezza × altezza), non “l³ × l × h”. Alla parola “Sublimazione” c’è un errore di battitura: “gas”, non “gass”.</p>']];
+const MAPPE = [['cap1-massa', 'Capitolo 1 · La massa'], ['cap2-volume', 'Capitolo 2 · Il volume'], ['cap3-acqua', 'Capitolo 3 · L’acqua e i passaggi di stato'], ['cap4-cristalli', 'Capitolo 4 · I cristalli'], ['bilancia-ohaus', 'La bilancia Ohaus', '<p class="dub"><b>⚠ Da controllare</b>La freccia del <b>pesetto da 0,1 g</b> indica il braccio più alto (vicino al 400), ma il pesetto da 0,1 g scorre sul braccio <b>più basso</b>, quello da 0 a 1 g.</p>'], ['vocabolario', 'Vocabolario di Scienze', '<p class="dub"><b>⚠ Da controllare</b>Nel riquadro del parallelepipedo la formula giusta è <b>V = l × l × h</b> (lunghezza × larghezza × altezza), non “l³ × l × h”. Alla parola “Sublimazione” c’è un errore di battitura: “gas”, non “gass”.</p>']];
 function mappe() {
   app.innerHTML = `<h1>Mappe mentali</h1><p class="lead">Le mappe di ogni capitolo. Tocca una mappa per vederla grande; con due dita puoi ingrandirla ancora.</p>
   <div class="maps">${MAPPE.map(([f, t, n], k) => `<figure class="map"><figcaption>${t}</figcaption><button type="button" class="mapb" data-k="${k}" aria-label="Apri grande: ${t}"><img src="mappe/${f}.jpg" alt="Mappa mentale: ${t}" loading="lazy"></button>${n || ''}</figure>`).join('')}</div>`;
@@ -774,7 +782,7 @@ function quiz(box, Q, saveId) {
 /* games */
 let gSel = 'abbina', gFilt = 'all';
 function games() {
-  const G = [['abbina', 'Abbina le parole', 'Collega ogni parola al suo significato.'], ['memory', 'Memory', 'Trova le coppie parola e significato.'], ['indovina', 'Indovina la parola', 'Leggi il significato e trova la parola, lettera per lettera.'], ['ordine', 'Metti in ordine', 'Rimetti in fila i passaggi della storia.'], ['finale', 'Quiz finale', '15 domande da tutti i capitoli.']];
+  const G = [['abbina', 'Abbina le parole', 'Collega ogni parola al suo significato.'], ['memory', 'Memory', 'Trova le coppie parola e significato.'], ['indovina', 'Indovina la parola', 'Leggi il significato e trova la parola, lettera per lettera.'], ['ordine', 'Metti in ordine', 'Rimetti in fila i passaggi della storia.'], ['ohaus', 'Le parti della bilancia', 'Metti il nome giusto a ogni parte della bilancia Ohaus.'], ['finale', 'Quiz finale', '15 domande da tutti i capitoli.']];
   app.innerHTML = `<h1>Giochi</h1><p class="lead">Scegli un gioco e un capitolo. Ogni volta le parole cambiano!</p>
   <div class="ggrid" role="group" aria-label="Giochi">${G.map(([k, t, d]) => `<button type="button" class="gcard" data-g="${k}" aria-pressed="${k === gSel}">${t}<span>${d}</span></button>`).join('')}</div>
   <div class="filt" role="group" aria-label="Capitolo">${[['all', 'Tutti i capitoli'], ...CH.map(c => [c.id, `Cap. ${c.n}`])].map(([k, t]) => `<button type="button" class="st" data-f="${k}" aria-pressed="${k === gFilt}">${t}</button>`).join('')}</div>
@@ -785,8 +793,33 @@ function games() {
 }
 function play() {
   const st = $('#stage');
-  app.querySelector('.filt').style.display = gSel === 'finale' ? 'none' : '';
-  ({ abbina, memory, indovina, ordine, finale })[gSel](st);
+  app.querySelector('.filt').style.display = gSel === 'finale' || gSel === 'ohaus' ? 'none' : '';
+  ({ abbina, memory, indovina, ordine, ohaus, finale })[gSel](st);
+}
+
+const OH = [['Piatto', 'dove si appoggia l’oggetto da pesare.', 9.5, 46], ['Pesetto da 100 g', 'scorre sul braccio più alto, da 0 a 500 g.', 48.1, 11.4], ['Pesetto da 10 g', 'scorre sul secondo braccio, da 0 a 100 g.', 59.4, 11.4], ['Pesetto da 1 g', 'scorre sul terzo braccio, da 0 a 10 g.', 69.6, 13.1], ['Pesetto da 0,1 g', 'scorre sul braccio più basso, da 0 a 1 g.', 56.6, 83.9], ['Indice (lancetta)', 'deve arrivare sullo zero.', 93.6, 7.6], ['Braccio graduato', 'le scale con i numeri.', 78.6, 88.4]];
+function ohaus(st) {
+  let sel = null, found = 0, err = 0; const done = new Set();
+  const ord = shuffle(OH.map((_, i) => i));
+  st.innerHTML = `<h2>Le parti della bilancia</h2><p>Tocca un nome, poi il numero giusto sulla bilancia.</p><div class="score" aria-live="polite" id="sc">Trovate: 0 su ${OH.length}</div>
+  <div class="ohw"><img src="mappe/gioco-ohaus.jpg" alt="La bilancia Ohaus con 7 parti numerate da riconoscere">${OH.map((o, i) => `<button type="button" class="ohs" data-s="${i}" style="left:${o[2]}%;top:${o[3]}%" aria-label="Parte numero ${i + 1}">${i + 1}</button>`).join('')}</div>
+  <div class="ohn" role="group" aria-label="Nomi">${ord.map(i => `<button type="button" class="tile" data-n="${i}">${OH[i][0]}</button>`).join('')}</div>
+  <ol class="ohl">${OH.map((o, i) => `<li data-l="${i}">…</li>`).join('')}</ol>
+  <p class="row" style="margin-top:14px"><button type="button" class="btn pri" id="again">Ricomincia</button></p>`;
+  st.querySelector('#again').addEventListener('click', () => ohaus(st));
+  const shake = x => { x.classList.remove('no'); void x.offsetWidth; x.classList.add('no'); };
+  st.querySelector('.ohn').addEventListener('click', e => { const t = e.target.closest('.tile'); if (!t || t.classList.contains('ok')) return; st.querySelectorAll('.ohn .tile').forEach(x => x.classList.remove('sel')); t.classList.add('sel'); sel = t; SFX('tick'); });
+  st.querySelector('.ohw').addEventListener('click', e => {
+    const b = e.target.closest('.ohs'); if (!b || done.has(+b.dataset.s)) return;
+    if (!sel) { shake(b); return; }
+    const i = +b.dataset.s;
+    if (+sel.dataset.n === i) {
+      done.add(i); found++; b.classList.add('ok'); b.textContent = '✓'; b.setAttribute('aria-label', `Parte ${i + 1}: ${OH[i][0]}`);
+      sel.classList.remove('sel'); sel.classList.add('ok'); sel = null;
+      st.querySelector(`[data-l="${i}"]`).innerHTML = `<b>${OH[i][0]}</b>: ${OH[i][1]}`; SFX(found === OH.length ? 'ding' : 'ok');
+    } else { err++; shake(b); shake(sel); SFX('no'); }
+    st.querySelector('#sc').textContent = found === OH.length ? `Bravo! Tutte giuste${err ? `, con ${err} ${err === 1 ? 'errore' : 'errori'}` : ' senza errori'}!` : `Trovate: ${found} su ${OH.length}`;
+  });
 }
 
 function abbina(st) {
