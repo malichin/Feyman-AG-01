@@ -153,6 +153,19 @@ p{margin:0 0 12px;max-width:68ch}
 .fcs .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
 .fcs .chips .chip{font-size:15px;white-space:normal}
 .tip{color:var(--mute);font-size:16px}
+.maps{display:grid;gap:22px;margin-top:14px}
+.map{margin:0;background:var(--card);border-radius:20px;padding:12px;border-top:10px solid #8a4fd8}
+.map figcaption{font:800 20px "Baloo 2",sans-serif;margin:0 4px 8px}
+.mapb{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:12px;overflow:hidden}
+.mapb img{display:block;width:100%;height:auto}
+.mapov{position:fixed;inset:0;z-index:100;background:#fff;display:flex;flex-direction:column}
+.mapbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 10px;border-bottom:2px solid #e5e8f0}
+.mapbar b{flex:1;min-width:140px;font:800 17px "Baloo 2",sans-serif}
+.mapbar .btn{padding:8px 12px;min-height:44px}
+.mapsc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;display:flex;align-items:flex-start;justify-content:center}
+.mapsc img{display:block;max-width:100%;max-height:100%;object-fit:contain;margin:auto}
+.mapov.zoom .mapsc{display:block}
+.mapov.zoom .mapsc img{max-width:none;max-height:none;width:240%;margin:0}
 .btn.ok2{background:var(--ok);color:#fff}.btn.no2{background:var(--red);color:#fff}
 .vl details{background:var(--card);border-radius:14px;margin:8px 0;padding:10px 14px;border-left:8px solid var(--k)}
 .vl summary{font-weight:700;cursor:pointer;min-height:32px}
@@ -620,7 +633,7 @@ const vTotal = c => c.vocab.reduce((n, s) => n + s[1].length, 0);
 const allWords = (filter) => CH.filter(c => !filter || filter === 'all' || c.id === filter).flatMap(c => c.vocab.flatMap(s => s[1].map(([w, m]) => ({ w, m, c: c.id }))));
 
 /* tabs */
-const TABS = [['home', 'Inizio'], ...CH.map(c => [c.id, `Cap. ${c.n}`]), ['giochi', 'Giochi'], ['verifica', 'Verifica']];
+const TABS = [['home', 'Inizio'], ...CH.map(c => [c.id, `Cap. ${c.n}`]), ['mappe', 'Mappe'], ['giochi', 'Giochi'], ['verifica', 'Verifica']];
 $('#tabs').innerHTML = TABS.map(([id, t]) => `<a class="tab" href="#${id}" data-id="${id}">${t}</a>`).join('');
 let sub = 'riassunto';
 
@@ -630,10 +643,29 @@ function route() {
   document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-current', t.dataset.id === id ? 'page' : 'false'));
   const ch = CH.find(c => c.id === id);
   document.documentElement.style.setProperty('--c', ch ? ch.c : '#2a5fd0');
-  if (id === 'home') home(); else if (id === 'giochi') games(); else if (id === 'verifica') verifica(); else chapter(ch);
+  if (id === 'home') home(); else if (id === 'mappe') mappe(); else if (id === 'giochi') games(); else if (id === 'verifica') verifica(); else chapter(ch);
   window.scrollTo(0, 0);
 }
 addEventListener('hashchange', () => { sub = 'riassunto'; route(); });
+
+/* mappe */
+const MAPPE = [['cap1-massa', 'Capitolo 1 · La massa'], ['cap2-volume', 'Capitolo 2 · Il volume'], ['cap3-acqua', 'Capitolo 3 · L’acqua e i passaggi di stato'], ['cap4-cristalli', 'Capitolo 4 · I cristalli'], ['vocabolario', 'Vocabolario di Scienze', '<p class="dub"><b>⚠ Da controllare</b>Nel riquadro del parallelepipedo la formula giusta è <b>V = l × l × h</b> (lunghezza × larghezza × altezza), non “l³ × l × h”. Alla parola “Sublimazione” c’è un errore di battitura: “gas”, non “gass”.</p>']];
+function mappe() {
+  app.innerHTML = `<h1>Mappe mentali</h1><p class="lead">Le mappe di ogni capitolo. Tocca una mappa per vederla grande; con due dita puoi ingrandirla ancora.</p>
+  <div class="maps">${MAPPE.map(([f, t, n], k) => `<figure class="map"><figcaption>${t}</figcaption><button type="button" class="mapb" data-k="${k}" aria-label="Apri grande: ${t}"><img src="mappe/${f}.jpg" alt="Mappa mentale: ${t}" loading="lazy"></button>${n || ''}</figure>`).join('')}</div>`;
+  app.querySelector('.maps').addEventListener('click', e => { const b = e.target.closest('.mapb'); if (b) mapView(+b.dataset.k); });
+}
+function mapView(k) {
+  const ov = document.createElement('div'); ov.className = 'mapov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+  const draw = () => { const [f, t] = MAPPE[k]; ov.innerHTML = `<div class="mapbar"><button type="button" class="btn" data-a="p" aria-label="Mappa precedente">◀</button><b>${t}</b><button type="button" class="btn" data-a="n" aria-label="Mappa seguente">▶</button><button type="button" class="btn" data-a="z">🔍 Ingrandisci</button><button type="button" class="btn pri" data-a="x">✕ Chiudi</button></div><div class="mapsc"><img src="mappe/${f}.jpg" alt="Mappa mentale: ${t}"></div>`; ov.querySelector('[data-a="x"]').focus(); };
+  const close = () => { ov.remove(); document.body.style.overflow = ''; removeEventListener('keydown', key); };
+  const key = e => { if (e.key === 'Escape') close(); else if (e.key === 'ArrowRight') { k = (k + 1) % MAPPE.length; draw(); } else if (e.key === 'ArrowLeft') { k = (k + MAPPE.length - 1) % MAPPE.length; draw(); } };
+  ov.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a;
+    if (a === 'x') close(); else if (a === 'n') { k = (k + 1) % MAPPE.length; draw(); } else if (a === 'p') { k = (k + MAPPE.length - 1) % MAPPE.length; draw(); }
+    else { const z = ov.classList.toggle('zoom'); b.textContent = z ? '🔍 Rimpicciolisci' : '🔍 Ingrandisci'; } });
+  addEventListener('keydown', key); addEventListener('hashchange', close, { once: true });
+  document.body.style.overflow = 'hidden'; document.body.appendChild(ov); draw();
+}
 
 /* home */
 function home() {
@@ -645,6 +677,7 @@ function home() {
     return `<a class="ccard" href="#${c.id}" style="--c:${c.c}"><span class="n">Capitolo ${c.n}</span><h3>${c.title}</h3><p>${c.sub}</p>
     <div class="bar"><i style="width:${vn / vt * 100}%"></i></div><small>${vn} parole scoperte su ${vt}${q != null ? ` · quiz: ${q} su ${c.quiz.length}` : ''}</small></a>`;
   }).join('')}
+  <a class="ccard" href="#mappe" style="--c:#8a4fd8"><span class="n">Per ripassare</span><h3>Mappe mentali</h3><p>Le mappe dei 4 capitoli e la mappa del vocabolario, da guardare e ingrandire.</p></a>
   <a class="ccard" href="#giochi" style="--c:#f5b301"><span class="n">Alla fine</span><h3>Giochi e quiz</h3><p>Abbina le parole, memory, indovina la parola, metti in ordine e il quiz finale.</p></a>
   <a class="ccard" href="#verifica" style="--c:#1f9d55"><span class="n">Prima della verifica</span><h3>Verifica con le flash card</h3><p>${VER.length} domande come quelle del maestro e le flash card di tutte le ${allWords('all').length} parole.</p></a></div>
   <h2>Come si studia</h2>
