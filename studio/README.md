@@ -72,3 +72,19 @@ studio/
    partendo dalla lezione 1 come modello (stessa struttura dei capitoli).
 2. Aggiungere la lezione nella pagina iniziale `studio/index.html`.
 3. Usare una chiave di salvataggio diversa per ogni lezione (Storia 1 usa `feudale-v1`, Scienze 1 usa `scienze-l1-v1`).
+
+## La voce dei film
+
+Le frasi dei film animati sono registrate una volta con **Piper** (programma libero e gratuito)
+e la voce italiana **Paola** (`it_IT-paola-medium`, da huggingface.co/rhasspy/piper-voices).
+I file sono nella cartella `voce/` di ogni lezione. Se una frase non ha il suo file,
+la pagina usa la voce del dispositivo.
+
+Per rigenerarle dopo aver cambiato i testi dei film:
+
+```
+pip install piper-tts            # serve anche ffmpeg
+node strumenti/voce/frasi.js LEZIONE/index.html frasi.json
+python3 strumenti/voce/registra.py LEZIONE/voce it_IT-paola-medium.onnx frasi.json
+```
+Poi aggiornare l'elenco `VOX` nella lezione con le chiavi di `frasi.json`.
