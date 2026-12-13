@@ -60,11 +60,11 @@ input:focus,textarea:focus{border-color:var(--ink);outline:none}
 .ptr::after{content:"";position:absolute;bottom:-1px;left:-6px;border:7px solid transparent;border-bottom:9px solid var(--acc);transform:translateY(0)}
 .scale-labels{height:22px}
 /* ritual cards */
-.rit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:18px}
-.rit button{background:var(--panel);border:0;text-align:left;padding:16px;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-height:132px}
+.rit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:18px}
+.rit button{background:var(--panel);border:0;text-align:left;padding:14px 12px;cursor:pointer;display:flex;flex-direction:column;gap:4px;min-height:132px}
 .rit button.on{background:var(--ink);color:var(--bg)}
 .rit button.on .mute{color:light-dark(#b9bbc0,#55575d)}
-.rit .t{font-size:22px;font-weight:500}
+.rit .t{font-size:21px;font-weight:500}
 .rit .go{margin-top:auto;font-size:14px;font-weight:500;color:var(--acc)}
 .quote{font-size:clamp(22px,6vw,28px);line-height:1.25;font-weight:400;letter-spacing:-.01em;margin:0 0 12px}
 .by{font-size:14px;color:var(--mute)}
@@ -127,7 +127,7 @@ details dd{margin:0}
 {
 /* ---------- dati ---------- */
 const KEY='limitless.v1';
-const def=()=>({name:'',morning:'07:00',evening:'23:00',days:{}});
+const def=()=>({name:'',morning:'07:00',pause:'10:30',evening:'23:00',days:{},lessons:{}});
 let S;
 try{S=Object.assign(def(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=def()}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -178,11 +178,14 @@ const NIGHT=[
 ['Che cosa c’è di più bello di questa abitudine di esaminare l’intera giornata?','Seneca, L’ira, III, 36'],
 ['La felicità della tua vita dipende dalla qualità dei tuoi pensieri.','Marco Aurelio, Ricordi, V, 16']
 ];
+const L=[{"id": "socrate", "tr": "Pensatori", "t": "Socrate e la maieutica", "q": "Pensa a una tua convinzione forte sul lavoro. Come fai a sapere che è vera?", "b": ["Socrate (Atene, 470–399 a.C.) non ha scritto nulla: lo conosciamo dai dialoghi di Platone. Sua madre era levatrice, e lui diceva di fare lo stesso mestiere con le idee: aiutare gli altri a partorire ciò che avevano già dentro. È la maieutica.", "Il metodo è semplice e scomodo. Si parte da una domanda («Che cos’è il coraggio?»), l’altro dà una definizione, Socrate porta un esempio che non ci sta dentro. La definizione va corretta, poi di nuovo. Spesso si finisce senza risposta: è l’aporia, e per Socrate era già un guadagno, perché sapere di non sapere apre la ricerca.", "Perché funziona: un’idea scoperta da soli si capisce e si ricorda meglio di una ricevuta. Ed è il contrario del dover avere ragione: chi fa domande guida la conversazione senza imporsi."], "ex": "Oggi, in una conversazione, invece di dare la tua opinione fai due domande di seguito: «Cosa intendi con…?» e «Mi fai un esempio?». Nota cosa succede.", "src": "Platone, Apologia di Socrate; Teeteto, 149a–151d"}, {"id": "definire", "tr": "Strumenti del pensiero", "t": "Definire", "q": "Cosa vuol dire, esattamente, «un buon collaboratore»? Prova a definirlo in una frase.", "b": ["Molti disaccordi non sono sulle idee ma sulle parole: due persone dicono «qualità», «urgente», «rispetto» e intendono cose diverse. Prima di discutere, conviene chiarire.", "Una buona definizione ha due parti: la famiglia a cui la cosa appartiene e la differenza che la distingue dalle altre della stessa famiglia. È l’idea di Aristotele. Si mette alla prova con i controesempi: c’è un caso che rientra nella definizione ma non dovrebbe? O uno che dovrebbe rientrare e resta fuori?", "In pratica: quando senti una parola carica («sempre in ritardo», «poco professionale»), chiedi o chiediti cosa vuol dire concretamente, in comportamenti che si possono osservare."], "ex": "Riprendi la tua definizione di «buon collaboratore». Trova un controesempio e correggila. Poi traducila in tre comportamenti osservabili.", "src": "Aristotele, Topici, I; Platone, Eutifrone"}, {"id": "epitteto", "tr": "Autocontrollo", "t": "Epitteto: ciò che dipende da te", "q": "Pensa all’ultima volta che ti sei arrabbiato. Cosa, di quella situazione, dipendeva davvero da te?", "b": ["Epitteto (circa 50–135 d.C.) era nato schiavo e divenne uno dei grandi maestri dello stoicismo. Il suo allievo Arriano raccolse le lezioni nel Manuale, che si apre così: «Delle cose, alcune dipendono da noi, altre no».", "Dipendono da noi i giudizi, le intenzioni, le azioni. Non dipendono da noi il corpo, la reputazione, i risultati, gli altri. La sofferenza nasce quando pretendiamo di controllare la seconda lista; la serenità, quando mettiamo tutta l’energia sulla prima.", "Non è rassegnazione. Cicerone usa l’immagine dell’arciere: fa di tutto per tirare bene, prende la mira, tende l’arco. Ma quando la freccia è partita, il vento non dipende da lui. Il suo obiettivo è tirare bene, non colpire a ogni costo."], "ex": "Per il momento difficile di oggi, scrivi due colonne: cosa dipende da me, cosa no. Metti energia solo nella prima.", "src": "Epitteto, Manuale, 1 e 5; Cicerone, De finibus, III, 22"}, {"id": "fatti", "tr": "Strumenti del pensiero", "t": "Fatti, opinioni, interpretazioni", "q": "«Il cliente non ci rispetta». È un fatto o un’interpretazione? Cosa è successo davvero?", "b": ["Un fatto è ciò che una telecamera potrebbe registrare: «Ha spostato la riunione tre volte in due settimane». Un’interpretazione è il significato che gli diamo: «Non ci rispetta». Un’opinione è una valutazione: «È un cliente difficile».", "Interpretare è inevitabile. Il problema è confondere i livelli: reagiamo all’interpretazione credendo di reagire al fatto. Epitteto lo diceva così: non sono le cose a turbarci, ma i giudizi sulle cose. Nietzsche, in modo più radicale: «non ci sono fatti, solo interpretazioni».", "Separare i livelli dà due vantaggi: ti calma, perché un fatto pesa meno della sua interpretazione; e ti rende più credibile, perché chi parla di fatti è difficile da contestare."], "ex": "Prendi una frase di giudizio che hai detto o pensato di recente. Riscrivila in tre righe: il fatto, la tua interpretazione, almeno un’altra interpretazione possibile.", "src": "Epitteto, Manuale, 5; Nietzsche, Frammenti postumi 1886–87"}, {"id": "ascolto", "tr": "Comunicazione", "t": "Ascolto attivo e riformulazione", "q": "Nell’ultima discussione, quante volte hai pensato alla tua risposta mentre l’altro stava ancora parlando?", "b": ["Lo psicologo Carl Rogers chiamava ascolto attivo un ascolto con un solo scopo: capire il punto di vista dell’altro, dal suo interno, prima di valutarlo. Sembra ovvio, ma di solito ascoltiamo per rispondere, non per capire.", "Tre gesti lo rendono concreto. Non interrompere fino alla fine. Riformulare: «Se ho capito bene, ti preoccupa che…». Riconoscere l’emozione senza doverla condividere: «Capisco che sia frustrante».", "La riformulazione è lo strumento più potente: dimostra che hai ascoltato, corregge i malintesi prima che diventino conflitti e spesso abbassa il tono. Rogers proponeva una regola per le discussioni accese: puoi dire la tua solo dopo aver riformulato l’altro in modo che lui sia d’accordo."], "ex": "Oggi, in una conversazione importante, riformula almeno una volta prima di rispondere. Nota la reazione dell’altro.", "src": "Rogers, 1952; Rogers e Farson, Active Listening, 1957"}, {"id": "seneca", "tr": "Pensatori", "t": "Seneca e l’ira", "q": "Cosa succede nel tuo corpo e nei tuoi pensieri nei primi cinque secondi in cui ti arrabbi?", "b": ["Seneca (circa 4 a.C.–65 d.C.) fu filosofo stoico, scrittore e consigliere di Nerone: conosceva bene il potere e la rabbia. Nel trattato L’ira ricorda che alcuni saggi l’hanno chiamata «una follia breve», e la smonta pezzo per pezzo.", "La sua tesi: l’ira non nasce dal fatto, ma da un giudizio rapido («mi ha offeso, deve pagarla»). C’è un primo sussulto involontario, che non possiamo evitare. Poi c’è il nostro assenso: lì possiamo intervenire. Il rimedio principale è il tempo: «Il più grande rimedio dell’ira è il rinvio».", "Seneca praticava anche l’esame serale che fai in Limitless: ogni sera ripassava la giornata, senza indulgenza ma senza crudeltà. Il calcetto è un laboratorio perfetto: il sussulto arriva, l’assenso è tuo."], "ex": "Scegli in anticipo il tuo «rinvio»: un gesto da fare quando senti salire l’irritazione (tre respiri, contare fino a cinque, un sorso d’acqua). Usalo oggi almeno una volta.", "src": "Seneca, L’ira, I, 1; II, 1–4; II, 29; III, 36"}, {"id": "ragionamento", "tr": "Strumenti del pensiero", "t": "Com’è fatto un ragionamento", "q": "«Questo progetto andrà fuori budget, come l’ultimo». È un buon ragionamento? Cosa manca?", "b": ["Ogni ragionamento ha premesse, ciò da cui parti, e una conclusione, ciò che ne ricavi. Aristotele fu il primo a studiarne la forma. I modi principali di ragionare sono tre.", "Deduzione: se le premesse sono vere, la conclusione è certa. «I preventivi sopra i 50.000 euro richiedono approvazione; questo è di 60.000; quindi la richiede.» Induzione: dai casi alla regola, mai certa, solo probabile. «Gli ultimi tre progetti sono andati fuori budget, quindi anche questo.» Abduzione: la spiegazione migliore. «Il cantiere è fermo e l’impresa non risponde: forse ha un problema di liquidità.»", "Le domande per controllare: le premesse sono vere? La conclusione segue davvero? Quanti casi ho visto prima di generalizzare? Ci sono altre spiegazioni possibili?"], "ex": "Prendi una tua conclusione di questa settimana su una persona o un progetto. Scrivi le premesse. È deduzione, induzione o abduzione? Quanto è solida?", "src": "Aristotele, Analitici primi; Peirce, sull’abduzione"}, {"id": "piramide", "tr": "Comunicazione", "t": "Il messaggio in tre parti", "q": "Se dovessi spiegare il tuo progetto più importante in 30 secondi, cosa diresti per primo?", "b": ["Barbara Minto, consulente, propose negli anni Settanta il principio della piramide: prima la conclusione, poi le ragioni, poi i dettagli. Chi ascolta capisce meglio se sa subito dove stai andando.", "Lo schema minimo: messaggio principale («Propongo di spostare la consegna di due settimane»), due o tre ragioni («le forniture sono in ritardo; il collaudo richiede tempo; così evitiamo varianti costose»), richiesta finale («Mi serve la vostra conferma entro venerdì»).", "Gli errori tipici: partire dalla storia invece che dal punto, dare dieci ragioni invece di tre, finire senza chiedere niente. Il rimedio: prima di parlare, scrivi il messaggio in una frase."], "ex": "Prepara in tre parti il prossimo messaggio importante di oggi: una mail, una telefonata, un intervento. Massimo 30 secondi.", "src": "Minto, Il principio della piramide, 1987"}, {"id": "aristotele", "tr": "Pensatori", "t": "Aristotele: la virtù è un’abitudine", "q": "Pensa a una qualità che vorresti avere, come la calma. Come si diventa calmi?", "b": ["Aristotele (384–322 a.C.), allievo di Platone e maestro di Alessandro Magno, scrisse l’Etica Nicomachea, il primo grande trattato su come vivere bene. La sua risposta è concreta: si diventa ciò che si fa. «Diventiamo giusti compiendo azioni giuste, coraggiosi compiendo azioni coraggiose.»", "La virtù è un giusto mezzo tra due eccessi: il coraggio sta tra viltà e temerarietà, la mitezza tra irascibilità e indifferenza. Non è una media matematica: dipende dalla situazione, e trovarlo richiede saggezza pratica, la phronesis, cioè l’abilità di capire cosa fare qui e ora.", "La felicità, l’eudaimonia, per Aristotele non è un’emozione ma una vita riuscita: esprimere al meglio ciò di cui siamo capaci. È il cuore di Limitless: allenamento ripetuto, non ispirazione."], "ex": "Scegli una virtù da allenare questa settimana. Scrivi i due eccessi opposti nel tuo caso (per la fermezza: aggressività e remissività) e un’azione di oggi che sta nel mezzo.", "src": "Aristotele, Etica Nicomachea, II, 1–6; VI"}, {"id": "fallacie", "tr": "Strumenti del pensiero", "t": "Le fallacie", "q": "In una discussione recente, qualcuno, forse tu, ha risposto attaccando la persona invece dell’argomento?", "b": ["Una fallacia è un ragionamento che sembra valido ma non lo è. Aristotele ne catalogò già tredici. Riconoscerle protegge da chi le usa e ci impedisce di usarle senza accorgercene.", "Le più comuni. Attacco alla persona: «Cosa ne sa lui, che è giovane?». Uomo di paglia: deformare la tesi dell’altro per abbatterla meglio. Falso dilemma: «O facciamo così o il progetto fallisce», quando le opzioni sono di più. Generalizzazione affrettata: «Le imprese sono tutte inaffidabili». Pendio scivoloso: «Se concediamo questo, poi chiederanno tutto».", "Quando ne trovi una non serve accusare. Basta una domanda: «Ci sono altre opzioni?», «Parli di questo caso o di tutti?»."], "ex": "Oggi ascolta, o rileggi una chat, e trova almeno una fallacia. Scrivi la domanda gentile che la smonterebbe.", "src": "Aristotele, Confutazioni sofistiche; Copi e Cohen, Introduzione alla logica"}, {"id": "schopenhauer", "tr": "Pensatori", "t": "Schopenhauer: l’arte di ottenere ragione", "q": "Ti è mai capitato di continuare a difendere una posizione anche dopo aver capito che l’altro aveva ragione?", "b": ["Arthur Schopenhauer (1788–1860) vedeva dietro le azioni umane una «volontà» cieca, un desiderio che non si sazia mai. Applicato alle discussioni diventa un’osservazione spietata: spesso non vogliamo la verità, vogliamo vincere.", "Nel manoscritto L’arte di ottenere ragione raccolse 38 stratagemmi per vincere una disputa anche avendo torto: allargare la tesi dell’avversario per renderla attaccabile, cambiare discorso quando si perde, far arrabbiare l’altro, appellarsi all’autorità. L’ultimo, quando non resta altro: diventare offensivi.", "Il modo più utile di leggerlo oggi è doppio: riconoscere i trucchi per non cascarci, e accorgersi quando li usiamo noi. Il primo principio del tuo programma è «non devo vincere ogni discussione»."], "ex": "Nella prossima discussione, se l’altro ha un punto valido, dillo ad alta voce: «Su questo hai ragione». Osserva l’effetto.", "src": "Schopenhauer, L’arte di ottenere ragione, scritto intorno al 1830"}, {"id": "carita", "tr": "Strumenti del pensiero", "t": "Il principio di carità", "q": "Pensa a qualcuno con cui sei in disaccordo. Sapresti esporre la sua posizione così bene che lui direbbe «sì, è proprio così»?", "b": ["Il principio di carità, formulato in filosofia da Neil Wilson e Donald Davidson, chiede di interpretare le parole dell’altro nel modo più ragionevole possibile, prima di criticarle. È l’opposto dell’uomo di paglia.", "Daniel Dennett, riprendendo lo psicologo Anatol Rapoport, propone quattro passi per criticare bene: riformula la posizione dell’altro così chiaramente che lui ti ringrazi; indica su cosa siete d’accordo; di’ cosa hai imparato da lui; solo dopo, critica.", "Funziona per due motivi: l’altro si sente capito e abbassa le difese, e tu eviti di combattere un’idea che nessuno ha davvero sostenuto. Per un leader è una forma di autorevolezza: si critica meglio da una posizione di comprensione."], "ex": "Scrivi in tre righe la versione più forte della posizione di qualcuno con cui sei in disaccordo. Poi una cosa su cui avete ragione entrambi.", "src": "Davidson, 1973; Dennett, Strumenti per pensare, 2013"}, {"id": "machiavelli", "tr": "Pensatori", "t": "Machiavelli: la verità effettuale", "q": "In una trattativa recente, quali erano davvero gli interessi dell’altro, al di là di quello che diceva?", "b": ["Niccolò Machiavelli (1469–1527), segretario della Repubblica di Firenze, scrisse Il Principe dopo aver perso tutto. La sua rivoluzione è di metodo: guardare il potere com’è, non come dovrebbe essere. Andare «dietro alla verità effettuale della cosa, che all’immaginazione di essa».", "Il «fine giustifica i mezzi» è una semplificazione: in questa forma la frase non è sua. Ciò che resta utile è il realismo: capire interessi, forze, alleanze; non contare sulla gratitudine; prepararsi alla fortuna avversa come si costruiscono argini prima della piena.", "Per te è lo sguardo giusto in una trattativa con imprese e clienti: separare quello che le persone dicono da quello che le muove. Usato con etica è lucidità; usato senza diventa manipolazione, e quella non la alleniamo."], "ex": "Prendi una trattativa in corso. Scrivi cosa chiede l’altro (la posizione) e cosa gli serve davvero (l’interesse). Trova un’opzione che risponde all’interesse.", "src": "Machiavelli, Il Principe, XV e XXV"}, {"id": "freccia", "tr": "Autocontrollo", "t": "La seconda freccia", "q": "Dopo un errore o un torto, quanto tempo passi a rimuginarci sopra? Quanto di quel tempo ti è servito?", "b": ["In un antico discorso buddista, il Sallatha Sutta, il Buddha usa un’immagine: una persona colpita da una freccia sente dolore. Poi, agitandosi e lamentandosi, si colpisce con una seconda freccia. La prima non si poteva evitare; la seconda sì.", "La prima freccia è l’evento: il gol subito, la critica, l’errore del compagno. La seconda è quello che aggiungiamo noi: rimuginare, raccontarci che è sempre così, prendercela con chi c’è. Spesso fa più male della prima e dura molto di più.", "La pratica buddista per non tirarsi la seconda freccia è l’attenzione: notare il dolore com’è, nel corpo, senza costruirci sopra una storia. È un’idea vicina allo stoicismo, ripresa dalla psicologia moderna nelle terapie basate sulla consapevolezza."], "ex": "Oggi, quando qualcosa ti colpisce, nominalo così: «prima freccia: …». Poi chiediti: sto per tirarmi la seconda?", "src": "Sallatha Sutta, Samyutta Nikaya 36.6"}];
+const nextLesson=()=>L.find(l=>!S.lessons[l.id]?.done)||L[Object.keys(S.lessons).length%L.length];
 const qOf=k=>{const d=new Date(k+'T12:00');const n=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);return Q[(n+d.getFullYear())%Q.length]};
 const nOf=k=>NIGHT[Number(k.slice(-2))%NIGHT.length];
 
 /* ---------- rituali ---------- */
 const MORNING=['Check-in','Pensiero del giorno','Premeditazione','Intenzione'];
+const PAUSE=['Domanda','Lezione','Esercizio','Spiegalo tu'];
 const EVENING=['Esame di Seneca','La domanda del mattino','Missione','Tre cose andate bene','Domani','Buonanotte'];
 
 let view='oggi',step=0;
@@ -208,22 +211,23 @@ function render(){
  document.documentElement.classList.toggle('night',night);
  foot.innerHTML='';
  if(!S.name){tabs.hidden=true;return welcome()}
- tabs.hidden=(view==='mattino'||view==='sera');
+ tabs.hidden=['mattino','pausa','sera'].includes(view);
  tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
- ({oggi,mattino,sera,diario,impostazioni})[view]();
+ if(S.pause==null)S.pause='10:30';if(!S.lessons)S.lessons={};
+ ({oggi,mattino,pausa,sera,diario,impostazioni})[view]();
 }
 
 /* ---------- benvenuto ---------- */
 function welcome(){
  app.innerHTML=`<div class="stack" style="padding-top:8vh">
  <h1>Limitless</h1>
- <p class="mute" style="font-size:18px">Ogni giorno si apre e si chiude con un rituale breve: al mattino per scegliere come vuoi essere, alla sera per guardare com’è andata. Cinque minuti, la filosofia come compagna.</p>
+ <p class="mute" style="font-size:18px">Ogni giorno si apre e si chiude con un rituale breve: al mattino per scegliere come vuoi essere, alla sera per guardare com’è andata. A metà giornata, dieci minuti per imparare a pensare.</p>
  <label for="nm">Come ti chiami?</label><input type="text" id="nm" autocomplete="given-name">
- <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label for="tm">Mattino</label><input type="time" id="tm" value="${S.morning}"></div><div style="flex:1"><label for="te">Sera</label><input type="time" id="te" value="${S.evening}"></div></div>
- <p class="sm mute" style="margin-top:14px">I dati restano solo su questo telefono. Limitless è allenamento, non terapia.</p>
+ <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label for="tm">Mattino</label><input type="time" id="tm" value="${S.morning}"></div><div style="flex:1"><label for="tp">Pausa</label><input type="time" id="tp" value="${S.pause}"></div><div style="flex:1"><label for="te">Sera</label><input type="time" id="te" value="${S.evening}"></div></div>
+ <p class="sm mute" style="margin-top:14px">Circa 25 minuti al giorno: mattino 7, pausa 10, sera 8. I dati restano solo su questo telefono. Limitless è allenamento, non terapia.</p>
  </div>`;
  foot.innerHTML=`<div class="foot"><div class="in"><button class="btn acc" id="go">Inizia</button></div></div>`;
- document.getElementById('go').onclick=()=>{const n=document.getElementById('nm').value.trim();if(!n)return document.getElementById('nm').focus();S.name=n;S.morning=document.getElementById('tm').value||'07:00';S.evening=document.getElementById('te').value||'23:00';save();go('oggi')};
+ document.getElementById('go').onclick=()=>{const n=document.getElementById('nm').value.trim();if(!n)return document.getElementById('nm').focus();S.name=n;S.morning=document.getElementById('tm').value||'07:00';S.pause=document.getElementById('tp').value||'10:30';S.evening=document.getElementById('te').value||'23:00';save();go('oggi')};
 }
 
 /* ---------- oggi ---------- */
@@ -231,9 +235,11 @@ function oggi(){
  const k=dayKey(),d=day(k),now=new Date(),nm=now.getHours()*60+now.getMinutes()+(now.getHours()<4?1440:0);
  const A=5*60,B=25*60,pos=m=>Math.min(100,Math.max(0,(m-A)/(B-A)*100));
  const mM=mins(S.morning),mE=mins(S.evening)+(mins(S.evening)<4*60?1440:0);
- const mDone=!!d.m?.done,eDone=!!d.e?.done;
- const evening=nm>=(mM+mE)/2;
- const next=!mDone&&!evening?'mattino':!eDone&&evening?'sera':null;
+ const mP=mins(S.pause);
+ const mDone=!!d.m?.done,eDone=!!d.e?.done,pDone=!!d.p?.done;
+ const evening=nm>=(mP+mE)/2+60;
+ const next=!mDone&&nm<mP?'mattino':!pDone&&nm>=mP-60&&!evening?'pausa':!eDone&&evening?'sera':!mDone&&!evening?'mattino':null;
+ const les=d.p?.id?L.find(l=>l.id===d.p.id):nextLesson();
  const hour=now.getHours(),saluto=hour<4||hour>=18?'Buonasera':hour<13?'Buongiorno':'Buon pomeriggio';
  const q=qOf(k);
  const ticks=[];for(let h=6;h<=24;h+=1)ticks.push(`<div class="tick ${h%3===0?'h':''}" style="left:${pos(h*60)}%">${h%3===0?`<span>${pad(h%24)}</span>`:''}</div>`);
@@ -244,13 +250,15 @@ function oggi(){
  <div class="scale" aria-hidden="true">
   ${ticks.join('')}
   <div class="win ${mDone?'done':''}" style="left:${pos(mM)}%;width:${pos(mM+60)-pos(mM)}%"><span>Mattino<small>${mDone?'fatto':S.morning}</small></span></div>
+  <div class="win ${pDone?'done':''}" style="left:${pos(mP)}%;width:${pos(mP+30)-pos(mP)}%"><span>Pausa<small>${pDone?'fatta':S.pause}</small></span></div>
   <div class="win r ${eDone?'done':''}" style="left:${Math.min(pos(mE),100-(pos(mE+60)-pos(mE)))}%;width:${pos(mE+60)-pos(mE)}%"><span>Sera<small>${eDone?'fatta':S.evening}</small></span></div>
   <div class="ptr" style="left:${pos(nm)}%"></div>
  </div>
  <div class="scale-labels"></div>
  <div class="rit">
-  <button id="bm" class="${next==='mattino'?'on':''}"><span class="mute sm">${S.morning}</span><span class="t">Mattino</span><span class="mute sm">${mDone?'Fatto':'Check-in, pensiero, premeditazione, intenzione'}</span><span class="go">${mDone?'Rivedi':'Inizia'} →</span></button>
-  <button id="be" class="${next==='sera'?'on':''}"><span class="mute sm">${S.evening}</span><span class="t">Sera</span><span class="mute sm">${eDone?'Fatto':'Esame, missione, tre cose, domani'}</span><span class="go">${eDone?'Rivedi':'Inizia'} →</span></button>
+  <button id="bm" class="${next==='mattino'?'on':''}"><span class="mute sm">${S.morning} · 7 min</span><span class="t">Mattino</span><span class="mute sm">${mDone?'Fatto':'Pensiero e intenzione'}</span><span class="go">${mDone?'Rivedi':'Inizia'} →</span></button>
+  <button id="bp" class="${next==='pausa'?'on':''}"><span class="mute sm">${S.pause} · 10 min</span><span class="t">Pausa</span><span class="mute sm">${pDone?'Fatta':esc(les.t)}</span><span class="go">${pDone?'Rivedi':'Inizia'} →</span></button>
+  <button id="be" class="${next==='sera'?'on':''}"><span class="mute sm">${S.evening} · 8 min</span><span class="t">Sera</span><span class="mute sm">${eDone?'Fatto':'Esame e domani'}</span><span class="go">${eDone?'Rivedi':'Inizia'} →</span></button>
  </div>
  <section style="margin-top:28px">
   <p class="stepk">Pensiero del giorno</p>
@@ -258,8 +266,9 @@ function oggi(){
   <p class="ask">${esc(q[3])}</p>
  </section>
  ${d.m?.mission||prios.length?`<section class="panel" style="margin-top:22px"><p class="stepk">Oggi</p>${d.m?.mission?`<h3>${esc(d.m.mission)}</h3>`:''}<div id="pl"></div></section>`:''}
- <div class="figs"><div><b>${streak()}</b><span>giorni di fila</span></div><div><b>${count('m')}</b><span>mattine</span></div><div><b>${count('e')}</b><span>sere</span></div></div>`;
+ <div class="figs"><div><b>${streak()}</b><span>giorni di fila</span></div><div><b>${Object.values(S.lessons).filter(x=>x.done).length}/${L.length}</b><span>lezioni</span></div><div><b>${count('e')}</b><span>sere</span></div></div>`;
  document.getElementById('bm').onclick=()=>go('mattino',mDone?MORNING.length:0);
+ document.getElementById('bp').onclick=()=>go('pausa',pDone?PAUSE.length:0);
  document.getElementById('be').onclick=()=>go('sera',eDone?EVENING.length-1:0);
  const pl=document.getElementById('pl');
  if(pl)pl.innerHTML=(d.m.prios||[]).map((p,i)=>p&&p.t?`<label class="check ${p.done?'done':''}" style="margin:0;color:inherit;font-size:16px"><input type="checkbox" data-i="${i}" ${p.done?'checked':''}><span>${esc(p.t)}</span></label>`:'').join('');
@@ -310,6 +319,32 @@ function mattino(){
  footer(step?()=>go('mattino',step-1):null,()=>{if(step===MORNING.length-1){d.m.done=new Date().toISOString();save()}go('mattino',step+1)},step===MORNING.length-1?'Inizia la giornata':'Avanti',step===MORNING.length-1);
 }
 
+function pausa(){
+ const k=dayKey(),d=day(k);
+ if(!d.p||!d.p.id){d.p={id:nextLesson().id};save()}
+ const l=L.find(x=>x.id===d.p.id)||L[0];
+ if(step>=PAUSE.length){
+  const prompt=`Dialogo socratico su «${l.t}». La mia spiegazione: ${(d.p.feyn||'non ancora scritta').trim().replace(/[.\s]+$/,'')}. Fammi domande, una alla volta, finché la mia comprensione diventa più chiara.`;
+  app.innerHTML=`<p class="stepk">Pausa · fatta</p><h1>${esc(l.t)}</h1>
+  <div class="panel stack"><div><p class="by">La tua spiegazione</p><p>${esc(d.p.feyn||'—')}</p></div><div><p class="by">Esercizio di oggi</p><p>${esc(l.ex)}</p></div></div>
+  <h3 style="margin-top:24px">Vuoi andare più a fondo?</h3><p class="mute">Copia questa richiesta e incollala in Claude: partirà un dialogo socratico sulla lezione.</p>
+  <div class="panel sm" style="margin-bottom:10px">${esc(prompt)}</div><button class="btn ghost" id="cp">Copia la richiesta</button>`;
+  document.getElementById('cp').onclick=async()=>{try{await navigator.clipboard.writeText(prompt);toast('Copiata')}catch(e){toast('Tieni premuto il testo per copiarlo')}};
+  return footer(()=>go('pausa',PAUSE.length-1),()=>go('oggi'),'Torna a oggi',true);
+ }
+ const body=[
+  ()=>`<p class="by">${esc(l.tr)}</p><h2>${esc(l.t)}</h2><p class="mute">Prima di leggere, pensa con la tua testa. È la maieutica: la risposta parte da te.</p>
+   <p class="ask" style="font-size:20px;font-weight:400;line-height:1.35">${esc(l.q)}</p>
+   <label>La tua risposta</label>${T('p.a','Anche solo due righe')}`,
+  ()=>`<p class="by">${esc(l.tr)}</p><h2>${esc(l.t)}</h2>${l.b.map(x=>`<p style="font-size:17px;line-height:1.65">${esc(x)}</p>`).join('')}<p class="by" style="margin-top:14px">Fonte: ${esc(l.src)}</p>
+   ${d.p.a?`<div class="panel sm" style="margin-top:14px"><p class="by">Prima avevi risposto</p><p style="margin:0">${esc(d.p.a)}</p></div>`:''}`,
+  ()=>`<h2>Portalo nella tua giornata.</h2><p class="ask" style="font-weight:400;font-size:18px">${esc(l.ex)}</p><label>Appunti per l’esercizio (facoltativi)</label>${T('p.ex','')}`,
+  ()=>`<h2>Spiegalo tu.</h2><p class="mute">In due o tre frasi, come lo spiegheresti a un collaboratore che non ne ha mai sentito parlare? Dove ti blocchi, c’è qualcosa da capire meglio.</p>${T('p.feyn','Con parole tue')}`
+ ];
+ app.innerHTML=steps(PAUSE,step)+body[step]();
+ footer(step?()=>go('pausa',step-1):null,()=>{if(step===PAUSE.length-1){d.p.done=new Date().toISOString();S.lessons[l.id]={done:k};save()}go('pausa',step+1)},step===PAUSE.length-1?'Concludi la pausa':'Avanti',step===PAUSE.length-1);
+}
+
 function sera(){
  const k=dayKey(),d=day(k);d.e=d.e||{};const m=d.m||{};
  const body=[
@@ -343,7 +378,7 @@ function sera(){
 
 /* ---------- diario ---------- */
 function diario(){
- const keys=Object.keys(S.days).filter(k=>S.days[k].m?.done||S.days[k].e?.done).sort().reverse();
+ const keys=Object.keys(S.days).filter(k=>S.days[k].m?.done||S.days[k].e?.done||S.days[k].p?.done).sort().reverse();
  const last=[];for(let i=-13;i<=0;i++)last.push(dayKey(i));
  const C={s:'#0d0d0e',e:'#ff4f00',u:'#8a8d94'};
  app.innerHTML=`<h1>Diario</h1>
@@ -352,28 +387,28 @@ function diario(){
  <div class="bars">${last.map(k=>{const m=S.days[k]?.m||{};return `<span class="mute">${fmt(k).split(' ').slice(0,2).join(' ')}</span><div class="b">${m.done?`<i style="width:${Math.min(100,(m.sleep||0)/9*100)}%;background:var(--ink)"></i><i style="width:${(m.energy||0)*20}%;background:var(--acc)"></i><i style="width:${(m.mood||0)*20}%;background:#8a8d94"></i>`:'<i style="width:100%;background:var(--shade)"></i>'}</div>`}).join('')}</div>
  <h2 style="margin-top:30px">Giornate</h2>
  ${keys.length?keys.map(k=>{const d=S.days[k],m=d.m||{},e=d.e||{};const row=(t,v)=>v?`<dt>${t}</dt><dd>${esc(v)}</dd>`:'';
-  return `<details><summary><span>${fmt(k)}</span><span class="mute sm">${m.done?'mattino':''}${m.done&&e.done?' · ':''}${e.done?'sera':''}</span></summary><dl>
+  return `<details><summary><span>${fmt(k)}</span><span class="mute sm">${[m.done&&'mattino',d.p?.done&&'pausa',e.done&&'sera'].filter(Boolean).join(' · ')}</span></summary><dl>
   ${row('Domanda',m.q)}${row('Risposta della sera',e.answer)}${row('Missione',m.mission?m.mission+(e.mission?` — ${({si:'fatta',parte:'in parte',no:'non fatta'})[e.mission]}`:''):'')}
   ${row('Momento difficile',m.hard)}${row('Come volevo essere',m.how)}${row('Difetto curato',e.s1)}${row('Abitudine contrastata',e.s2)}${row('Migliore in',e.s3)}
-  ${row('Tre cose andate bene',(e.good||[]).filter(Boolean).join(' · '))}${row('Nota',e.note)}</dl></details>`}).join(''):`<p class="mute">Qui compariranno le tue giornate dopo il primo rituale.</p>`}`;
+  ${d.p?.done?row('Pausa: '+(L.find(l=>l.id===d.p.id)?.t||''),d.p.feyn):''}${row('Tre cose andate bene',(e.good||[]).filter(Boolean).join(' · '))}${row('Nota',e.note)}</dl></details>`}).join(''):`<p class="mute">Qui compariranno le tue giornate dopo il primo rituale.</p>`}`;
 }
 
 /* ---------- impostazioni ---------- */
 function impostazioni(){
  app.innerHTML=`<h1>Impostazioni</h1>
  <label for="nm">Nome</label><input type="text" id="nm" value="${esc(S.name)}">
- <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label for="tm">Mattino</label><input type="time" id="tm" value="${S.morning}"></div><div style="flex:1"><label for="te">Sera</label><input type="time" id="te" value="${S.evening}"></div></div>
+ <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label for="tm">Mattino</label><input type="time" id="tm" value="${S.morning}"></div><div style="flex:1"><label for="tp">Pausa</label><input type="time" id="tp" value="${S.pause}"></div><div style="flex:1"><label for="te">Sera</label><input type="time" id="te" value="${S.evening}"></div></div>
  <h2 style="margin-top:30px">Promemoria sull’iPhone</h2>
  <ol class="mute" style="padding-left:20px">
   <li>Aggiungi Limitless alla schermata Home: Condividi → Aggiungi alla schermata Home.</li>
   <li>Apri l’app Comandi → Automazione → Nuova automazione → Ora del giorno: ${S.morning}, ogni giorno, Esegui immediatamente.</li>
-  <li>Azione: Apri URL, con l’indirizzo di questa pagina. Ripeti per le ${S.evening}.</li>
+  <li>Azione: Apri URL, con l’indirizzo di questa pagina. Ripeti per la pausa delle ${S.pause} e per la sera delle ${S.evening}.</li>
  </ol>
  <h2 style="margin-top:30px">I tuoi dati</h2>
  <p class="mute">Sono salvati solo in questo browser. Fai una copia ogni tanto.</p>
  <div class="row"><button class="btn ghost" id="cp">Copia i dati</button><button class="btn ghost" id="dl">Scarica i dati</button><button class="btn ghost" id="rs" style="color:var(--acc)">Cancella tutto</button></div>`;
  const bind=(id,f)=>document.getElementById(id).onchange=e=>{S[f]=e.target.value.trim()||S[f];save();toast('Salvato')};
- bind('nm','name');bind('tm','morning');bind('te','evening');
+ bind('nm','name');bind('tm','morning');bind('tp','pause');bind('te','evening');
  document.getElementById('cp').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));toast('Copiati')}catch(e){toast('Copia non riuscita')}};
  document.getElementById('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='limitless-'+dayKey()+'.json';a.click()};
  let armed=false;document.getElementById('rs').onclick=e=>{if(!armed){armed=true;e.target.textContent='Tocca ancora per confermare';return}try{localStorage.removeItem(KEY)}catch(_){}S=def();go('oggi')};
