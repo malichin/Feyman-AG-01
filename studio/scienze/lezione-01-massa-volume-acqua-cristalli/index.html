@@ -228,6 +228,8 @@ html.noscroll,html.noscroll body{overflow:hidden}
 .sim.full .fbub::before{display:none}
 .sim.full .ctr{gap:6px}
 }
+.vtip{margin:8px 0 0;font-size:15px;background:var(--card);border-radius:12px;padding:8px 12px;max-width:68ch}
+.fcap[hidden],.vtip[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -1098,7 +1100,9 @@ const burst = (fx, x, y, c) => { if (RM || !fx) return; for (let k = 0; k < 10; 
 /* film con voce, personaggio, zoom e domande */
 const TTS = 'speechSynthesis' in window;
 let VOICE_ON = TTS;
-const itVoice = () => { const vs = TTS ? speechSynthesis.getVoices().filter(v => /^it/i.test(v.lang)) : []; const sc = v => (/natural|neural|online|premium|enhanced|siri/i.test(v.name) ? 4 : 0) + (/google/i.test(v.name) ? 3 : 0) + (/elsa|isabella|federica|alice|paola|emma/i.test(v.name) ? 1 : 0); return vs.sort((a, b) => sc(b) - sc(a))[0] || null; };
+const vScore = v => { const n = v.name + ' ' + (v.voiceURI || ''); return (/premium/i.test(n) ? 8 : 0) + (/enhanced|avanzat|natural|neural|online/i.test(n) ? 5 : 0) + (/google/i.test(n) ? 3 : 0) + (/federica|alice|elsa|isabella|paola|emma/i.test(n) ? 1 : 0); };
+const itVoice = () => { const vs = TTS ? speechSynthesis.getVoices().filter(v => /^it/i.test(v.lang)) : []; return vs.sort((a, b) => vScore(b) - vScore(a))[0] || null; };
+const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 if (TTS) { speechSynthesis.getVoices(); window.addEventListener('hashchange', () => speechSynthesis.cancel()); }
 const tap = (box, sel) => { const b = box.querySelector(sel); if (b) b.click(); };
 const GOCCIA = `<svg class="goc" viewBox="0 0 80 96" aria-hidden="true"><g class="gb"><path d="M40 4C28 26 10 42 10 62a30 30 0 0 0 60 0C70 42 52 26 40 4z" fill="#3fa7ee" stroke="#14213d" stroke-width="3"/><ellipse cx="27" cy="50" rx="6" ry="10" fill="#fff" opacity=".45"/>
@@ -1163,8 +1167,9 @@ function film(box, key) {
   const steps = FILM[key]; if (!steps) return;
   const VB = SIMS[key].vb;
   const bar = document.createElement('div'); bar.className = 'film';
-  bar.innerHTML = `<div class="row"><button type="button" class="btn pri fplay">▶ Guarda e ascolta (1 minuto)</button>${TTS ? `<button type="button" class="st fvoice" aria-pressed="${VOICE_ON}">🗣 Voce</button>` : ''}<button type="button" class="st fsnd" aria-pressed="${SOUND_ON}">🔔 Suoni</button><button type="button" class="st fbig" aria-pressed="false">⛶ Grande</button></div><p class="rot">🔄 Gira il telefono in orizzontale per vederlo più grande</p>`;
+  bar.innerHTML = `<div class="row"><button type="button" class="btn pri fplay">▶ Guarda e ascolta (1 minuto)</button>${TTS ? `<button type="button" class="st fvoice" aria-pressed="${VOICE_ON}">🗣 Voce</button>` : ''}<button type="button" class="st fsnd" aria-pressed="${SOUND_ON}">🔔 Suoni</button><button type="button" class="st fbig" aria-pressed="false">⛶ Grande</button></div><p class="rot">🔄 Gira il telefono in orizzontale per vederlo più grande</p><p class="vtip" hidden>💡 Per una voce più naturale su iPhone: Impostazioni → Accessibilità → Contenuto letto ad alta voce → Voci → Italiano → scarica <b>Federica (Premium)</b> o <b>Alice (Avanzata)</b>. Poi ricarica la pagina.</p>`;
   box.prepend(bar);
+  const tip = () => { const v = itVoice(); bar.querySelector('.vtip').hidden = !(TTS && IOS && !(v && vScore(v) >= 5)); }; tip(); if (TTS) speechSynthesis.addEventListener('voiceschanged', tip);
   const cap = document.createElement('div'); cap.className = 'fcap'; cap.hidden = true;
   cap.innerHTML = `${GOCCIA}<div class="fbub"><p class="ftx" aria-live="polite"></p><div class="fq"></div><b class="fsc"></b></div>`;
   box.querySelector('.cam').after(cap);
