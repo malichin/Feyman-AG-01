@@ -189,7 +189,8 @@ p{margin:0 0 12px;max-width:68ch}
 .fbub::before{content:"";position:absolute;left:-10px;top:22px;border:10px solid transparent;border-right-color:#14213d;border-left:0}
 .ftx{margin:0;font:700 19px/1.4 "Baloo 2",sans-serif}
 .fq{display:grid;gap:8px;margin-top:8px}.fq:empty{display:none}
-.fq .opt{margin:0;font-size:17px}
+.fq .opt{margin:0;font-size:17px}.fq .opt.sel{outline:3px solid var(--gold)}
+.cnt{height:8px;background:#ffffff33;border-radius:9px;overflow:hidden}.cnt i{display:block;height:100%;width:100%;background:var(--gold);transform-origin:left}.cnt i.go{animation:cnt linear both}@keyframes cnt{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 .fsc{display:block;color:var(--gold);font:800 16px "Baloo 2",sans-serif;margin-top:4px}.fsc:empty{display:none}
 @media (prefers-reduced-motion:reduce){.simsvg,.stk,.goc *{transition:none!important;animation:none!important}}
 .simsvg .tl{fill:#14213d;font-family:"Baloo 2",sans-serif;font-weight:700;paint-order:stroke;stroke:#f4f8ff;stroke-width:4px}
@@ -1075,7 +1076,7 @@ const burst = (fx, x, y, c) => { if (RM || !fx) return; for (let k = 0; k < 10; 
 /* film con voce, personaggio, zoom e domande */
 const TTS = 'speechSynthesis' in window;
 let VOICE_ON = TTS;
-const itVoice = () => { const vs = TTS ? speechSynthesis.getVoices().filter(v => /^it/i.test(v.lang)) : []; return vs.find(v => v.localService) || vs[0] || null; };
+const itVoice = () => { const vs = TTS ? speechSynthesis.getVoices().filter(v => /^it/i.test(v.lang)) : []; const sc = v => (/natural|neural|online|premium|enhanced|siri/i.test(v.name) ? 4 : 0) + (/google/i.test(v.name) ? 3 : 0) + (/elsa|isabella|federica|alice|paola|emma/i.test(v.name) ? 1 : 0); return vs.sort((a, b) => sc(b) - sc(a))[0] || null; };
 if (TTS) { speechSynthesis.getVoices(); window.addEventListener('hashchange', () => speechSynthesis.cancel()); }
 const tap = (box, sel) => { const b = box.querySelector(sel); if (b) b.click(); };
 const GOCCIA = `<svg class="goc" viewBox="0 0 80 96" aria-hidden="true"><g class="gb"><path d="M40 4C28 26 10 42 10 62a30 30 0 0 0 60 0C70 42 52 26 40 4z" fill="#3fa7ee" stroke="#14213d" stroke-width="3"/><ellipse cx="27" cy="50" rx="6" ry="10" fill="#fff" opacity=".45"/>
@@ -1159,26 +1160,29 @@ function film(box, key) {
     goc.classList.add('talk'); const done0 = () => { goc.classList.remove('talk'); ok(); };
     const est = text.length * 62 + 900;
     if (!(TTS && VOICE_ON)) { sleep(est, my).then(done0, done0); return; }
-    const u = new SpeechSynthesisUtterance(text.replace(/0,3/g, 'zero virgola tre').replace(/152,3/g, 'centocinquantadue virgola tre').replace(/cm³/g, 'centimetri cubi')); u.lang = 'it-IT'; u.rate = 1; u.pitch = 1.15; const v = itVoice(); if (v) u.voice = v;
+    const u = new SpeechSynthesisUtterance(text.replace(/0,3/g, 'zero virgola tre').replace(/152,3/g, 'centocinquantadue virgola tre').replace(/cm³/g, 'centimetri cubi')); u.lang = 'it-IT'; u.rate = 0.98; u.pitch = 1; const v = itVoice(); if (v) u.voice = v;
     let done = false, spoke = false, minT = false; const fin0 = () => { if (!done && spoke && minT) { done = true; done0(); } }; const fin = () => { spoke = true; fin0(); };
     sleep(text.length * 50, my).then(() => { minT = true; fin0(); }, () => { minT = spoke = true; fin0(); });
     u.onend = fin; u.onerror = fin; speechSynthesis.speak(u);
     sleep(est * 1.8 + 2000, my).then(() => { spoke = minT = true; fin0(); }, () => { spoke = minT = true; fin0(); });
   });
   const ask = ([q, opts, ok, yes, no], my) => new Promise(async (res, rej) => {
-    tx.textContent = q; asked++;
-    const order = opts.map((o, i) => i).sort(() => Math.random() - 0.5);
-    fq.innerHTML = order.map(i => `<button type="button" class="opt" data-k="${i}">${opts[i]}</button>`).join('');
-    const sp = speak(q, my);
-    const k = await new Promise(r => { fq.onclick = e => { const b = e.target.closest('[data-k]'); if (b) r(+b.dataset.k); }; const chk = () => alive(my) ? setTimeout(chk, 200) : r(-1); chk(); });
-    if (k < 0) return rej('stop');
-    if (TTS) speechSynthesis.cancel(); await sp;
-    fq.querySelectorAll('.opt').forEach(b => { b.disabled = true; if (+b.dataset.k === ok) b.classList.add('ok'); else if (+b.dataset.k === k) b.classList.add('no'); });
-    if (k === ok) { score++; SFX('ok'); burst(fx, VB[0] + VB[2] / 2, VB[1] + 40, '#2f8a3e'); } else SFX('no');
-    sc.textContent = '⭐'.repeat(score) + ` ${score}/${asked}`;
-    tx.textContent = k === ok ? yes : no;
-    try { await speak(k === ok ? yes : no, my); await sleep(500, my); } catch (e) { return rej('stop'); }
-    fq.textContent = ''; res();
+    try {
+      tx.textContent = q;
+      const order = opts.map((o, i) => i).sort(() => Math.random() - 0.5);
+      fq.innerHTML = order.map(i => `<button type="button" class="opt" data-k="${i}">${opts[i]}</button>`).join('') + '<div class="cnt"><i></i></div>';
+      let k = -1; fq.onclick = e => { const b = e.target.closest('[data-k]'); if (b && k < 0) { k = +b.dataset.k; b.classList.add('sel'); SFX('tick'); } };
+      await speak(q, my);
+      const bar = fq.querySelector('.cnt i'); bar.style.animationDuration = '4s'; bar.classList.add('go');
+      for (let t = 0; t < 40 && k < 0; t++) await sleep(100, my);
+      bar.classList.remove('go'); bar.style.width = '0';
+      fq.querySelectorAll('.opt').forEach(b => { b.disabled = true; if (+b.dataset.k === ok) b.classList.add('ok'); else if (+b.dataset.k === k) b.classList.add('no'); });
+      if (k >= 0) { asked++; if (k === ok) { score++; SFX('ok'); burst(fx, VB[0] + VB[2] / 2, VB[1] + 40, '#2f8a3e'); } else SFX('no'); sc.textContent = '⭐'.repeat(score) + ` ${score}/${asked}`; }
+      else SFX('ding');
+      const say = k < 0 ? 'Ecco la risposta: ' + opts[ok].toLowerCase() + '. ' + yes.replace(/^(Esatto|Giusto|Bravo|Perfetto)!\s*/, '') : k === ok ? yes : no;
+      tx.textContent = say; await speak(say, my); await sleep(400, my);
+      fq.textContent = ''; res();
+    } catch (e) { rej('stop'); }
   });
   const ramp = (to, my) => new Promise((ok, no) => { const r = box.querySelector('.simrange'); const f = () => { if (!alive(my)) return no('stop'); let v = +r.value; if (v === to) return ok(); v += Math.sign(to - v) * Math.min(2, Math.abs(to - v)); r.value = v; r.dispatchEvent(new Event('input')); setTimeout(f, 60); }; f(); });
   const go = async () => {
@@ -1197,7 +1201,7 @@ function film(box, key) {
         await Promise.all([a, speak(s.t, my)]);
         await sleep(s.w || 350, my);
       }
-      if (alive(my)) { tok++; camTo([0, 0, 1]); confetti(); SFX('ding'); tx.textContent = `Finito! Hai indovinato ${score} ${score === 1 ? 'domanda' : 'domande'} su ${asked}. ${score === asked ? 'Fantastico!' : 'Riguardalo e prova di nuovo!'}`; play.textContent = '↺ Guarda di nuovo'; }
+      if (alive(my)) { tok++; camTo([0, 0, 1]); confetti(); SFX('ding'); tx.textContent = asked ? `Finito! Hai indovinato ${score} ${score === 1 ? 'domanda' : 'domande'} su ${asked}. ${score === asked ? 'Fantastico!' : 'Riguardalo e prova di nuovo!'}` : 'Finito! Adesso prova tu con l’animazione.'; play.textContent = '↺ Guarda di nuovo'; }
     } catch (e) { if (TTS && !box.isConnected) speechSynthesis.cancel(); }
   };
   play.addEventListener('click', () => { SFX('pop'); play.textContent.startsWith('⏹') ? stop() : go(); });
