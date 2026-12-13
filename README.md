@@ -33,3 +33,14 @@ calcolare il tuo fabbisogno calorico e adattare il programma.
 L'app fornisce linee guida scientifiche generali, non un consulto medico
 personalizzato. In caso di dolore persistente o peggiorativo, consulta un
 professionista sanitario.
+
+## Limitless (`limitless/`)
+
+Il rituale quotidiano, circa 25 minuti: mattino (check-in, pensiero filosofico
+con domanda, premeditazione, missione e tre priorità), pausa di 10 minuti a metà
+giornata (29 lezioni del percorso "Imparare a pensare": domanda maieutica,
+lettura, esercizio, spiegalo tu) e sera (le tre domande di Seneca, risposta alla
+domanda del mattino, missione, tre cose andate bene, svuota la testa per domani).
+Diario con sonno, energia e umore degli ultimi 14 giorni. Dati solo sul dispositivo.
+
+Sito: https://malichin.github.io/Feyman-AG-01/limitless/
