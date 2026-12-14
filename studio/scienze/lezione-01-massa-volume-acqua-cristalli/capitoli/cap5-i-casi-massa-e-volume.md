@@ -48,7 +48,19 @@ _(In più)_ Esempi di dilatazione: un palloncino lasciato al sole si gonfia; i b
 
 > **In parole semplici:** Col caldo le cose si dilatano: occupano più spazio, ma la materia è la stessa. Per sapere quanta materia c’è serve la massa.
 
-### 4. Riassumendo
+### 4. In più: esempi simili
+
+**⚠ Attenzione** Questi esempi **non vengono dalla scheda**: i casi 3, 4 e 5 non li abbiamo. Sono esperienze che si fanno spesso a scuola per capire la differenza tra massa e volume, utili per ripassare.
+
+**Stesso volume, massa diversa.** Prendo 1 litro d’acqua e 1 litro d’olio: occupano lo **stesso spazio**, ma sulla bilancia l’acqua ha circa **1000 g** e l’olio circa **920 g**. Lo stesso volume non vuol dire la stessa massa.
+
+**Stessa massa, volume diverso.** 1 kg di ferro e 1 kg di cotone hanno la **stessa massa**, ma il cotone occupa **molto più spazio**. La stessa massa non vuol dire lo stesso volume.
+
+**L’acqua che gela.** Se metto in freezer una bottiglia d’acqua, quando diventa ghiaccio la **massa resta uguale**, ma il **volume aumenta** di circa un decimo: per questo la bottiglia si gonfia (capitolo 3).
+
+> **In parole semplici:** Stesso volume può avere masse diverse; stessa massa può avere volumi diversi. Massa e volume sono due cose diverse.
+
+### 5. Riassumendo
 
 Nel riquadro della scheda:
 
@@ -109,9 +121,11 @@ Massa ≠ volume → Acqua + alcol ≈ 68 ml → Il volume non sempre si somma �
    _Aiuto:_ Circa 68 ml e non 70: il volume finale non è la somma dei volumi.
 3. E la massa, invece, si somma?  
    _Aiuto:_ Sì, sempre: 50 g + 20 g = 70 g.
-4. In una stanza calda, due bottiglie da 1 litro d’aria contengono 2 grammi d’aria?  
+4. (In più) 1 kg di ferro e 1 kg di cotone: che cosa hanno di uguale e che cosa di diverso?  
+   _Aiuto:_ La stessa massa (1 kg), ma il cotone occupa molto più volume.
+5. In una stanza calda, due bottiglie da 1 litro d’aria contengono 2 grammi d’aria?  
    _Aiuto:_ No: con il caldo l’aria si dilata, ogni litro contiene meno materia, quindi meno di 1 grammo.
-5. Che cos’è la dilatazione? Perché non posso usare il volume per sapere quanta materia c’è?  
+6. Che cos’è la dilatazione? Perché non posso usare il volume per sapere quanta materia c’è?  
    _Aiuto:_ È l’aumento di volume con il caldo. Il volume cambia con la temperatura, la materia no: per la quantità di materia serve la massa.
 
 ## Quiz
@@ -163,6 +177,22 @@ _La condensazione è da gas a liquido, la fusione da solido a liquido._
 - La temperatura
 
 _Il volume cambia con la temperatura, la massa no._
+
+**7. (In più) 1 litro d’acqua e 1 litro d’olio hanno…**
+
+- Lo stesso volume e la stessa massa
+- ✅ Lo stesso volume ma massa diversa
+- Massa uguale e volume diverso
+
+_Occupano lo stesso spazio, ma l’acqua ha circa 1000 g e l’olio circa 920 g._
+
+**8. (In più) Che cosa ha più volume: 1 kg di ferro o 1 kg di cotone?**
+
+- Il ferro
+- ✅ Il cotone
+- Sono uguali
+
+_La massa è la stessa, ma il cotone occupa molto più spazio._
 
 ## Metti in ordine
 
