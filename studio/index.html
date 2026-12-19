@@ -90,7 +90,18 @@ h2{scroll-margin-top:12px}
 <div class="soon"><b>Lezione 2</b> · arriverà qui la prossima lezione.</div>
 
 <h2 id="geografia"><span class="dot" aria-hidden="true" style="background:#e07b00"></span>Geografia</h2>
-<div class="soon"><b>Lezione 1</b> · in preparazione: arriverà presto.</div>
+<section class="lesson" aria-labelledby="gl1" style="border-top-color:#e07b00">
+<span class="n" style="color:#e07b00">Lezione 1 · verifica di geografia</span>
+<h3 id="gl1">La Svizzera</h3>
+<p>Punti cardinali, fattori di insediamento, i 26 cantoni sulla cartina e la Svizzera politica.</p>
+<div class="chaps" id="chaps-geo"></div>
+<div class="row">
+<a class="btn" href="geografia/lezione-01-svizzera/">Apri la lezione</a>
+<a class="btn sec" href="geografia/lezione-01-svizzera/#cartina">Cartina</a>
+<a class="btn sec" href="geografia/lezione-01-svizzera/#giochi">Giochi</a>
+<a class="btn sec" href="geografia/lezione-01-svizzera/#verifica">Verifica</a>
+</div>
+</section>
 
 <h2 id="matematica"><span class="dot" aria-hidden="true" style="background:#7a46b8"></span>Matematica</h2>
 <div class="soon"><b>Lezione 1</b> · in preparazione: arriverà presto.</div>
@@ -103,7 +114,8 @@ h2{scroll-margin-top:12px}
 <script>
 const LESSONS = [
   ['chaps', 'storia/lezione-01-mutamento-feudale/', 'feudale-v1', [['cap1', 1, 'La signoria di banno', '#d93a2f', 31, 8], ['cap2', 2, 'Il vassallaggio', '#2a5fd0', 31, 8], ['cap3', 3, 'I castelli e l’assedio', '#2f8a3e', 48, 10], ['cap4', 4, 'I cavalieri', '#7a46b8', 39, 8]]],
-  ['chaps-sci', 'scienze/lezione-01-massa-volume-acqua-cristalli/', 'scienze-l1-v1', [['cap1', 1, 'La massa', '#e07b00', 27, 8], ['cap2', 2, 'Il volume', '#2a5fd0', 19, 8], ['cap3', 3, 'L’acqua e i passaggi di stato', '#0f8f8f', 36, 10], ['cap4', 4, 'I cristalli', '#7a46b8', 25, 8]]]
+  ['chaps-sci', 'scienze/lezione-01-massa-volume-acqua-cristalli/', 'scienze-l1-v1', [['cap1', 1, 'La massa', '#e07b00', 27, 8], ['cap2', 2, 'Il volume', '#2a5fd0', 19, 8], ['cap3', 3, 'L’acqua e i passaggi di stato', '#0f8f8f', 39, 10], ['cap4', 4, 'I cristalli', '#7a46b8', 25, 8], ['cap5', 5, 'I casi: massa e volume', '#c2185b', 12, 8]]],
+  ['chaps-geo', 'geografia/lezione-01-svizzera/', 'geografia-l1-v1', [['cap1', 1, 'I punti cardinali', '#e07b00', 13, 7], ['cap2', 2, 'I fattori di insediamento', '#2f8a3e', 14, 8], ['cap3', 3, 'I cantoni', '#d93a2f', 13, 10], ['cap4', 4, 'La Svizzera politica', '#2a5fd0', 17, 11]]]
 ];
 for (const [boxId, L, key, CH] of LESSONS) {
   let S = {};

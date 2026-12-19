@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geografia · La Svizzera</title>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../icon.svg">
+<link rel="apple-touch-icon" href="../../icon-180.png">
+<meta name="theme-color" content="#e07b00">
+<meta name="claude:search" content="Quaderno di studio interattivo di Geografia per la scuola media: punti cardinali e sinonimi, fattori di insediamento delle località svizzere, i 26 cantoni con capitali e sigle su una cartina interattiva, la nascita della Svizzera moderna, federalismo e tre poteri. Riassunti, vocabolario, quiz, giochi e verifica con flash card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700&display=swap">
+<style>
+/* VOICE everyday learning for a 12-year-old: friendly, bright, very clear
+   IDEA an illustrated study notebook of the Middle Ages, one coloured chapter tab per chapter, games at the back
+   PICTURE each chapter opens with a drawn scene (invasions, lord and vassal, three castle stages, knight's career)
+   COLOUR sky and hills; heraldic red, royal blue, castle green, royal purple per chapter; gold accent
+   TYPE Baloo 2 for titles and game cards + Nunito for reading
+   LAYOUT top tabs; chapter = picture band, sub-tabs, one calm column of content; games as big tappable cards */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1530);--ink:light-dark(#14213d,#eef2ff);--mute:light-dark(#56627f,#a9b4d6);--card:light-dark(#eef3ff,#1a2550);--line:light-dark(#d5ddf0,#2c3a6e);--sky:light-dark(#bfe3ff,#1c2c57);--sun:light-dark(#ffd23f,#f3f0d6);--hill:light-dark(#8ad367,#2f5d3e);--hill2:light-dark(#62b649,#244b32);--blue:#2a5fd0;--gold:#f5b301;--red:#d93a2f;--ok:#1f9d55;--c:#2a5fd0}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab,.btn,.lb,.num,.bub,.chip,.word,.gcard,.tile{font-family:"Baloo 2",system-ui,sans-serif}
+header{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff}
+.hrow{display:flex;align-items:center;gap:12px;padding:8px max(16px,4vw) 0}
+.hrow b{font:800 21px/1.1 "Baloo 2",sans-serif}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;padding:8px max(16px,4vw) 0;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:0;background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:17px;padding:8px 14px 10px;border-radius:12px 12px 0 0;cursor:pointer;min-height:44px;text-decoration:none;display:flex;align-items:center}
+.tab[aria-current=page]{background:var(--bg);color:var(--ink)}
+main{max-width:1000px;margin:0 auto;padding:0 max(16px,4vw) 60px}
+.pic{position:relative;height:clamp(190px,30vw,300px);margin:0 calc(50% - 50vw);background:var(--sky);overflow:hidden}
+.pic svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lb{font-weight:700;font-size:22px;fill:var(--ink);stroke:var(--sky);stroke-width:6px;paint-order:stroke;stroke-linejoin:round;text-anchor:middle}
+.num{font-weight:800;font-size:24px;fill:#14213d;text-anchor:middle}
+.bub{font-weight:700;font-size:22px;fill:#14213d;text-anchor:middle}
+.sky{fill:var(--sky)}.sun{fill:var(--sun)}.h1{fill:var(--hill)}.h2{fill:var(--hill2)}
+h1{font-size:clamp(34px,5.5vw,50px);line-height:1.05;letter-spacing:-.02em;margin:22px 0 6px;text-wrap:balance}
+h2{font-size:clamp(25px,3.4vw,32px);line-height:1.15;margin:28px 0 8px;text-wrap:balance}
+h3{font-size:22px;line-height:1.2;margin:22px 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.lead{font-size:19px;color:var(--mute)}
+.k{font-weight:700;background:color-mix(in srgb,var(--gold) 35%,transparent);padding:0 4px;border-radius:4px}
+.simple{margin:12px 0 18px;padding:10px 14px;border-left:5px solid var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent);border-radius:0 12px 12px 0;max-width:68ch}
+.simple b:first-child{display:block;font:700 15px "Baloo 2",sans-serif;color:var(--mute)}
+.sec{border-top:2px solid var(--line);padding-top:4px;margin-top:26px}
+.sec ol,.sec ul{padding-left:1.3em;max-width:66ch}
+.sec li{margin-bottom:6px}
+.subtabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px;position:sticky;top:100px;z-index:3;background:var(--bg);padding:8px 0}
+.st{border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 17px "Baloo 2",sans-serif;border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
+.st[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.btn{min-height:46px;padding:0 20px;border-radius:999px;border:0;font-weight:700;font-size:17px;background:var(--card);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--gold);color:#14213d}
+.btn:focus-visible,.st:focus-visible,.tab:focus-visible,.vc:focus-visible,.opt:focus-visible,.tile:focus-visible,.gcard:focus-visible,.key:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px 6px;align-items:center;margin:8px 0 14px}
+.chip{background:var(--gold);color:#14213d;font-weight:700;font-size:17px;padding:6px 12px;border-radius:10px;white-space:nowrap}
+.arr{font-weight:800}
+.frasi{background:var(--card);border-radius:18px;padding:16px 18px 6px 40px;margin:10px 0;max-width:70ch}
+.frasi li{font:700 19px/1.4 "Baloo 2",sans-serif;margin-bottom:10px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:10px}
+.vc{min-height:96px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink);text-align:left;padding:10px 14px;cursor:pointer;font:inherit;display:flex;flex-direction:column;gap:4px;justify-content:center}
+.vc .word{font-size:20px;font-weight:700;line-height:1.15}
+.vc .mean{display:none;font-size:15px;line-height:1.35}
+.vc .hint{font-size:13px;color:var(--mute)}
+.vc.open{background:var(--bg);border-color:var(--gold)}
+.vc.open .mean{display:block}
+.vc.open .hint{display:none}
+.bar{height:12px;background:var(--card);border-radius:99px;overflow:hidden;margin:6px 0 4px;max-width:360px}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.fq{background:var(--card);border-radius:18px;padding:14px 16px;margin-bottom:12px;max-width:760px}
+.fq p{margin:0 0 8px;font:700 19px/1.3 "Baloo 2",sans-serif}
+.fq .help{display:none;margin:8px 0 0;font-size:16px;background:var(--bg);border-radius:12px;padding:10px 12px}
+.fq.show .help{display:block}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fq .btn{min-height:44px;font-size:16px;background:var(--bg)}
+.fq.done{outline:3px solid var(--ok)}
+.fq.done .ok{background:var(--ok);color:#fff}
+.qcard{background:var(--card);border-radius:20px;padding:clamp(16px,3vw,26px);max-width:700px}
+.qn{font:700 15px Nunito,sans-serif;color:var(--mute)}
+.qq{font:700 clamp(21px,2.8vw,26px)/1.2 "Baloo 2",sans-serif;margin:4px 0 14px}
+.opt{display:block;width:100%;text-align:left;min-height:52px;padding:10px 16px;margin-bottom:8px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:600 17px Nunito,sans-serif;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--bg))}
+.opt.no{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,var(--bg))}
+.fb{min-height:1.5em;font-weight:700;margin:6px 0 10px}
+.home{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:16px}
+.ccard{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--card);border-radius:20px;overflow:hidden;border-top:10px solid var(--c);padding:16px 18px 18px}
+.ccard .n{font:800 15px "Baloo 2",sans-serif;color:var(--c)}
+.ccard h3{margin:0;font-size:24px}
+.ccard p{margin:0;font-size:16px;color:var(--mute)}
+.ccard .bar{max-width:none}
+.ccard small{font-size:14px;color:var(--mute)}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:14px 0}
+.gcard{border:0;border-radius:20px;padding:16px;text-align:left;cursor:pointer;background:var(--card);color:var(--ink);font-size:22px;font-weight:700;line-height:1.15;min-height:110px;display:flex;flex-direction:column;justify-content:space-between;border-bottom:6px solid var(--gold)}
+.gcard span{font:600 15px/1.35 Nunito,sans-serif;color:var(--mute)}
+.gcard[aria-pressed=true]{outline:3px solid var(--gold)}
+.filt{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.stage{margin-top:12px}
+.match{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:10px;max-width:820px}
+.col{display:grid;gap:8px;align-content:start}
+.tile{border:2px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:10px 12px;min-height:54px;text-align:left;font-size:18px;font-weight:700;cursor:pointer;line-height:1.2}
+.tile.m{font:600 15px/1.35 Nunito,sans-serif}
+.tile.sel{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,var(--bg))}
+.tile.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--bg));cursor:default}
+.tile.no{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:760px}
+@media(max-width:560px){.mem{grid-template-columns:repeat(3,minmax(0,1fr))}.match{grid-template-columns:minmax(0,1fr)}}
+.mc{aspect-ratio:1/1.05;border:0;border-radius:14px;background:var(--c);color:#fff;cursor:pointer;padding:6px;display:grid;place-items:center;font:700 15px/1.2 "Baloo 2",sans-serif;text-align:center}
+.mc .f{display:none}
+.mc.up,.mc.done{background:var(--bg);color:var(--ink);border:2px solid var(--line)}
+.mc.up .f,.mc.done .f{display:block}
+.mc.up .b,.mc.done .b{display:none}
+.mc.done{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.mc .f.m{font:600 12.5px/1.25 Nunito,sans-serif}
+.mc .b{font-size:30px}
+.hang{max-width:760px}
+.defn{background:var(--card);border-radius:18px;padding:14px 16px;font:700 20px/1.35 "Baloo 2",sans-serif}
+.slots{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0;font:800 clamp(24px,5vw,34px) "Baloo 2",sans-serif}
+.slots span{min-width:1.1em;border-bottom:4px solid var(--ink);text-align:center;line-height:1.2}
+.slots span.sp{border:0;min-width:.6em}
+.keys{display:flex;flex-wrap:wrap;gap:6px}
+.key{width:44px;height:46px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 19px "Baloo 2",sans-serif;cursor:pointer}
+.key:disabled{opacity:.35;cursor:default}
+.key.hit{background:color-mix(in srgb,var(--ok) 25%,var(--bg));opacity:1}
+.lives{font:700 18px "Baloo 2",sans-serif;margin:8px 0}
+.lives i{display:inline-block;width:22px;height:26px;margin-right:4px;background:var(--red);clip-path:path("M2 2H20V12Q20 22 11 25Q2 22 2 12Z")}
+.lives i.off{background:var(--line)}
+.ord{display:grid;gap:8px;max-width:700px}
+.ans{counter-reset:o;display:grid;gap:8px;margin-bottom:14px;max-width:700px}
+.ans div{counter-increment:o;background:color-mix(in srgb,var(--ok) 14%,var(--bg));border:2px solid var(--ok);border-radius:14px;padding:10px 12px;font-weight:700}
+.ans div::before{content:counter(o)". ";color:var(--ok)}
+.score{font:700 18px "Baloo 2",sans-serif;margin:8px 0}
+.link{display:inline-flex;align-items:center;gap:8px;background:var(--c);color:#fff;text-decoration:none;font:700 18px "Baloo 2",sans-serif;padding:10px 18px;border-radius:999px;min-height:46px}
+.note{font-size:15px;color:var(--mute)}
+@media(max-width:600px){.subtabs{top:96px}body{font-size:17px}.ggrid{grid-template-columns:repeat(2,minmax(0,1fr))}.gcard{min-height:64px;font-size:18px;padding:12px}.gcard span{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.vt{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.fc{perspective:1200px;max-width:700px;margin:12px 0}
+.fci{display:grid;min-height:300px;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fci{transform:rotateY(180deg)}
+.fcs{grid-area:1/1;backface-visibility:hidden;border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:12px;background:var(--card);border-top:10px solid var(--k,var(--c));}
+.fcs.b{transform:rotateY(180deg)}
+.fcs .qn{font:700 15px "Baloo 2",sans-serif;color:var(--mute)}
+.fcs .q{font:700 clamp(20px,3vw,26px)/1.25 "Baloo 2",sans-serif}
+.fcs .a{font-size:18px;line-height:1.45}
+.fcs .pw{font:800 clamp(26px,5vw,38px)/1.15 "Baloo 2",sans-serif;color:var(--k)}
+.fc.pc .fci{min-height:260px}
+.fcs .pm{font-size:clamp(20px,3vw,24px);font-weight:600}
+.fcs .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.fcs .chips .chip{font-size:15px;white-space:normal}
+.tip{color:var(--mute);font-size:16px}
+.gwrap{margin:10px 0}.gsc{overflow:auto;border-radius:16px;background:var(--card);border:2px solid var(--line);-webkit-overflow-scrolling:touch}
+.gsvg{--cn:light-dark(#dfe7f5,#33406e);display:block;width:100%;height:auto;touch-action:manipulation}.gwrap.zoom .gsvg{width:230%;max-width:none}
+.gtools{margin-top:8px}.cty{fill:#fff;stroke:#14213d;stroke-width:4}
+.cn{stroke:#6f7b98;stroke-width:1.6;cursor:pointer;transition:fill .3s,opacity .3s}.cn.thin{stroke:#5b6478;stroke-width:1;stroke-opacity:.5;cursor:default}
+.cn:hover{opacity:.85}.cn.on{fill:#f5b301!important;stroke:#14213d;stroke-width:4}.cn.good{fill:#1f9d55!important;animation:pop .5s}.cn.bad{fill:#d93a2f!important}
+.lks path{fill:#5aa9e6;stroke:#3b86c4;stroke-width:1;pointer-events:none}
+.dot{cursor:pointer}.dot circle{fill:#d93a2f;stroke:#fff;stroke-width:3}.dot text{fill:#fff;font:800 13px "Baloo 2",sans-serif;text-anchor:middle;pointer-events:none}
+.dot.on circle{fill:#14213d;r:17px}.dot.cap circle{fill:#14213d;stroke-width:2;pointer-events:none}.dot.cap{pointer-events:none}
+.ginfo,.cinfo{background:var(--card);border-radius:14px;padding:12px 16px;margin:8px 0;font-size:17px;line-height:1.5;max-width:68ch;min-height:52px}
+.ginfo .row{margin-top:8px}.dubs{color:#b35f00}
+.lg{display:inline-flex;align-items:center;gap:6px;margin:2px 8px 2px 0;font-weight:700}.lg::before{content:"";width:18px;height:18px;border-radius:5px;background:var(--k);border:1px solid #0003}
+.glg{margin:6px 0}
+.cmp{max-width:380px;margin:8px auto}.cmp svg{width:100%;height:auto;display:block}
+.cring{fill:var(--card);stroke:#e07b00;stroke-width:6}.sunpath{fill:none;stroke:#f5b301;stroke-width:3;stroke-dasharray:6 8;opacity:.6}
+.cs{fill:#fff;stroke:#e07b00;stroke-width:2;cursor:pointer;transition:fill .25s}.cs.mid{fill:#fff7ea}.cs:hover{fill:#ffe7c2}.cs.on{fill:#f5b301}.cs.good{fill:#1f9d55}.cs.bad{fill:#d93a2f}
+.cl{font:800 30px "Baloo 2",sans-serif;text-anchor:middle;fill:#14213d;pointer-events:none}.cl.mid{font-size:20px;fill:#56627f}
+.needle{transition:transform .8s cubic-bezier(.3,1.6,.5,1)}.sun{fill:#ffd23f;stroke:#f59e0b;stroke-width:3;transition:cx 1.2s,cy 1.2s,opacity .5s}
+.pg{display:grid;grid-template-columns:minmax(74px,.8fr) repeat(3,minmax(0,1fr));gap:6px;margin:10px 0;max-width:820px}
+.ph{background:#14213d;color:#fff;border-radius:10px;padding:8px;font:800 15px "Baloo 2",sans-serif;text-align:center}.ph small{display:block;font:600 12px Nunito,sans-serif;opacity:.8}
+.pl{background:var(--card);border-radius:10px;padding:6px;font:800 13px/1.2 "Baloo 2",sans-serif;display:flex;align-items:center;overflow-wrap:anywhere;hyphens:auto}
+.pc{border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:8px;min-height:64px;font:600 14px/1.3 Nunito,sans-serif;color:var(--ink);cursor:pointer}
+.pc .a{display:none}.pc.open .a{display:block}.pc.open .q{display:none}.pc .q{font:800 26px "Baloo 2",sans-serif;color:var(--c)}.pc.open{background:color-mix(in srgb,var(--ok) 12%,var(--bg));border-color:var(--ok)}
+.gq .qq{font:700 20px "Baloo 2",sans-serif;margin:6px 0}.opt2.okb{background:var(--ok);color:#fff}.opt2.nob{background:var(--red);color:#fff}
+@keyframes pop{50%{opacity:.6}}
+
+.tb{border-collapse:collapse;margin:12px 0;font-size:16px;max-width:68ch;width:100%;background:var(--card);border-radius:12px;overflow:hidden}.tb th,.tb td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tb th{background:color-mix(in srgb,var(--c) 14%,var(--card))}
+.ohw{position:relative;max-width:900px;margin:10px 0;border-radius:14px;overflow:hidden;border:2px solid var(--line);background:#fff}
+.ohw img{display:block;width:100%;height:auto}
+.ohs{position:absolute;transform:translate(-50%,-50%);width:clamp(30px,6vw,46px);height:clamp(30px,6vw,46px);border-radius:50%;border:3px solid #fff;background:#2a5fd0;color:#fff;font:800 clamp(15px,2.6vw,22px) "Baloo 2",sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.3);padding:0}
+.ohs.ok{background:var(--ok);cursor:default}
+.ohs.no{animation:shake .35s;background:#d93a2f}
+.ohn{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.ohn .tile{min-height:46px}
+.ohl{margin:8px 0 0;padding-left:26px;font-size:17px;line-height:1.5;max-width:68ch}
+.maps{display:grid;gap:22px;margin-top:14px}
+.map{margin:0;background:var(--card);border-radius:20px;padding:12px;border-top:10px solid #8a4fd8}
+.map figcaption{font:800 20px "Baloo 2",sans-serif;margin:0 4px 8px}
+.mapb{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:12px;overflow:hidden}
+.mapb img{display:block;width:100%;height:auto}
+.mapov{position:fixed;inset:0;z-index:100;background:#fff;display:flex;flex-direction:column}
+.mapbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 10px;border-bottom:2px solid #e5e8f0}
+.mapbar b{flex:1;min-width:140px;font:800 17px "Baloo 2",sans-serif}
+.mapbar .btn{padding:8px 12px;min-height:44px}
+.mapsc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y pinch-zoom;display:flex;align-items:flex-start;justify-content:center}
+.mapsc img{display:block;max-width:100%;max-height:100%;object-fit:contain;margin:auto}
+.mapov.zoom .mapsc{display:block}
+.mapov.zoom .mapsc img{max-width:none;max-height:none;width:240%;margin:0}
+.btn.ok2{background:var(--ok);color:#fff}.btn.no2{background:var(--red);color:#fff}
+.vl details{background:var(--card);border-radius:14px;margin:8px 0;padding:10px 14px;border-left:8px solid var(--k)}
+.vl summary{font-weight:700;cursor:pointer;min-height:32px}
+.vl details p{margin:8px 0 0}
+.vl .ko{color:var(--red);font-weight:700}
+@media(prefers-reduced-motion:reduce){.fci{transition:none}}
+#giudica[hidden]{display:none}
+.tav{margin:18px 0 8px;max-width:900px;background:#cfeaff;border-radius:18px;overflow:hidden;border:2px solid var(--line)}
+.tav svg{display:block;width:100%;height:auto}
+.tav .sc{overflow-x:auto}
+.tav .hint{display:none;font-weight:400;color:var(--mute);font-size:14px}
+@media(max-width:700px){.tav svg{min-width:760px}.tav .hint{display:block}}
+.tav figcaption{background:var(--card);padding:10px 14px;font:700 16px "Baloo 2",sans-serif}
+.tl{font-family:"Baloo 2",system-ui,sans-serif;font-weight:700;fill:#14213d;stroke:#fff;stroke-width:5px;paint-order:stroke;stroke-linejoin:round}
+.hrow .back{color:#fff;text-decoration:none;font:700 16px "Baloo 2",sans-serif;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 12px;min-height:34px;display:inline-flex;align-items:center}
+.hrow .back:focus-visible{outline:3px solid var(--gold)}
+.sim{max-width:900px}.sim>p{margin:6px 0 10px}
+.cam{position:relative;overflow:hidden;border:2px solid var(--line);border-radius:16px;background:#f4f8ff;margin:8px 0}
+.simsvg{display:block;width:100%;height:auto;transform-origin:0 0;transition:transform .9s cubic-bezier(.4,0,.2,1)}
+.fla,.flb{transform-box:fill-box;transform-origin:50% 100%;transition:transform .3s}
+.ring{transform-box:fill-box;transform-origin:center;animation:ring 1.1s ease-out 3}
+@keyframes ring{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.5);opacity:0}}
+.twk{transform-box:fill-box;transform-origin:center;animation:twk 1.2s ease-in-out infinite both}
+@keyframes twk{0%,100%{scale:.2;opacity:0}50%{scale:1.2;opacity:1}}
+.stk{position:absolute;left:50%;top:10px;translate:-50% 0;background:var(--gold);color:#14213d;border:3px solid #14213d;border-radius:999px;padding:4px 18px;font:800 clamp(16px,3.4vw,26px) "Baloo 2",sans-serif;white-space:nowrap;animation:stk 3.8s cubic-bezier(.3,1.6,.5,1) both;pointer-events:none;box-shadow:0 4px 0 #14213d}
+@keyframes stk{0%{scale:0;rotate:-12deg}12%{scale:1;rotate:-3deg}85%{scale:1;opacity:1}100%{scale:.8;opacity:0}}
+.fcap{display:flex;gap:10px;align-items:flex-start;margin:-2px 0 10px}
+.goc{width:72px;flex:none;margin-top:4px}
+.goc .gb{animation:bob 2.2s ease-in-out infinite;transform-origin:50% 100%;transform-box:fill-box}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.goc .mouth{transform-box:fill-box;transform-origin:center;scale:1 .5}
+.goc.talk .mouth{animation:talk .22s ease-in-out infinite alternate}
+@keyframes talk{0%{scale:1 .4}100%{scale:1 1.6}}
+.goc .eyes{animation:blink 4s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,94%,100%{scale:1 1}97%{scale:1 .1}}
+.fbub{position:relative;flex:1;background:#14213d;color:#fff;border-radius:16px;padding:12px 16px}
+.fbub::before{content:"";position:absolute;left:-10px;top:22px;border:10px solid transparent;border-right-color:#14213d;border-left:0}
+.ftx{margin:0;font:700 19px/1.4 "Baloo 2",sans-serif}
+.fq{display:grid;gap:8px;margin-top:8px}.fq:empty{display:none}
+.fq .opt{margin:0;font-size:17px}.fq .opt.sel{outline:3px solid var(--gold)}
+.cnt{height:8px;background:#ffffff33;border-radius:9px;overflow:hidden}.cnt i{display:block;height:100%;width:100%;background:var(--gold);transform-origin:left}.cnt i.go{animation:cnt linear both}@keyframes cnt{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.fsc{display:block;color:var(--gold);font:800 16px "Baloo 2",sans-serif;margin-top:4px}.fsc:empty{display:none}
+@media (prefers-reduced-motion:reduce){.simsvg,.stk,.goc *{transition:none!important;animation:none!important}}
+.simsvg .tl{fill:#14213d;font-family:"Baloo 2",sans-serif;font-weight:700;paint-order:stroke;stroke:#f4f8ff;stroke-width:4px}
+.oo{gap:8px;flex-wrap:wrap}
+.ctr{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0}
+.cur{display:flex;align-items:center;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 6px 4px 14px;font:700 16px "Baloo 2",sans-serif}
+.cur button{width:44px;height:44px;border-radius:50%;border:0;background:var(--gold);color:#14213d;font:800 22px "Baloo 2",sans-serif;cursor:pointer}
+.cur button:focus-visible,.simrange:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.cur output{min-width:22px;text-align:center;font-size:19px}
+.simmsg{min-height:2.6em;font-size:18px;font-weight:700;background:var(--card);border-radius:14px;padding:10px 14px;border-left:6px solid var(--c)}
+.simmsg:empty{display:none}
+.simlab{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font:700 18px "Baloo 2",sans-serif}
+.simrange{flex:1;min-width:220px;height:44px;accent-color:#d93a2f}
+.film{margin:4px 0 12px}.film .row{gap:10px;flex-wrap:wrap}
+.dub{margin:12px 0;padding:10px 14px;border:2px dashed #e07b00;background:color-mix(in srgb,#e07b00 10%,transparent);border-radius:12px;max-width:68ch}.dub b:first-child{display:block;color:#b35f00}
+.sim.playing>.oo,.sim.playing>.ctr,.sim.playing>p.row,.sim.playing>.simlab{pointer-events:none;opacity:.55}
+html.noscroll,html.noscroll body{overflow:hidden}
+.sim.full{position:fixed;inset:0;z-index:1000;margin:0;max-width:none;background:var(--bg);display:flex;flex-direction:column;gap:6px;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));overflow:auto}
+.sim.full>p:not(.row):not(.simmsg){display:none}
+.sim.full .film{margin:0}.sim.full .simmsg{display:none}
+.sim.full .cam{flex:1 1 auto;min-height:140px;margin:0;display:flex;align-items:center;justify-content:center}
+.sim.full .simsvg{width:100%;height:100%;max-height:100%;transform:none!important}
+.sim.full .fcap{margin:0;flex:none}.sim.full .ftx{font-size:clamp(15px,2.2vw,20px)}
+.sim.full .fq{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.sim.full .ctr,.sim.full>p.row,.sim.full .oo,.sim.full .simlab{flex:none}
+@media (orientation:landscape) and (max-height:500px){.sim.full .goc{width:48px}.sim.full .ctr .cur{padding:2px 4px 2px 10px}.sim.full .cur button{width:36px;height:36px}}
+.rot{display:none;margin:6px 0 0;font:700 15px "Baloo 2",sans-serif;color:var(--c)}
+@media (orientation:portrait){.sim.full .rot{display:block}}
+@media (orientation:landscape){
+.sim.full{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,32%);grid-template-rows:auto;grid-auto-rows:min-content;column-gap:12px;align-content:start}
+.sim.full>.film{grid-column:1/-1}
+.sim.full>.cam{grid-column:1;grid-row:2/span 20;height:calc(100dvh - 76px);min-height:0}
+.sim.full>:not(.film):not(.cam){grid-column:2}
+.sim.full .fcap{flex-direction:column;align-items:stretch}.sim.full .goc{width:44px;margin:0}
+.sim.full .fbub::before{display:none}
+.sim.full .ctr{gap:6px}
+}
+.vtip{margin:8px 0 0;font-size:15px;background:var(--card);border-radius:12px;padding:8px 12px;max-width:68ch}
+.fcap[hidden],.vtip[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ab" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#2a5fd0"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#f5b301"/></marker>
+<marker id="ai" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#d93a2f"/></marker>
+
+<symbol id="bg" viewBox="0 0 640 360" overflow="visible">
+<rect class="sky" x="-1200" y="-800" width="3040" height="1960"/>
+<circle class="sun" cx="560" cy="62" r="30"/>
+<g fill="#fff" opacity=".75"><ellipse cx="120" cy="70" rx="40" ry="14"/><ellipse cx="146" cy="60" rx="26" ry="16"/><ellipse cx="400" cy="44" rx="30" ry="10"/></g>
+<path class="h1" d="M-1200 268H0Q160 222 320 262T640 250H1840V1160H-1200Z"/>
+<path class="h2" d="M-1200 300H0Q200 278 400 298T640 292H1840V1160H-1200Z"/>
+</symbol>
+</defs></svg>
+
+<header>
+<div class="hrow"><a class="back" href="../../">← Quaderno</a><b>Geografia · Lezione 1</b></div>
+<nav class="tabs" id="tabs" aria-label="Capitoli"></nav>
+</header>
+<main id="app"></main>
+
+<script>
+{
+const ANIM = '';
+const BG = '<use href="#bg" width="640" height="360"/><circle class="sky" cx="560" cy="62" r="33"/>';
+/* geografia: dati della cartina (swiss-maps, Interactive Things, licenza BSD, dati UST/swisstopo) */
+const MAP = {"W":1000,"H":645,"cant":[[1,"M544.5 77.4L546.9 77.5L551 75.9L552.8 75.9L557.1 74.3L557.8 74.1L559.5 73L557.8 71L553.8 72.1L553 70.8L552.1 69.4L551.3 67.9L553.7 65.8L554.4 64.8L554.2 64.3L555.8 63.5L557 62.6L559.3 62.3L562.3 59.3L564 59.5L563.5 58.8L564.3 56.7L564.1 56.1L565.3 55.9L569.1 57L569.2 58.6L570.1 58.3L573.3 59.1L574.5 61.6L575.9 61.4L576.3 63L575.3 63.8L574.5 67.1L573.2 67.8L571.1 69.3L570.7 69.6L569 70.8L572.7 82.1L574.7 80.6L575.6 79L576.5 75.2L581.1 68.4L581.7 65.2L583.4 63.4L582.1 57.7L584.3 50.1L585.7 52.8L583.6 53.6L586.4 54.8L588.9 51.3L585.9 47.2L585.5 47.5L584.7 46.6L584.1 44.8L587.9 42.5L588.2 37.5L589.7 37.2L596.6 39.4L598.2 39.7L597.7 42L599.8 45.8L602.1 51.1L608.4 53.6L611.6 53.5L615 54.6L626.3 46.1L627.2 46.1L632.2 55L627.5 64.4L615.5 60.1L615.3 69.4L618.3 69.3L626.2 71.8L628.9 76.3L635.1 76.3L637.9 78.6L633.2 82L635.6 88.5L641.5 89.3L642.8 89.6L645.9 90L647.5 98.2L645 108.7L647.2 110.7L647.7 110.9L650.1 118.7L655.4 121L652.9 120.7L651.5 122.2L651.4 127.1L649.5 130.4L650 130.7L657.8 135.3L658.2 138.9L664.4 146.5L667.3 157.1L665 161.1L661.2 161.8L658.6 169.1L659.1 169.9L656.5 175.9L645.4 178.4L642.1 180.9L640 181.5L638 179L636.5 179.8L632.9 179.2L628.7 180L625.7 182.9L628.3 188.8L625.2 188.2L607.8 194.4L600.5 200.7L602.9 206.1L603 207.1L597.1 208.4L596 204.9L588 204L586.1 195.6L583.4 194.4L577.9 189.4L577 190L570.2 188.3L560.3 191.6L558.5 191.9L556.3 192.6L548.9 187.9L542.7 184.6L541.8 181.3L541 180L539 173.5L536.8 167.6L536.2 166.5L541.9 165.4L545.1 163.1L545 162.9L546.6 158.4L547.8 158.2L550.6 152.2L545.9 154.9L541.5 154.1L542.3 151.4L540.2 146.7L539.8 142.7L540.5 141.9L538.8 140.6L538.6 139.3L537.9 133.2L530.4 130.4L535.3 129.2L536 122.1L533.2 120.8L535.2 120L535.8 115.3L531.2 109.9L532.8 105L530.7 105.2L530.2 95.8L535.8 89.8L536.9 91L537.2 90.8L539.3 88.4L542.6 84.4L542.7 78.4L544.5 77.4Z"],[2,"M261.4 289.1L258 291.7L257.1 290.9L256.2 286.6L261.4 289.1ZM353.7 156.1L351.4 158.9L344.1 165.7L339.7 167.1L336.1 170.2L328.9 175.1L326.6 176.2L322.5 178.7L323.5 181.6L321.5 182.3L305.8 189.8L306.7 193.1L314.8 200.6L315 207.8L317.4 208.1L321.1 207.6L325.7 201.5L328 201.6L329.8 200.2L335.5 198.2L339.9 204.6L336.4 209.8L330.9 209.4L327.7 211.3L324.7 214.3L326.8 218.3L325.1 219.9L320.1 221.6L316 219.2L312.6 220.3L314.9 228.9L321.4 228.6L322 228.2L326.2 227.4L328.4 235.7L333.5 234.3L332.3 224.9L335.4 223.6L339.1 222L341.8 220.2L347.4 211.8L345.7 208.7L345.9 208L349.4 207.2L353.8 205.6L357.3 206.8L359.8 212.3L360.5 211.1L363.9 210.6L367 210.1L367.7 210.5L372.7 211.8L374.3 211.1L374.5 207.5L378.8 205.6L379 204.4L378.5 200.4L379.2 198.3L373.3 194.8L373.6 192.2L373.5 191.9L371.7 188.4L367.5 186L366.3 184.6L362.2 181L362.2 179.1L361.6 175L359.4 172.2L358.5 170.9L364.4 169.6L365.7 169.4L373.5 169L374.2 168.8L379.7 166.8L381.5 165.2L393.3 176.2L397.3 176.8L399.1 174L403.5 177.3L412.3 174.4L413 178.2L415.3 184.4L415 187.8L419.2 195.1L419.9 195.8L424.5 203L423.6 206.4L424.7 212.4L425.8 218.4L422.9 219.6L424.5 230.7L424.2 234.3L421.8 244.6L429.2 257.7L437.8 258L440.2 257.7L440.3 265.6L432.1 280.6L422.9 283.6L425.1 289.4L419.7 296.5L422.2 308.7L440 323.9L440.4 325.6L440.7 326.5L447.4 331.9L457.7 327L461.1 328L461.6 327.7L465.9 327.5L470.5 327.8L473.3 332.3L477.6 333.4L482.9 338.2L487.6 334.8L503.3 333.6L513.1 338.9L520.2 333.5L531.9 327.7L537.7 333L549.5 335.2L547.2 338.8L550.5 352.5L550.2 359.6L538.6 358.3L541 371.1L532.7 377.4L530.9 393.5L524.8 400.6L507.5 410.7L491.4 413.5L489.1 410.1L478.4 408.2L475.8 405.2L457.5 400.1L450.2 401.4L442.6 407.6L443.7 416L436 420.8L423.7 427.1L416.4 427.3L399.8 439.5L394.5 443.2L392.8 444.6L386 447.1L368.6 437.8L361.6 448.6L359.2 446.8L352.9 447.9L347.2 452.1L353 455.8L346.7 460.5L338 461.7L332.6 459.9L327.2 456.7L315 463.4L309.9 467.3L300.3 470.3L299.2 460.3L288.6 465.7L286.6 474.6L279.7 475L276.7 459.1L273.6 459L277.1 447.1L273.8 439.3L279.9 438.8L280.4 427.4L282.9 424.1L285.6 414.5L283.1 402.9L288 399.8L292.9 393L296.6 394.8L301.5 390.8L299.8 376.3L301.8 370.4L309.8 373.9L313.6 370.2L313.6 364L313.8 358.3L306.8 356.3L307.7 352L298.6 350.4L295.9 334.9L297.6 327.4L301.3 315.8L303.2 314.6L301.9 310.8L297.4 307.1L302.1 304.3L305.3 308L309.9 303.6L308.7 296.2L307.8 295.3L292.7 295.1L287.4 292.3L281.6 290.5L278.8 292.5L273.9 292.1L276.1 284.8L277.4 283L275.7 279.4L276.6 276L276.4 272.3L273.9 271.3L279.9 267.8L281.4 265.7L280.1 261.6L278.7 257.5L272.1 260.5L270.3 261.5L268.5 262.4L266.3 263.6L264.7 264L263.2 264.5L261.3 264.9L242.4 267L239.7 266.1L236.6 257.8L238.4 253.1L238.3 252L239.1 248.5L242.8 245.7L247.9 243.2L250.4 240.7L248.6 238.1L247.9 235.2L250.1 233.4L249.4 231.3L236.1 223.6L239.8 219.7L239.3 219L227.5 222.1L217.6 224.4L201.7 232.3L205.9 219.9L206.5 217.5L200.5 206.4L202.9 203.8L205.4 211.3L212.5 207.1L217.7 201.8L219 200.1L220.4 199.4L227.6 203.1L229.9 198.9L234.5 197.1L236.6 196.1L238.6 192.3L240.7 188.4L241.4 186.6L243.5 182.4L243.7 182L248.4 180.1L252.1 183.5L264 180.5L263.7 173.2L268 171.4L268.4 168.7L266.9 165.5L269.3 165.2L277.2 166.9L292.5 168.3L298.5 167.1L305.1 161.5L307.5 161.6L307.8 161.6L314.1 158.5L323.6 161.1L327.7 160.6L328.2 160.5L335.2 161.1L338.7 162.6L353.7 156.1ZM278.6 282.9L279 283.9L282.5 282.3L282.6 281.2L278.6 282.9ZM384.8 207.9L383.2 206.9L382.3 206.1L380.3 207.3L384.8 207.9ZM353.7 156.1L347 156L351.8 150.2L352.4 148.8L356.8 154L353.7 156.1Z"],[3,"M415 187.8L415.3 184.4L427.6 181.7L433.7 183.3L442.3 178L439.9 171.4L450.3 169.8L451.8 172.6L453.8 175.5L454.5 177.3L454.1 181.2L464.6 180.4L463.2 177.6L470.2 175.2L474.7 181.1L478.3 182.1L479.3 181.5L482.2 180.2L490.4 180.8L485.1 182.7L489.5 188.4L495.4 185.8L496.5 180.1L499.2 178.5L500.9 172L504.1 172.2L507.6 167.4L516.2 172.3L516.5 177.6L518 179.2L520 182.7L520.8 187.9L522.7 192L523.4 194.7L525.3 200.4L529.5 209.3L529.5 210.4L530.4 212.8L533.2 213.7L539.8 215.4L541.4 214.5L542.1 219.7L543.1 220.3L549.3 217.9L553.5 221.5L556.4 219.1L559.1 227.5L555.8 225.5L549.6 223L543.3 226.9L536.3 236.9L536.4 237.8L539.4 240.1L545.4 238.7L552.3 243.5L552.9 244.1L555.2 245.8L563.7 252.6L562.6 258.2L554.9 261L553.7 260.7L553.9 256.7L544.8 254.1L544.5 258.8L535.5 260.2L535.3 258.6L531.8 253.2L524.5 263.2L519.9 260L507.9 260.8L503 262.3L501.1 268.3L486.4 271.4L485.3 281L480.4 284.6L475.2 294L474.7 289.1L469.7 289.8L466.1 293.1L466.3 298.9L460.1 312.1L464.9 321.3L461.6 327.7L461.1 328L457.7 327L447.4 331.9L440.7 326.5L440.4 325.6L440 323.9L422.2 308.7L419.7 296.5L425.1 289.4L422.9 283.6L432.1 280.6L440.3 265.6L440.2 257.7L437.8 258L429.2 257.7L421.8 244.6L424.2 234.3L424.5 230.7L422.9 219.6L425.8 218.4L424.7 212.4L423.6 206.4L424.5 203L419.9 195.8L419.2 195.1L415 187.8Z"],[4,"M550.5 352.5L547.2 338.8L549.5 335.2L558.8 332.5L555.9 327.3L558.5 312.3L562.2 309.3L554.5 306.1L556.1 297.4L553 290.3L558.7 285.8L570.4 282.8L572.8 271.5L576.9 264.8L576.3 262.8L583.4 263.8L583.6 275.1L586.9 275L590.7 275.8L598 277.5L603 276.7L606.4 286.1L611 282.9L620.2 278.4L624.9 281.9L629 278.4L632.7 284.6L637.2 287.4L638.3 296.4L656.3 285.3L660.4 291.5L660.9 299.7L642.3 310.3L643.6 319.6L632.8 326.5L634.1 334.5L630.5 336L629.5 344L622.7 346.9L620 341.7L615.4 349.3L606.5 356.2L603 355.4L598.9 363.4L600 367.4L593.9 376.7L599.6 381.9L600 394.8L593.2 399.1L585.9 395.1L576.8 393.3L569.3 392.3L563.6 401.3L565 407.7L555.8 411.3L545.1 406.2L540.1 392.5L543.6 379.3L541 371.1L538.6 358.3L550.2 359.6L550.5 352.5Z"],[5,"M607.8 194.4L625.2 188.2L628.3 188.8L635.6 192.8L657.7 189.5L663.1 189.7L664.9 191.3L662.2 200.7L664 202.2L664.9 201.2L666.7 200.8L670.1 202.6L671.6 204L663.4 215.8L664.8 222.7L660.6 230.3L663.1 233.4L659.2 243.8L649 247.5L647.5 252.8L656.9 264L659.3 269.6L662.6 273.7L662.5 283.2L656.3 285.3L638.3 296.4L637.2 287.4L632.7 284.6L629 278.4L624.9 281.9L620.2 278.4L611 282.9L606.4 286.1L603 276.7L598 277.5L590.7 275.8L586.9 275L583.6 275.1L583.4 263.8L576.3 262.8L570.1 266.2L560 267.2L553 264.7L553.7 260.7L554.9 261L562.6 258.2L563.7 252.6L555.2 245.8L552.9 244.1L552.3 243.5L545.4 238.7L539.4 240.1L536.4 237.8L536.3 236.9L543.3 226.9L549.6 223L555.8 225.5L559.1 227.5L565.2 230.7L574.6 229.9L574.6 233.4L577.7 232.4L579.8 232.1L584.3 230.1L593.6 226.4L601.8 215.7L604.9 211.1L603 207.1L602.9 206.1L600.5 200.7L607.8 194.4Z"],[6,"M549.5 335.2L537.7 333L544.5 331.2L533 318.6L532.8 299.9L535.3 306.4L541.5 301.4L542.8 306.7L554.5 306.1L562.2 309.3L558.5 312.3L555.9 327.3L558.8 332.5L549.5 335.2ZM465.9 327.5L461.6 327.7L464.9 321.3L460.1 312.1L466.3 298.9L466.1 293.1L469.7 289.8L474.7 289.1L475.2 294L480.4 284.6L485.3 281L486.4 271.4L501.1 268.3L506.5 266.1L518.3 267.4L519.1 269.6L518 273.8L514.1 280.9L518.9 283.9L525.1 282.3L525 295L521.5 317.3L531.9 327.7L520.2 333.5L513.1 338.9L503.3 333.6L487.6 334.8L482.9 338.2L477.6 333.4L473.3 332.3L470.5 327.8L465.9 327.5Z"],[7,"M537.7 333L531.9 327.7L521.5 317.3L525 295L525.1 282.3L518.9 283.9L514.1 280.9L518 273.8L519.1 269.6L518.3 267.4L506.5 266.1L501.1 268.3L503 262.3L507.9 260.8L519.9 260L524.5 263.2L531.8 253.2L535.3 258.6L535.5 260.2L544.5 258.8L544.8 254.1L553.9 256.7L553.7 260.7L553 264.7L560 267.2L570.1 266.2L576.3 262.8L576.9 264.8L572.8 271.5L570.4 282.8L558.7 285.8L553 290.3L556.1 297.4L554.5 306.1L542.8 306.7L541.5 301.4L535.3 306.4L532.8 299.9L533 318.6L544.5 331.2L537.7 333Z"],[8,"M642.3 310.3L660.9 299.7L660.4 291.5L656.3 285.3L662.5 283.2L662.6 273.7L659.3 269.6L656.9 264L647.5 252.8L649 247.5L659.2 243.8L663.1 233.4L660.6 230.3L664.8 222.7L663.4 215.8L671.6 204L672.5 204.4L686.5 217.9L692.3 217L712.3 219.9L712.1 222.2L712.7 236.3L707.7 243.6L701 247.1L710.3 251.3L719 249L725.1 259.5L723.4 279.2L726.3 283L725.3 286.5L717.4 294.3L712 299.3L705.1 300.1L695.1 307.7L691.5 301L685 299.9L680.7 302.5L675 318.3L661.3 322.4L654.8 325L651.9 320.3L643.6 319.6L642.3 310.3Z"],[9,"M597.1 208.4L603 207.1L604.9 211.1L601.8 215.7L593.6 226.4L584.3 230.1L579.8 232.1L577.7 232.4L574.6 233.4L574.6 229.9L565.2 230.7L559.1 227.5L556.4 219.1L553.5 221.5L549.3 217.9L543.1 220.3L542.1 219.7L541.4 214.5L541.9 209.2L538.7 200.7L537.9 188.9L540.5 181.7L541 180L541.8 181.3L542.7 184.6L548.9 187.9L556.3 192.6L558.5 191.9L560.3 191.6L570.2 188.3L577 190L577.9 189.4L583.4 194.4L586.1 195.6L588 204L596 204.9L597.1 208.4Z"],[10,"M181.1 339.4L184 340.6L183.6 344.6L178.8 350.4L175.7 345.7L181.1 339.4ZM205 340L201.6 345.4L200.6 348L190.8 345.3L189.5 347L188.3 347.3L185.6 344.5L189.7 344L197.8 331.8L205 340ZM182.6 306.9L201.5 288.7L207.1 296L211.4 298L215.6 306.6L210.1 315L210.6 322.3L211.5 322.8L213.3 320.5L212.6 328L211.4 330.3L210.4 329.2L204.5 331.8L201 328.8L200 327.7L198.3 328.4L197.7 329.9L191.1 331L189.9 330.5L186.6 329.4L183.1 326.1L181.7 327.1L181.9 323L179.8 321L174.3 315L182.6 306.9ZM279 283.9L278.6 282.9L282.6 281.2L282.5 282.3L279 283.9ZM288 399.8L283.1 402.9L276.5 409.6L273.2 405.2L268.5 409.6L263.6 411L255.2 421.9L253 424.3L244.4 424.3L237.1 430.8L234.7 437L227.4 440.1L226.1 428.8L226.6 428.3L220.1 419.4L211.6 416L208.1 417.8L205.3 415.8L204.9 416.1L199.8 422.3L194.2 418.6L193.6 416.2L192.4 416.3L189.7 411.8L194.1 408.2L200.5 410.4L201.6 407.2L202 406.7L207.5 401.1L209.5 400.5L208.5 397.5L202.8 397.9L198.6 393.9L196.4 393.7L193.3 395.4L190.1 392.7L185.9 396L186.8 393.4L187.3 390.6L186.6 388.1L187.8 373.7L186.8 372.3L191.1 372.6L196.7 368.5L198.8 370.2L202.8 364.5L201.2 363.5L204.9 359.2L207.5 356L207.3 355.2L208.5 353.3L213.5 349L213.9 348.4L216.8 345.3L215.6 338.6L211.3 338.9L212.2 335.8L215.3 334.3L217.5 329.8L221.9 327L221.9 317.4L229.3 314L227.2 311L228.5 309.9L226.7 305.2L227.9 299.4L225.2 295.8L222.6 296.8L224.4 302.3L223.3 302.9L217.5 295.1L214.7 294.1L213.8 290L208.2 283.6L215.1 274.7L222.5 282.8L227.5 289.2L233.1 295.3L229.8 298.7L238.8 300.2L238.3 308.2L239.2 309.2L240.4 308.8L242 306.3L245.6 301.8L247.3 293.2L249.3 293L251 290.6L250.8 289.2L249.5 287.5L244.1 280L244.1 275.1L242.4 267L261.3 264.9L263.2 264.5L264.7 264L266.3 263.6L268.5 262.4L270.3 261.5L272.1 260.5L278.7 257.5L280.1 261.6L281.4 265.7L279.9 267.8L273.9 271.3L276.4 272.3L276.6 276L275.7 279.4L277.4 283L276.1 284.8L273.9 292.1L278.8 292.5L281.6 290.5L287.4 292.3L292.7 295.1L307.8 295.3L308.7 296.2L309.9 303.6L305.3 308L302.1 304.3L297.4 307.1L301.9 310.8L303.2 314.6L301.3 315.8L297.6 327.4L295.9 334.9L298.6 350.4L307.7 352L306.8 356.3L313.8 358.3L313.6 364L313.6 370.2L309.8 373.9L301.8 370.4L299.8 376.3L301.5 390.8L296.6 394.8L292.9 393L288 399.8ZM258 291.7L261.4 289.1L256.2 286.6L257.1 290.9L258 291.7Z"],[11,"M383.2 206.9L384.8 207.9L380.3 207.3L382.3 206.1L383.2 206.9ZM314.7 121L319.5 119.8L319.5 119L323.5 116.3L327.2 116.3L329.3 126.5L313.6 126.7L314.7 121ZM351.4 158.9L353.7 156.1L356.8 154L352.4 148.8L349 147.2L349.6 144L345 140.2L339.6 140.6L331.7 140.6L330.7 139.7L326.8 138.2L327 137.6L327.9 131L332.1 131L338.8 135.8L339.2 135.9L344.7 134.9L347.2 130.9L346.7 127.4L358.5 126.5L355.9 119.5L364.7 120.7L366.3 120.7L366.2 119.1L368.6 111L364 108.3L364.3 103L364.2 102.5L371.9 104.7L374 100.8L377.4 100.1L377.9 103.3L378.2 103.8L387 108.9L384.5 113.3L382.8 114.2L381 118.7L381.5 122.1L379.2 126.5L376.8 128.1L370 127.9L372 137.4L372.1 138.1L372.6 141.7L382.1 140.4L384.9 140.1L391.2 141.8L396.1 149.1L404.2 151.2L405.4 150.6L408.2 143.3L414.2 141.6L415.5 139.5L424.2 136.5L423.4 132L425.1 130.8L426.3 128.9L430.9 131.7L436.9 128.6L437.7 126.7L441.3 125.1L442.4 124.1L439.1 117.3L441.3 113.5L445.1 112L446.8 116.3L447.9 122.1L447 122.1L442.6 123.9L445.1 125L456.6 132.6L456.8 133.4L456.6 140.4L456.1 141.6L455.8 142.5L454.9 142.7L453.4 147.3L451 152.1L449 152.9L442.8 156.7L439.3 152.8L435.7 152.7L432.8 151.9L432.3 151.6L427.1 158.1L424.5 159.7L418 166.5L417.7 166.9L413 173.9L412.3 174.4L403.5 177.3L399.1 174L397.3 176.8L393.3 176.2L381.5 165.2L379.7 166.8L374.2 168.8L373.5 169L365.7 169.4L364.4 169.6L358.5 170.9L359.4 172.2L361.6 175L362.2 179.1L362.2 181L366.3 184.6L367.5 186L371.7 188.4L373.5 191.9L373.6 192.2L373.3 194.8L379.2 198.3L378.5 200.4L379 204.4L378.8 205.6L374.5 207.5L374.3 211.1L372.7 211.8L367.7 210.5L367 210.1L363.9 210.6L360.5 211.1L359.8 212.3L357.3 206.8L353.8 205.6L349.4 207.2L345.9 208L345.7 208.7L347.4 211.8L341.8 220.2L339.1 222L335.4 223.6L332.3 224.9L333.5 234.3L328.4 235.7L326.2 227.4L322 228.2L321.4 228.6L314.9 228.9L312.6 220.3L316 219.2L320.1 221.6L325.1 219.9L326.8 218.3L324.7 214.3L327.7 211.3L330.9 209.4L336.4 209.8L339.9 204.6L335.5 198.2L329.8 200.2L328 201.6L325.7 201.5L321.1 207.6L317.4 208.1L315 207.8L314.8 200.6L306.7 193.1L305.8 189.8L321.5 182.3L323.5 181.6L322.5 178.7L326.6 176.2L328.9 175.1L336.1 170.2L339.7 167.1L344.1 165.7L351.4 158.9ZM328.8 111.4L331 108.6L331.2 107.8L330 107L329.4 107.4L328.5 106L323.5 105.5L326.5 99.7L330.9 102.5L334.5 105.3L338.1 104.8L341 102.2L341.3 101.2L343.3 100.1L343.3 98.2L343.6 99.5L345.1 100.1L347.9 99.9L348.9 103.9L347.3 106.2L347.6 111.5L339.8 112.1L337.4 112.8L332.6 114.6L330.9 115.3L328.8 111.4Z"],[12,"M353 78.4L353.8 76.8L353.5 75.8L355.4 74.2L360.4 70.2L363.9 71.9L363.9 74.1L367 74.4L368.2 73.6L372.9 67.9L379.4 69.5L383.4 66.8L380.6 72.5L382.5 76.1L379.4 78.1L379.9 78.6L378.3 77.9L374.9 79L373.5 79.8L370.8 78.5L370.3 79.5L370 79.4L367.6 85.5L367.3 86.5L366 86.6L361.6 92.8L360.3 90.1L359.3 89.2L359.9 85.6L353 84.9L354.3 82.3L354.8 81.2L355 80.7L353 78.4Z"],[13,"M302.7 118.4L303.5 117.9L305.4 118L314.7 121L313.6 126.7L310.8 126.5L309.5 126.4L302.6 120.9L302.7 118.4ZM323.5 116.3L325.1 114L328.8 111.4L330.9 115.3L332.6 114.6L337.4 112.8L339.8 112.1L347.6 111.5L347.3 106.2L348.9 103.9L347.9 99.9L345.1 100.1L343.6 99.5L343.3 98.2L342.9 96L344.6 93.6L345 94.2L346.1 94.2L347.8 90.2L346.2 88.8L345.1 88L341.4 89.9L340.7 87.8L341.9 85.3L345.1 84.3L352.2 78.7L353 78.4L355 80.7L354.8 81.2L354.3 82.3L353 84.9L359.9 85.6L359.3 89.2L360.3 90.1L361.6 92.8L366 86.6L367.3 86.5L367.6 85.5L370 79.4L370.3 79.5L374.2 84L379.4 88.3L387.9 86.4L392.4 89.4L395.8 91.1L396 91L404.4 92.8L404.6 97.5L405.2 97.9L404.8 98.6L404.3 101.2L406.5 100.5L406.4 99.3L407.3 100.1L408.4 100L413.8 94.4L414.1 88.2L418.3 87.8L420.6 91.3L423.7 91.8L427.5 97.3L427.8 98.4L429.8 101.6L430 103.9L439 103.8L437.6 111.2L441.3 113.5L439.1 117.3L442.4 124.1L441.3 125.1L437.7 126.7L436.9 128.6L430.9 131.7L426.3 128.9L425.1 130.8L423.4 132L424.2 136.5L415.5 139.5L414.2 141.6L408.2 143.3L405.4 150.6L404.2 151.2L396.1 149.1L391.2 141.8L384.9 140.1L382.1 140.4L372.6 141.7L372.1 138.1L372 137.4L370 127.9L376.8 128.1L379.2 126.5L381.5 122.1L381 118.7L382.8 114.2L384.5 113.3L387 108.9L378.2 103.8L377.9 103.3L377.4 100.1L374 100.8L371.9 104.7L364.2 102.5L364.3 103L364 108.3L368.6 111L366.2 119.1L366.3 120.7L364.7 120.7L355.9 119.5L358.5 126.5L346.7 127.4L347.2 130.9L344.7 134.9L339.2 135.9L338.8 135.8L332.1 131L327.9 131L327 137.6L321.9 134.6L313.6 126.7L329.3 126.5L327.2 116.3L323.5 116.3Z"],[14,"M574.5 67.1L577.1 68.4L577.6 68L578.8 68.2L580 66.4L581.7 65.2L581.1 68.4L576.5 75.2L575.6 79L574.7 80.6L572.7 82.1L569 70.8L570.7 69.6L571.1 69.3L573.2 67.8L574.5 67.1ZM625.7 42.7L625.2 41.3L626.4 37.7L628.8 37L626.1 35.7L626.1 34.1L625.2 33.5L619.9 32.7L620.7 30.6L620 29.1L621.6 28.2L623.3 26.1L624.9 25.6L626.4 26.1L625.9 23.7L628 22.6L629.4 25.1L630.7 29.2L630.8 30.7L633.2 30.6L633.9 30.2L636.1 30.9L637.3 33.7L642.3 33.3L642.6 33.6L643.3 35.9L641.2 36L639.4 35.3L637.7 36.6L639 38.4L637.9 41L643.1 49L643.1 49.4L640.5 49.3L637.9 50.8L634.7 44.1L627.7 41.9L626.3 42.5L625.7 42.7ZM576.7 0.8L580 1.9L581 3.2L586.8 3.3L586.6 4.1L587.5 4.5L587.5 4.7L586.8 6.6L586 7.6L586.6 9.1L590 15.6L592 14L592.7 14L592.7 12.9L593.7 8.8L592.9 4.5L593.6 3.2L595.2 2.6L595.3 5.5L596.3 5.5L597.4 6.7L599.4 7.4L599.6 7.3L600.9 10.1L603 16.8L610.4 14.7L611.4 15.7L613.7 18.2L613 20L609.6 20.7L607.1 25.2L608.7 28L612 29L611.7 31.2L610.8 37.2L608.5 37.9L608.5 36.5L607.3 34.5L605.3 30.3L605 30L604.5 30.2L604.1 30.4L602.4 31.1L601.6 32.1L600.6 30.9L596.8 30.6L598.9 33.3L598.9 35.5L597.7 37.4L596.7 38.7L596.6 39.4L589.7 37.2L588.2 37.5L587.9 42.5L584.1 44.8L584.1 43.8L582.2 43.6L581.3 45.4L577.8 47.2L574.9 46L574.7 44.5L571.1 45.4L569.5 46.1L568.1 47.8L566.6 47.6L567.6 52.3L559 53.5L557.9 52.5L556.9 52.8L554.9 51L554.8 51.6L554.3 53.4L554.9 54.7L552.7 51.4L553.5 49L553.1 48.7L551.3 50.1L549.5 49.4L546.8 48.5L539.9 43.1L542.2 41.4L543.3 40L539.7 35.5L542.4 31.7L550.8 27.6L551.2 25.5L549.6 22.6L551.2 19L554.9 14.1L565.1 12.2L566.5 9.8L567.9 9.8L569.4 9.1L574.5 9L575.3 9.8L577.6 8.7L576.7 0.8Z"],[15,"M806.4 119.3L796.2 120.3L795 118.7L793.4 120.3L793.4 121L798.7 128.1L798.7 128.3L795.2 130.9L792.7 132.3L792.2 128.7L794.2 128.4L794.8 129.5L797.4 126.3L792.4 123.7L790.8 121.6L786.3 123.8L782.9 130.4L782.5 132.9L782.2 133.5L781 145.9L781.1 148.1L775.9 148.2L766.3 144L765.2 140.6L763.4 141.5L759 139.5L758.8 138.3L757.1 137.6L747.5 136.6L750.8 144.5L747.9 145.7L746.1 148.9L739 155.2L741.7 168.7L746 179.6L741.7 180.4L738.4 176.5L730.8 172.9L726.9 175.1L715.9 170.8L720 165.6L718.5 160.8L716.7 156.6L721.9 153L714.3 148L713.6 146.1L712.7 143.3L716.4 143.4L719.3 139.7L719.5 135.2L721.7 131.8L735.2 132.2L742.2 131L745.3 131.3L752.1 128.7L764.2 128.9L766.2 124.4L766.2 120.1L769.9 121.2L773.5 119L785.7 114.7L786.3 112L787 110.3L787.7 109.4L790.6 110.6L792.1 110.6L794.2 111.1L797.3 111L800.1 112.2L800 112.6L809 118.3L808.2 118.7L806.4 119.3Z"],[16,"M775.9 148.2L781.1 148.1L781.1 151.3L779.6 161.4L777.2 168.5L766.8 179.1L759 183.4L754.6 184.5L746 179.6L741.7 168.7L739 155.2L746.1 148.9L747.9 145.7L750.8 144.5L747.5 136.6L757.1 137.6L758.8 138.3L759 139.5L763.4 141.5L765.2 140.6L766.3 144L775.9 148.2ZM792.2 128.7L792.7 132.3L782.5 132.9L782.9 130.4L786.3 123.8L790.8 121.6L792.4 123.7L797.4 126.3L794.8 129.5L794.2 128.4L792.2 128.7ZM796.2 120.3L806.4 119.3L799.9 123L803.6 126.6L798.7 128.1L793.4 121L793.4 120.3L795 118.7L796.2 120.3Z"],[17,"M782 83.1L793.4 85.6L793.9 99.3L797.3 103.4L801.3 110.8L803.3 111.2L807.4 112.8L815.6 114.7L813.6 117.5L813.7 125.9L814.4 129.8L818.6 137.1L817.6 138.9L813.4 141.7L810.3 141.7L807.9 142.1L801.7 151.3L795 162L793.5 163.2L790 170.3L787 173.1L787 175.3L782.8 185.2L781.1 188.1L778.3 196L777.5 202.5L781.3 212.4L784.3 222.7L785 227.5L783.2 232.2L774.5 239.5L774.4 240L775.2 243L775.6 243.8L777.3 246.7L778.7 248.8L782.7 256.2L790.5 267.1L785.7 268.5L780.2 277.3L773.4 292.8L770.5 296.7L769.3 300.5L765.8 296.7L754.5 292.5L746 292.3L738.7 289.9L729.2 290.6L725.3 286.5L726.3 283L723.4 279.2L725.1 259.5L719 249L710.3 251.3L701 247.1L707.7 243.6L712.7 236.3L712.1 222.2L712.3 219.9L692.3 217L686.5 217.9L672.5 204.4L671.6 204L670.1 202.6L666.7 200.8L664.9 201.2L664 202.2L662.2 200.7L664.9 191.3L663.1 189.7L657.7 189.5L635.6 192.8L628.3 188.8L625.7 182.9L628.7 180L632.9 179.2L636.5 179.8L638 179L640 181.5L642.1 180.9L645.4 178.4L656.5 175.9L659.1 169.9L658.6 169.1L661.2 161.8L665 161.1L667.3 157.1L664.4 146.5L658.2 138.9L664.4 134L670.4 119.9L675.4 117.9L679 117.9L682.6 117.3L684.4 116.3L680.1 113.9L676.6 112.7L676.9 111.5L673.2 102.5L679.9 100.4L680 100.4L688.6 100.7L690.5 104.7L699 104.1L704.9 103L707.1 97.8L709.6 100.1L716.7 104.9L717.4 105.9L722.7 105.2L723.2 105.2L736.2 106.4L741.1 102L738 98.4L740.3 96.3L733.6 96.7L732.3 97.1L730.3 96.6L735.1 91.8L745.3 88.8L748.8 93.9L746.6 95.4L745.2 96.8L750.7 98.6L751.5 101.3L751.6 103.1L751.4 104L752.5 103.6L756.6 106.6L758.3 106.1L762 99.8L763.2 100.1L766.4 96.9L782 83.1ZM798.7 128.3L798.7 128.1L803.6 126.6L799.9 123L806.4 119.3L808.2 118.7L809 118.3L800 112.6L800.1 112.2L797.3 111L794.2 111.1L792.1 110.6L790.6 110.6L787.7 109.4L787 110.3L786.3 112L785.7 114.7L773.5 119L769.9 121.2L766.2 120.1L766.2 124.4L764.2 128.9L752.1 128.7L745.3 131.3L742.2 131L735.2 132.2L721.7 131.8L719.5 135.2L719.3 139.7L716.4 143.4L712.7 143.3L713.6 146.1L714.3 148L721.9 153L716.7 156.6L718.5 160.8L720 165.6L715.9 170.8L726.9 175.1L730.8 172.9L738.4 176.5L741.7 180.4L746 179.6L754.6 184.5L759 183.4L766.8 179.1L777.2 168.5L779.6 161.4L781.1 151.3L781.1 148.1L781 145.9L782.2 133.5L782.5 132.9L792.7 132.3L795.2 130.9L798.7 128.3ZM769.3 98.8L769.4 101.6L772.6 104.1L775.3 102.5L769.3 98.8Z"],[18,"M775.2 243L776.6 241.5L777.4 243.7L784.3 240.2L791.9 240.8L793.6 244L795.7 242.8L797.7 242.3L799.8 241.9L801.6 240.7L802.4 240.7L803.1 239.8L804 240.1L810.5 243L811.6 242.3L812.4 240.5L820.5 240.7L823.9 242.8L826.1 242.3L826 244.2L833.5 246L842.1 247.3L842.8 247.3L846.7 250.3L849.1 252.7L849.8 252.4L853.2 255L855.5 254.8L859.8 252.2L861.2 252.8L863.2 252.8L862.1 255.5L866 259.4L866.7 262.8L864.7 265L865 265.8L863.1 268.1L863.1 270.1L863.8 273.4L862.9 275.6L864.2 278.9L863.2 280.6L864.2 280.5L869.8 283.6L873.1 285.7L876.7 287.5L881.4 286.6L882.3 287.8L886.2 287.5L891.7 292.1L894.3 291.2L898 296L899.8 298L902 299.5L903.5 304.4L909.6 304.2L910.7 305.2L911.7 308.2L913.5 310.7L916.8 308.8L917.5 308.3L921 308.6L922.8 307.3L924.4 307.7L925 308.5L926.2 307.5L927.6 307.6L935.2 303.1L938.6 302.2L941.5 302.6L941.2 301.6L941.6 300.9L941.8 298.8L942 296.7L940.5 294.9L940 293.1L943.6 285.7L947 282.2L954.9 284.7L955.7 285.4L959.9 283.7L958.4 275.6L962.9 271.2L966.6 263L972.2 262.6L978.1 260.6L981.1 265.2L984.4 268.4L983.3 272.5L985.5 273.7L985.6 273.7L989.8 274.9L993.5 276.6L997.3 281.1L997.1 281.6L997.3 286.8L994.8 293.6L992.5 296.8L994.1 308.2L992.4 310.6L993 312.3L992.2 312.9L990.8 314.1L990.6 316.8L991 318.6L989.5 322.5L986.9 324.6L984.8 324.9L984.2 325.7L983.3 327.6L986.1 331L988 337.6L978.4 345.4L981.9 353.1L979.1 354.2L974.3 361L976.7 365.2L977 370.5L978.4 373.3L980.3 376.8L987.9 375.4L988.5 374.8L996.9 382.5L998.6 383.2L997.5 385.7L996.9 386.5L997.5 388.7L996.8 390.6L996.7 394.2L997 395.4L994.6 400.1L993.9 404.7L994.2 406.2L993.3 406.7L991.3 406.9L989.9 410.3L982.3 403.7L977.7 406.1L973.8 404.1L967.4 404.3L958.7 405.2L958 404.3L955 403.6L955.6 402.5L953.4 397.6L950 396.5L948.4 395.4L946.1 397.3L944 395.2L943.5 390.8L947.3 384.7L944.2 381L943 376.7L939.6 378.8L935.8 381.4L932.8 379.8L930.6 380.4L922 384.2L920.4 385.6L918.6 386.3L912.9 384.6L912.1 386.3L912.7 387.8L912.6 391.6L911.4 395.4L907.7 396L909.2 398.6L907.5 400.7L905.3 404L903.9 405.5L900.7 406.1L900.1 408.1L901.5 411L902.2 412.9L899.7 416.9L900.3 419.6L901.2 420.2L900.3 422.2L900.3 423.3L901.1 424.1L900.1 425.6L900.3 427.6L901.1 428.4L902.2 431.8L899.6 435.5L899.6 438.6L904.6 444L910.7 445L912.5 445.4L916.2 444L921.9 443.2L923.3 448.2L924.9 447.2L926.4 455.3L922.8 456.5L918.4 459.5L918.7 460.6L918.1 462L918.8 464.8L916.6 466L915.4 467.5L914.6 467.3L914.5 469.5L913.3 473.6L920.6 484.1L924.8 487.8L924.4 489.3L926.1 490.1L925.9 491.7L929.2 497.8L922.5 506.7L918.7 508.3L914.4 508.2L910.7 507.5L908 508.6L905.3 510.6L903.3 508.5L902 505.2L902.2 503.2L903 501.4L903.7 501L902.2 495L892.4 490.6L889.6 482L889.3 479.9L887.2 473.4L889.3 468.9L889 467.6L887.2 467.8L880.7 460.8L881.5 459.3L875.9 460.4L875.2 462.6L873.9 463.2L873.4 461.7L872.1 461.8L870.2 458.5L864.2 462.4L857.3 463.7L853.5 464.8L848.5 468.8L843 471.2L839.7 472.9L832.3 468.3L829.5 471.3L830.4 473.9L829.6 474.4L830.1 480.1L828.4 482.4L826.7 487L822 486.4L817.9 484.4L815.7 485.7L813.7 486.8L812.6 488.1L807.9 488.1L805.8 487.4L800.9 486.5L796.6 484.7L794.2 483.5L793.6 482.4L791.4 483.6L784.2 473.9L783.6 474L782.3 467.9L780.6 466.4L775.9 461.5L771.9 460L772.3 459L772.1 457.6L773.6 455.8L770.9 447.2L770.5 445.6L771 440.5L771.5 431.9L772.9 429.9L772.2 426.5L769.5 426.6L769.3 425.2L771.9 425.1L772.7 417.7L771.4 417.5L770.6 418.5L766 420.8L763.9 427.7L760.9 430.8L756.3 428.8L752.7 419.1L750.2 417.1L750.1 417.3L747.8 418.5L745.1 419L739 418.9L734.5 421.1L731.9 424.2L730.9 425.4L730.7 431.1L731.7 432.7L729.1 435.8L724.9 437.3L727.9 444.3L729.9 446.5L732.2 448.1L732.3 450.9L731.8 451.2L732 452.6L731.1 453.9L731.8 455.8L731.1 460.8L731.3 462.6L732.7 465.8L735.8 466.5L735.7 468.6L736.5 470.4L734.8 472.9L735.1 474.2L736.6 475.9L735.6 477L733.3 479.8L732.5 481.5L733.3 485.4L729.4 490.1L727.6 491.3L727.1 494.2L726 494.9L726.2 496.5L725.8 500L725.2 501.3L724.7 506.2L719.2 507.2L717.7 513L715 513.8L713.4 518.6L713.3 523.4L708.6 525.9L707.7 525.7L705.6 526.3L701.2 523.4L696.7 516.4L690.2 512.5L689.9 512.2L687.7 497.1L684.4 492.1L682.5 486.9L682.8 485.7L683.9 485.2L685.9 481.9L685.8 470.4L686.2 470.4L690 468.5L689.8 455.9L693.1 448.8L690.3 440.4L691.5 432.9L687.9 427.2L679.2 422.9L679.4 422.1L674.3 409.9L676.5 399L680.2 393.4L671.9 384.6L662.3 387.2L661.2 378.3L650.2 383L652.4 389.2L649.4 393L633.6 399.7L623.4 398.5L615.8 395.7L605.8 396.5L600 394.8L599.6 381.9L593.9 376.7L600 367.4L598.9 363.4L603 355.4L606.5 356.2L615.4 349.3L620 341.7L622.7 346.9L629.5 344L630.5 336L634.1 334.5L632.8 326.5L643.6 319.6L651.9 320.3L654.8 325L661.3 322.4L675 318.3L680.7 302.5L685 299.9L691.5 301L695.1 307.7L705.1 300.1L712 299.3L717.4 294.3L725.3 286.5L729.2 290.6L738.7 289.9L746 292.3L754.5 292.5L765.8 296.7L769.3 300.5L770.5 296.7L773.4 292.8L780.2 277.3L785.7 268.5L790.5 267.1L782.7 256.2L778.7 248.8L777.3 246.7L775.6 243.8L775.2 243Z"],[19,"M387.9 86.4L396.4 84.6L403.2 82L406.7 79L411 71.1L420.1 71L428.3 72.1L431.3 76.9L430.4 79.6L432.6 83.8L435.9 84L438.8 85L441 80.7L442 80.4L450.6 81L455.1 82.9L460.9 81.3L462.3 80.1L466.5 78.5L472.1 79.5L475.6 72.2L478.5 72.4L480.8 72.1L483.2 68.6L487.2 68.8L489.1 66.3L493.4 61.7L495.1 60.5L499.4 62L500 64.8L508.2 62.6L512.3 63.2L514.2 63.7L515.7 68.2L515.6 68.7L522.1 75.8L535.1 78.1L537 75L538.6 74.3L542.3 76.4L544.5 77.4L542.7 78.4L542.6 84.4L539.3 88.4L537.2 90.8L536.9 91L535.8 89.8L530.2 95.8L530.7 105.2L532.8 105L531.2 109.9L535.8 115.3L535.2 120L533.2 120.8L536 122.1L535.3 129.2L530.4 130.4L537.9 133.2L538.6 139.3L538.8 140.6L540.5 141.9L539.8 142.7L540.2 146.7L542.3 151.4L541.5 154.1L545.9 154.9L550.6 152.2L547.8 158.2L546.6 158.4L545 162.9L545.1 163.1L541.9 165.4L536.2 166.5L536.8 167.6L539 173.5L541 180L540.5 181.7L537.9 188.9L538.7 200.7L541.9 209.2L541.4 214.5L539.8 215.4L533.2 213.7L530.4 212.8L529.5 210.4L529.5 209.3L525.3 200.4L523.4 194.7L522.7 192L520.8 187.9L520 182.7L518 179.2L516.5 177.6L516.2 172.3L507.6 167.4L504.1 172.2L500.9 172L499.2 178.5L496.5 180.1L495.4 185.8L489.5 188.4L485.1 182.7L490.4 180.8L482.2 180.2L479.3 181.5L478.3 182.1L474.7 181.1L470.2 175.2L463.2 177.6L464.6 180.4L454.1 181.2L454.5 177.3L453.8 175.5L451.8 172.6L450.3 169.8L439.9 171.4L442.3 178L433.7 183.3L427.6 181.7L415.3 184.4L413 178.2L412.3 174.4L413 173.9L417.7 166.9L418 166.5L424.5 159.7L427.1 158.1L432.3 151.6L432.8 151.9L435.7 152.7L439.3 152.8L442.8 156.7L449 152.9L451 152.1L453.4 147.3L454.9 142.7L455.8 142.5L456.1 141.6L456.6 140.4L456.8 133.4L456.6 132.6L445.1 125L442.6 123.9L447 122.1L447.9 122.1L446.8 116.3L445.1 112L441.3 113.5L437.6 111.2L439 103.8L430 103.9L429.8 101.6L427.8 98.4L427.5 97.3L423.7 91.8L420.6 91.3L418.3 87.8L414.1 88.2L413.8 94.4L408.4 100L407.3 100.1L406.4 99.3L406.5 100.5L404.3 101.2L404.8 98.6L405.2 97.9L404.6 97.5L404.4 92.8L396 91L395.8 91.1L392.4 89.4L387.9 86.4Z"],[20,"M769.4 101.6L769.3 98.8L775.3 102.5L772.6 104.1L769.4 101.6ZM610.8 37.2L625.7 42.7L626.3 42.5L627.7 41.9L634.7 44.1L637.9 50.8L640.5 49.3L643.1 49.4L647.9 51.6L657.5 48.9L675.4 39.2L691.5 41.6L696.4 45L705.3 45.8L706.5 47.6L708.1 49.4L709.1 49.1L710.6 49L727 48.1L757.4 60.5L779.5 82.6L782 83.1L766.4 96.9L763.2 100.1L762 99.8L758.3 106.1L756.6 106.6L752.5 103.6L751.4 104L751.6 103.1L751.5 101.3L750.7 98.6L745.2 96.8L746.6 95.4L748.8 93.9L745.3 88.8L735.1 91.8L730.3 96.6L732.3 97.1L733.6 96.7L740.3 96.3L738 98.4L741.1 102L736.2 106.4L723.2 105.2L722.7 105.2L717.4 105.9L716.7 104.9L709.6 100.1L707.1 97.8L704.9 103L699 104.1L690.5 104.7L688.6 100.7L680 100.4L679.9 100.4L673.2 102.5L676.9 111.5L676.6 112.7L680.1 113.9L684.4 116.3L682.6 117.3L679 117.9L675.4 117.9L670.4 119.9L664.4 134L658.2 138.9L657.8 135.3L650 130.7L649.5 130.4L651.4 127.1L651.5 122.2L652.9 120.7L655.4 121L650.1 118.7L647.7 110.9L647.2 110.7L645 108.7L647.5 98.2L645.9 90L642.8 89.6L641.5 89.3L635.6 88.5L633.2 82L637.9 78.6L635.1 76.3L628.9 76.3L626.2 71.8L618.3 69.3L615.3 69.4L615.5 60.1L627.5 64.4L632.2 55L627.2 46.1L626.3 46.1L615 54.6L611.6 53.5L608.4 53.6L602.1 51.1L599.8 45.8L597.7 42L598.2 39.7L602.4 36.3L605 37.5L608.5 37.9L610.8 37.2Z"],[21,"M705.6 526.3L697.3 537.5L690.2 540.3L686.5 542.8L690.2 551.8L690.3 553.2L689.9 554L688.2 556.2L688 556.4L687.8 559.8L683.9 561.3L681.6 560.7L680.4 561.8L679.2 561.8L676.3 563.8L675 564.3L674.3 566.9L675.6 575.6L676 580.4L676.9 582.8L675.5 584.1L673.1 586.1L672.2 587L669.6 587L669.7 589.5L668.6 589.8L668.1 589.4L673.7 593.4L674.4 597.1L673.3 598.8L673.6 599.5L674.8 603.7L677.1 604.4L683.8 606.1L685.6 608.7L685.5 609.4L686.6 608.7L687.4 609.2L690.1 612.6L688.5 615.5L687.7 615.4L688 616.6L686.3 618.7L685.2 620.8L683.2 620.8L681.4 624.8L681.2 627.9L680.2 630L679.2 631.1L678.4 632.2L678.9 633.5L677.4 637L678.2 637.6L677.5 638.3L675.5 637.9L675.3 638.3L674.2 639.2L669.2 637.9L670 633.7L668.4 633.6L666.5 633.5L662.1 633.3L662.2 632.4L660.9 631.2L658.9 631.2L655 634.2L653.1 634L651.3 635.2L657.2 624.5L658.6 623.4L656.7 623.3L656.1 622.3L654.1 611.6L653.1 609.9L652.2 608.2L647 602.2L647.2 593.9L639.8 591.6L636.9 588.4L636 586.7L635.3 585.8L633.6 584.6L631.4 584.8L625.7 583.3L624.9 583.7L624.6 584.4L623.5 584.2L626 576.8L631 572.5L632.8 569.7L633.2 567.4L634.4 566.7L633 565.8L634.2 564.3L638.1 556.4L637.1 556.4L634.1 554.1L627.1 549.6L626.6 550.3L616.9 547L613.9 541.5L607.7 549.5L604.2 548.1L593.2 541.1L585.3 541.7L581.7 534.9L581.1 534.8L583.4 531.4L579.6 528.8L576.5 527.1L576 523.9L574.2 521.5L572.5 519.1L567.8 510.6L565.4 509.5L564 510L559 507.2L553.8 505.9L552.8 502.2L548.2 500.3L548 499.1L548.6 498.5L549.4 496.9L551 496L546.7 489L546.2 487L547.6 483.1L547.9 481.2L550.5 477.6L552 475.3L552.6 472.6L552.8 470.1L552.2 467.3L553.3 458.7L553.7 448.5L551.2 444.8L552.2 437.5L552.3 436L548.8 431.8L547.2 432.2L547.2 431.6L542.5 433.4L539.9 434.1L537.8 434.8L535.3 435.5L537 421.9L548.1 421.7L555.8 411.3L565 407.7L563.6 401.3L569.3 392.3L576.8 393.3L585.9 395.1L593.2 399.1L600 394.8L605.8 396.5L615.8 395.7L623.4 398.5L633.6 399.7L649.4 393L652.4 389.2L650.2 383L661.2 378.3L662.3 387.2L671.9 384.6L680.2 393.4L676.5 399L674.3 409.9L679.4 422.1L679.2 422.9L687.9 427.2L691.5 432.9L690.3 440.4L693.1 448.8L689.8 455.9L690 468.5L686.2 470.4L685.8 470.4L685.9 481.9L683.9 485.2L682.8 485.7L682.5 486.9L684.4 492.1L687.7 497.1L689.9 512.2L690.2 512.5L696.7 516.4L701.2 523.4L705.6 526.3ZM663.4 592.6L665.2 593.1L666.1 590L665.7 586.3L665.5 586.2L663.4 592.6Z"],[22,"M191.6 443.6L161 434.9L125.3 434.2L104.7 447.2L84.8 451.1L66.7 465L64.2 470.4L58 467.4L50.8 463.7L49.5 464.4L53.6 470.3L56.7 472L62.1 475L59.4 480.6L54.8 489.4L48.6 486.2L42.1 482.7L40.7 481.6L38.8 478.8L39 477.6L40.1 476.5L41.7 473.3L41.3 473L43.9 470.7L45.9 468L48.6 463L46 458.9L41 456.2L36.1 452.3L36.2 453.3L25.2 447.1L27.6 442.1L29.7 439.6L30.1 438.4L27.6 435.2L27.3 433L32.5 426.1L36 417L45.5 405.6L35.6 395.6L37.9 393.2L41.7 389L50.5 382.9L52.8 380.1L55.1 377.1L59.4 373.6L62.5 370.4L70.2 363.1L70.4 361.5L78.7 356.4L82.4 354L88.6 351.1L92.8 346.7L92.5 346.2L95.9 345.7L97.2 343.7L97 343.2L97.9 340.6L100 339.9L102.8 339L105.9 337.6L107.6 334.6L110.5 330.7L106.7 323.2L105.9 319.9L108 318.6L107.8 316.1L112.3 307.3L117.1 308.9L127.1 305L134.9 299.6L140.2 296.8L144.4 296L149.7 294.4L153.4 288.3L169.6 280.1L168.7 289.8L173.4 296.7L173.7 298.4L177.5 301.7L182.6 306.9L174.3 315L179.8 321L181.9 323L181.7 327.1L183.1 326.1L186.6 329.4L189.9 330.5L191.1 331L197.7 329.9L198.3 328.4L200 327.7L201 328.8L204.5 331.8L210.4 329.2L211.4 330.3L212.6 328L213.3 320.5L211.5 322.8L210.6 322.3L210.1 315L215.6 306.6L211.4 298L207.1 296L201.5 288.7L208.2 283.6L213.8 290L214.7 294.1L217.5 295.1L223.3 302.9L224.4 302.3L222.6 296.8L225.2 295.8L227.9 299.4L226.7 305.2L228.5 309.9L227.2 311L229.3 314L221.9 317.4L221.9 327L217.5 329.8L215.3 334.3L212.2 335.8L211.3 338.9L215.6 338.6L216.8 345.3L213.9 348.4L213.5 349L208.5 353.3L207.3 355.2L207.5 356L204.9 359.2L201.2 363.5L202.8 364.5L198.8 370.2L196.7 368.5L191.1 372.6L186.8 372.3L187.8 373.7L186.6 388.1L187.3 390.6L186.8 393.4L185.9 396L190.1 392.7L193.3 395.4L196.4 393.7L198.6 393.9L202.8 397.9L208.5 397.5L209.5 400.5L207.5 401.1L202 406.7L201.6 407.2L200.5 410.4L194.1 408.2L189.7 411.8L192.4 416.3L193.6 416.2L194.2 418.6L199.8 422.3L204.9 416.1L205.3 415.8L208.1 417.8L211.6 416L220.1 419.4L226.6 428.3L226.1 428.8L227.4 440.1L234.7 437L237.1 430.8L244.4 424.3L253 424.3L255.2 421.9L263.6 411L268.5 409.6L273.2 405.2L276.5 409.6L283.1 402.9L285.6 414.5L282.9 424.1L280.4 427.4L279.9 438.8L273.8 439.3L277.1 447.1L273.6 459L276.7 459.1L279.7 475L275 480.3L272.5 483.2L274.3 487.9L264.2 502.2L259.7 504.7L250.4 516L247.5 516.7L246.6 516.2L238.3 520.7L233.1 509.9L231.7 508.2L226.4 498.2L224.5 496L222.6 490.8L219.8 487.2L216 476.6L216 476.2L208.1 471.4L205 466.4L206.1 463.4L199.9 454.1L191.6 443.6ZM184 340.6L181.1 339.4L175.7 345.7L178.8 350.4L183.6 344.6L184 340.6ZM201.6 345.4L205 340L197.8 331.8L189.7 344L185.6 344.5L188.3 347.3L189.5 347L190.8 345.3L200.6 348L201.6 345.4ZM47.9 470.7L51.7 469.6L48.6 469.5L47.9 470.7ZM239.7 266.1L242.4 267L244.1 275.1L244.1 280L249.5 287.5L250.8 289.2L251 290.6L249.3 293L247.3 293.2L245.6 301.8L242 306.3L240.4 308.8L239.2 309.2L238.3 308.2L238.8 300.2L229.8 298.7L233.1 295.3L227.5 289.2L222.5 282.8L215.1 274.7L231.5 263.9L239.7 266.1Z"],[23,"M535.3 435.5L534.1 436L529 437.2L528.3 438.9L522.3 444L520 444.7L518.4 444L516.5 446.7L514.3 449.7L517.5 451.5L518.2 451.6L518.9 451L520.8 456.7L519.6 459.6L513.3 464L510.8 462.9L509.9 463.4L508.8 463.8L508.1 464.9L509 466.1L507.9 468.8L508.6 469.6L508.5 469.6L505.7 471.3L500 473.3L500.2 473.9L500.3 475.9L498 478.1L498 479.2L497.2 480.4L495.9 482.5L493.2 483L486.7 485.6L486.2 485.7L483.1 483.9L481.8 483.8L481 483.8L479.1 486.1L478.5 486.4L475.8 490.4L469.7 495.1L469.7 496.6L468.5 497.1L473 499.7L473.1 500.6L475 500.6L475.6 504.1L476.1 505L478.1 507L481.3 508.1L485.8 520.8L487.2 522.2L487.1 523.9L484.9 533.3L478.3 537.3L475.8 542.7L474.5 544.9L468.8 546.9L462.7 548.2L460.3 548.6L458.3 548.3L455.7 556.7L455.5 558.5L456.2 559L456 560.5L458.5 566.6L455.6 568.2L453.4 570.7L454.6 572.8L453.1 574.7L453.7 575.6L453.5 576.9L450.6 577.9L448.4 582L445.7 580.9L441.4 582L439.7 581.5L430.7 581.7L423.8 589.1L424.8 592.3L423.8 597.1L422.3 597.6L421.9 600.8L421.9 601.2L423.7 604.1L422.9 606.3L420.8 607.5L414.9 605.9L406.7 607.3L404.8 604.8L395.3 599.7L392.6 605.1L386.5 601.7L384.8 595.5L379.8 592L371.5 590.3L367.2 589.6L365.1 590.6L358.8 589L357.3 584.7L354.5 585.3L350.9 585.9L350 588.4L351.1 592.6L350.9 593.2L349.3 595.2L348.7 594.6L344.8 592.8L340.7 592.8L338.1 594.9L336 596L334.6 597.7L334.7 601.9L331.8 601.4L331.2 602.5L328.8 602.7L326.5 606.4L321.3 610.1L319.3 609.2L317.1 612.5L311.4 611.5L310.4 611.8L306.6 607.9L303.7 609.5L300.9 609.1L295.7 605.8L291.8 612.6L287.4 616.6L285.8 615L283.9 616L281.1 615.4L278.5 616.4L276.3 619.2L275.1 624.7L274.2 625.6L270.3 624.6L269.5 624.8L267 620.3L264.7 619.5L260.7 621.6L259.8 623.5L256.9 625.9L251.9 620.6L247.8 616L247.8 614.4L245.1 609.8L240.8 605.6L239.4 598.5L233.2 589.6L235.6 588.1L235.8 587L233.6 584.8L232.2 580.4L227.6 579.1L223.6 570.7L222.8 570.9L219.9 564.1L216.9 563L217.2 560.2L216.3 559.3L215.2 560.1L214.2 559.9L211 564.5L203.6 565.4L203.1 562.9L204.8 558.4L207.1 557L206.4 555.4L207.2 553.4L205.2 550.2L208 546L208.9 540.9L206.9 540.5L205.1 541.2L198.3 540.1L196.1 538.3L190.3 539.2L188.7 537L187.2 537.3L186.5 536.8L184.9 531.2L185 530.8L188.6 523.6L189.7 522.5L188.5 517.7L189.2 512.1L191.6 506.9L195.1 503.4L199.1 499L199 497.6L200.2 495.4L201.2 490.6L200 487.5L198.9 486.9L197.4 487.6L193.7 484.4L193.6 482.4L191.3 479.5L188.5 477.7L187.1 478L183.6 473.8L181.4 469.2L180.5 466.7L180.8 464.7L185.2 462.8L188.3 457.7L188.2 454.2L191.6 443.6L199.9 454.1L206.1 463.4L205 466.4L208.1 471.4L216 476.2L216 476.6L219.8 487.2L222.6 490.8L224.5 496L226.4 498.2L231.7 508.2L233.1 509.9L238.3 520.7L246.6 516.2L247.5 516.7L250.4 516L259.7 504.7L264.2 502.2L274.3 487.9L272.5 483.2L275 480.3L279.7 475L286.6 474.6L288.6 465.7L299.2 460.3L300.3 470.3L309.9 467.3L315 463.4L327.2 456.7L332.6 459.9L338 461.7L346.7 460.5L353 455.8L347.2 452.1L352.9 447.9L359.2 446.8L361.6 448.6L368.6 437.8L386 447.1L392.8 444.6L394.5 443.2L399.8 439.5L416.4 427.3L423.7 427.1L436 420.8L443.7 416L442.6 407.6L450.2 401.4L457.5 400.1L475.8 405.2L478.4 408.2L489.1 410.1L491.4 413.5L507.5 410.7L524.8 400.6L530.9 393.5L532.7 377.4L541 371.1L543.6 379.3L540.1 392.5L545.1 406.2L555.8 411.3L548.1 421.7L537 421.9L535.3 435.5Z"],[24,"M112.3 307.3L113.2 294.8L106.3 282.6L114.8 273.9L118 270.2L122.4 270.5L135 266.2L141.3 262.6L146.8 262.3L152.7 257.5L160.2 248.3L164.8 247.2L167 241L163.2 238.3L166.7 234.2L165.6 233.5L170 230.5L170.7 230.1L173.6 230.6L174.6 229.9L173.8 224.7L179.3 221L185.3 218.8L190.3 216.1L193.3 212.6L196.2 210.1L200 206.6L200.5 206.4L206.5 217.5L205.9 219.9L201.7 232.3L217.6 224.4L227.5 222.1L239.3 219L239.8 219.7L236.1 223.6L249.4 231.3L250.1 233.4L247.9 235.2L248.6 238.1L250.4 240.7L247.9 243.2L242.8 245.7L239.1 248.5L238.3 252L238.4 253.1L236.6 257.8L239.7 266.1L231.5 263.9L215.1 274.7L208.2 283.6L201.5 288.7L182.6 306.9L177.5 301.7L173.7 298.4L173.4 296.7L168.7 289.8L169.6 280.1L153.4 288.3L149.7 294.4L144.4 296L140.2 296.8L134.9 299.6L127.1 305L117.1 308.9L112.3 307.3Z"],[25,"M59.4 480.6L64.2 482.9L65.9 483.9L65.5 484.3L65.8 486.2L66.5 487.1L66.5 487.2L64.8 489.2L66.1 496.5L69.7 501.2L73.6 498.5L76 498.5L77.3 498.9L79.4 498.5L79 498.8L79.1 500.5L79.3 502.4L75.3 509L71.9 511.6L65 514.4L64.6 515L62.6 514.4L61.7 515.4L60.3 516.1L57 518.9L54.8 521.7L52.1 523.5L48.3 530.5L43.4 533.9L43 534.2L41 535.4L37.8 534.9L31.3 532L27.6 532.8L22.5 532.2L21.7 535.3L19.3 537.1L19 537.5L16.5 535.5L14.5 534.8L12 535.2L9.8 534.4L7.4 535.1L4.2 538.9L3.5 539.1L2.5 538.9L1.5 538.3L3.7 536.7L3.4 534.2L5.9 529.3L7.2 525.3L7.8 525L8.6 525.9L9.5 523.9L3.2 517.5L5.5 511.8L6.4 511.1L9.7 511.5L9.3 509.3L11.2 510.1L13.3 507.2L14.1 507.2L14.8 506.3L18.5 504.2L23 504.2L24.8 501.9L26.5 503.3L33.5 504.5L38.3 500.3L37.5 496.9L37.5 495.7L35.4 494L33.9 491.4L33.7 489.3L37.3 486.2L37.8 485.3L37.3 481.9L38.5 478.8L38.8 478.8L40.7 481.6L42.1 482.7L48.6 486.2L54.8 489.4L59.4 480.6ZM51.7 469.6L47.9 470.7L48.6 469.5L51.7 469.6ZM64.2 470.4L62.1 475L56.7 472L53.6 470.3L49.5 464.4L50.8 463.7L58 467.4L64.2 470.4Z"],[26,"M200 206.6L196.1 204.6L203.3 200.1L203.2 198.8L204.6 195.4L206.7 193.8L216.2 185.5L218.1 184.7L221.2 181.6L220 176.7L220.4 173.3L220.7 165.7L224 165.6L225.1 166L225.8 164.5L231.7 162.9L232.6 162.9L233.1 156.6L238.5 154.2L241 154.7L242.6 151.5L244.5 149.3L241.9 148.1L242.5 146.7L240.5 142.7L238.4 141.5L235.5 140.7L234.9 139.9L233.9 140.3L233.7 139.9L230.1 142.9L220.3 144.1L218.2 144.8L213.6 145.6L208.8 144.8L208 144.7L207 145.6L204.5 146.5L204.3 144.8L205.7 141.8L205.4 139.8L207.9 137.1L211.6 135.6L211.1 132.4L212.5 131.6L212 129.7L213.2 129.1L213.6 129.5L217.5 129.1L217.6 120.4L221.7 120.4L223 119.7L224.4 116.1L228.8 115.8L231.2 113.2L230.5 111.9L231.2 111.4L231 109.7L228.4 103.2L227.2 100.9L228 101.2L231.1 99.1L236.3 97.7L239.1 99.9L240.8 99.7L244.2 100.6L247.4 102.9L255.5 100.7L264 100L273.9 101.3L275.2 101L275.4 101.8L270.3 110.6L270.1 112.5L268.4 117.3L276.3 120L280.6 118.4L282.8 119.3L284.8 122.6L286.8 123.5L297.6 118.8L302.6 118.5L302.7 118.4L302.6 120.9L309.5 126.4L310.8 126.5L313.6 126.7L321.9 134.6L327 137.6L326.8 138.2L330.7 139.7L331.7 140.6L339.6 140.6L345 140.2L349.6 144L349 147.2L352.4 148.8L351.8 150.2L347 156L353.7 156.1L338.7 162.6L335.2 161.1L328.2 160.5L327.7 160.6L323.6 161.1L314.1 158.5L307.8 161.6L307.5 161.6L305.1 161.5L298.5 167.1L292.5 168.3L277.2 166.9L269.3 165.2L266.9 165.5L268.4 168.7L268 171.4L263.7 173.2L264 180.5L252.1 183.5L248.4 180.1L243.7 182L243.5 182.4L241.4 186.6L240.7 188.4L238.6 192.3L236.6 196.1L234.5 197.1L229.9 198.9L227.6 203.1L220.4 199.4L219 200.1L217.7 201.8L212.5 207.1L205.4 211.3L202.9 203.8L200.5 206.4L200 206.6Z"]],"lakes":["M573.3 158.2L570.4 151.8L569.1 142.7L574.4 148.7L576.2 153.1L579.7 161.1L582.1 165.4L584.7 168.9L597.4 175.9L599.8 177L606.3 180.7L612.7 184.8L621 184.3L625.7 182.9L630.2 188.2L644.7 190.3L652.5 187.4L657.7 189.5L650.7 193L640.1 193.9L636.2 198L627.7 194.6L613.9 192.2L609.7 194.6L607.8 194.4L602.8 188.6L594 179.5L588.9 178.6L580.3 172.7L578.6 168.8L574.6 162.4L573.3 158.2Z","M382.5 350.9L390.1 353.8L397.3 362.4L406.8 361L412.6 366.9L412.7 367.1L405 368.3L394.9 368.4L390.5 366.8L382.3 358.4L376.9 356.9L369.1 348.7L371.3 340.9L376.1 345.3L382.5 350.9Z","M438.2 348L450.2 338.5L461.3 340L453.6 345.7L437.3 356.3L432.4 359.6L426.2 358.6L425.4 357.9L430.9 354.1L438.2 348Z","M254.5 238.7L260.4 233L265.2 230.7L278.5 218.9L282.6 217.8L281.2 219.9L279.3 222.5L275.6 230.6L274.9 233.2L269.6 239.1L269.4 240.2L261.5 245.5L254.3 247L250.5 244.7L247.9 243.2L247.3 242L250.3 240.7L250.4 240.7L254.5 238.7Z","M236.6 257.8L241.7 263.4L239.7 266.1L236.5 271.9L226.9 277.8L222.5 282.8L216.7 287.7L213.8 290L207.1 296L194.6 309L188.7 312L179.8 321L169.4 321.7L158.2 327.9L156.2 328.3L155 328.8L151 325.4L151 325.2L161.4 316L162.3 314.3L165.7 312.4L168.6 308.8L177.5 301.7L180.6 294.9L195.8 281.3L202.7 277L203.4 273.8L208 267L224.5 258.5L226.8 256.8L229.6 256.8L236.6 257.8Z","M491.7 220.6L488.3 220.3L479.2 212.6L477.7 206.2L478.4 203.8L482.4 207L488.9 212.6L491.7 220.6Z","M501 180.4L499.7 179.6L499.2 178.5L496 169.2L494.6 161.8L494.8 158.2L497.9 159.2L500.9 170.4L500.9 172L501 180.4Z","M555.8 225.5L553.5 221.5L551 205.9L550.6 203.9L555.3 201.5L563.8 205.5L559.5 219.8L560.5 222.9L565.2 230.7L564.5 239.7L558.2 233.9L553.2 228.2L555.8 225.5Z","M544.5 258.8L535.3 258.6L531.6 258.6L523.4 270.4L518 273.8L519.1 269.6L523.8 266.6L519.9 260L525.9 257.8L524 248L519.6 242.3L528.5 247.4L530.7 248.8L539.4 240.1L546.6 233.3L545.4 238.7L543.8 243.6L539.1 251.2L546.6 249.5L553.7 252.8L554.9 261L573.2 262.7L579.8 259.4L585 265.1L586.9 275L585.3 282.8L585.5 292.2L581.2 288.1L581.6 286.2L579.5 277.8L582.1 265L576.9 264.8L566.3 269.5L556.4 271L549.2 268.4L542.9 265.6L550.9 259.2L544.5 258.8Z","M712.1 222.2L692.3 217L694.9 215.9L712.6 217.1L726 217.8L736.7 218.3L735.1 222.3L720.3 223.6L712.1 222.2Z","M248.3 366.8L253.6 360L251.5 353.2L255.6 350.4L252.4 354.1L257.2 359.3L257.2 360.6L253.7 367.5L253.3 376.6L253.6 384.2L252.2 383.5L251.2 376.4L250.5 368.6L248.3 366.8Z","M251.6 285L249.5 287.5L243 290.1L240 288.5L238.5 284.3L244.1 280L257.2 273.4L260 276.9L257.5 280.6L255.1 282.9L253.1 284.7L251.6 285Z","M640.5 49.3L643.1 49L647.5 50.3L657.4 47L668.5 40.5L671.9 35.8L657.4 26L661.7 22.8L670.4 26.8L667 21.3L693 34.3L698.7 45.3L705.3 45.8L703.2 45.7L701.2 46.7L696.2 46.1L685.1 43.1L680.3 43.5L671.4 43.8L659.4 49.3L647.6 52.7L640.5 49.3ZM680.4 37.2L690.7 39.2L681.2 32.5L680.4 37.2ZM769.3 98.8L766.4 96.9L767.1 93.4L759.8 87.7L754.5 82.2L754.3 81L755.2 77L749.1 73.1L743.5 69.8L739.6 66.6L732.3 61.4L728.7 59.4L718.8 54.4L715.9 52.7L710.6 49L709.8 45.4L718.4 45.8L717.1 40.4L710 33.2L708.8 23.8L703.2 19.1L685.8 9.7L677.6 1.6L679 -2.7L685.8 0.3L704.3 13.2L720.2 22.2L720.4 27.5L728.9 36.8L747.3 47.4L763.2 45.8L772.4 51.5L777.3 50.3L784 56.1L786.7 65.8L791.6 70.5L801.1 71L804 75.6L814.3 81L827.1 82.8L835.5 92.4L833.5 97.7L825.9 96.3L821.3 101.3L813.4 102.3L811.4 97L804.3 102.7L793.9 99.3L792.5 98.7L792.5 100.1L787 105.1L782.9 105.5L776.8 105.1L775.3 102.5L769.3 98.8Z","M665.5 586.2L663.4 592.6L662.5 600L666.5 608.7L665.4 611L659.8 601.3L652.2 608.2L649.5 611.6L646.1 602.2L646.7 595.3L639.8 591.6L640.7 590.4L647.4 588.8L647.4 584.5L650.1 582.2L651.1 583.7L648.5 592.1L649.4 597.4L651.5 605.8L654.7 603.3L656.7 600.3L660.6 596.2L661.1 588.4L661.1 585.8L659.2 582.7L660.3 579.9L671.4 579.4L675.6 575.6L680.9 572.9L698.1 572L690.8 578.1L679.5 577.1L676 580.4L665.5 586.2Z","M641.1 532.4L627.9 537L616.9 547L609 554L611.6 568L615.8 573.1L614.7 578.1L607.1 584.3L603.6 590.5L596.2 595.7L582.9 610.6L581.2 615.6L588.3 635.9L581.8 645.1L575.9 644.9L574.4 651.9L581 659.8L583.3 668.7L579.5 669.4L569.2 645.4L577.2 632.1L572.9 619.2L565.3 615.5L556.8 603.7L560.9 599.3L574 608L577.4 601.4L586.9 594.9L599.1 574.8L607.2 570.8L602.9 553.1L604.2 548.1L609.1 538.1L613.4 533.2L625.7 532.8L627.7 531.8L627.2 531.1L627.3 530.8L627 526L628.9 525.7L636.2 525L639.6 525.6L639.6 526.9L641.1 532.4Z","M213.2 453.6L199.9 454.1L197.6 456L188.2 454.2L168.9 449.5L151 450.1L130.9 453.8L124.1 450.8L119.3 452.9L115.9 460.1L101.9 465.2L96.8 471.4L90.9 469.2L87.9 462.7L77.9 463.1L72 468.4L64.2 482.9L63.1 487.5L58.7 493.5L57.2 495.4L53.5 504.4L49 512.6L44.9 515.1L44.2 507.5L44.8 501.8L45.8 498.8L48.5 493.9L48.6 486.2L51.2 483L52.4 481.1L55.3 476.3L56.7 472L58 467.4L61 463L65.8 456.7L72.3 453.8L76.5 444.4L79.2 442L81.5 438.4L88.5 432.7L94.6 431.6L97.3 433L107 429.6L116.6 423.1L118.3 419.7L124 415.4L129.7 417.8L140.1 414.7L152.4 418.8L157.9 418.9L159.7 419.1L165.5 421.6L176.1 424.6L182.1 428.7L184 428.8L186.7 429.5L189.9 430.1L194 430.8L198.4 434.3L203.9 437.8L214.1 445.6L215.5 449.6L213.2 453.6Z"],"country":"M581.7 65.2L583.4 63.4L582.1 57.7L584.3 50.1L585.7 52.8L583.6 53.6L586.4 54.8L588.9 51.3L585.9 47.2L585.5 47.5L584.7 46.6L584.1 44.8L584.1 43.8L582.2 43.6L581.3 45.4L577.8 47.2L574.9 46L574.7 44.5L571.1 45.4L569.5 46.1L568.1 47.8L566.6 47.6L567.6 52.3L559 53.5L557.9 52.5L556.9 52.8L554.9 51L554.8 51.6L554.3 53.4L554.9 54.7L552.7 51.4L553.5 49L553.1 48.7L551.3 50.1L549.5 49.4L546.8 48.5L539.9 43.1L542.2 41.4L543.3 40L539.7 35.5L542.4 31.7L550.8 27.6L551.2 25.5L549.6 22.6L551.2 19L554.9 14.1L565.1 12.2L566.5 9.8L567.9 9.8L569.4 9.1L574.5 9L575.3 9.8L577.6 8.7L576.7 0.8L580 1.9L581 3.2L586.8 3.3L586.6 4.1L587.5 4.5L587.5 4.7L586.8 6.6L586 7.6L586.6 9.1L590 15.6L592 14L592.7 14L592.7 12.9L593.7 8.8L592.9 4.5L593.6 3.2L595.2 2.6L595.3 5.5L596.3 5.5L597.4 6.7L599.4 7.4L599.6 7.3L600.9 10.1L603 16.8L610.4 14.7L611.4 15.7L613.7 18.2L613 20L609.6 20.7L607.1 25.2L608.7 28L612 29L611.7 31.2L610.8 37.2L625.7 42.7L625.2 41.3L626.4 37.7L628.8 37L626.1 35.7L626.1 34.1L625.2 33.5L619.9 32.7L620.7 30.6L620 29.1L621.6 28.2L623.3 26.1L624.9 25.6L626.4 26.1L625.9 23.7L628 22.6L629.4 25.1L630.7 29.2L630.8 30.7L633.2 30.6L633.9 30.2L636.1 30.9L637.3 33.7L642.3 33.3L642.6 33.6L643.3 35.9L641.2 36L639.4 35.3L637.7 36.6L639 38.4L637.9 41L643.1 49L643.1 49.4L647.9 51.6L657.5 48.9L675.4 39.2L691.5 41.6L696.4 45L705.3 45.8L706.5 47.6L708.1 49.4L709.1 49.1L710.6 49L727 48.1L757.4 60.5L779.5 82.6L782 83.1L793.4 85.6L793.9 99.3L797.3 103.4L801.3 110.8L803.3 111.2L807.4 112.8L815.6 114.7L813.6 117.5L813.7 125.9L814.4 129.8L818.6 137.1L817.6 138.9L813.4 141.7L810.3 141.7L807.9 142.1L801.7 151.3L795 162L793.5 163.2L790 170.3L787 173.1L787 175.3L782.8 185.2L781.1 188.1L778.3 196L777.5 202.5L781.3 212.4L784.3 222.7L785 227.5L783.2 232.2L774.5 239.5L774.4 240L775.2 243L776.6 241.5L777.4 243.7L784.3 240.2L791.9 240.8L793.6 244L795.7 242.8L797.7 242.3L799.8 241.9L801.6 240.7L802.4 240.7L803.1 239.8L804 240.1L810.5 243L811.6 242.3L812.4 240.5L820.5 240.7L823.9 242.8L826.1 242.3L826 244.2L833.5 246L842.1 247.3L842.8 247.3L846.7 250.3L849.1 252.7L849.8 252.4L853.2 255L855.5 254.8L859.8 252.2L861.2 252.8L863.2 252.8L862.1 255.5L866 259.4L866.7 262.8L864.7 265L865 265.8L863.1 268.1L863.1 270.1L863.8 273.4L862.9 275.6L864.2 278.9L863.2 280.6L864.2 280.5L869.8 283.6L873.1 285.7L876.7 287.5L881.4 286.6L882.3 287.8L886.2 287.5L891.7 292.1L894.3 291.2L898 296L899.8 298L902 299.5L903.5 304.4L909.6 304.2L910.7 305.2L911.7 308.2L913.5 310.7L916.8 308.8L917.5 308.3L921 308.6L922.8 307.3L924.4 307.7L925 308.5L926.2 307.5L927.6 307.6L935.2 303.1L938.6 302.2L941.5 302.6L941.2 301.6L941.6 300.9L941.8 298.8L942 296.7L940.5 294.9L940 293.1L943.6 285.7L947 282.2L954.9 284.7L955.7 285.4L959.9 283.7L958.4 275.6L962.9 271.2L966.6 263L972.2 262.6L978.1 260.6L981.1 265.2L984.4 268.4L983.3 272.5L985.5 273.7L985.6 273.7L989.8 274.9L993.5 276.6L997.3 281.1L997.1 281.6L997.3 286.8L994.8 293.6L992.5 296.8L994.1 308.2L992.4 310.6L993 312.3L992.2 312.9L990.8 314.1L990.6 316.8L991 318.6L989.5 322.5L986.9 324.6L984.8 324.9L984.2 325.7L983.3 327.6L986.1 331L988 337.6L978.4 345.4L981.9 353.1L979.1 354.2L974.3 361L976.7 365.2L977 370.5L978.4 373.3L980.3 376.8L987.9 375.4L988.5 374.8L996.9 382.5L998.6 383.2L997.5 385.7L996.9 386.5L997.5 388.7L996.8 390.6L996.7 394.2L997 395.4L994.6 400.1L993.9 404.7L994.2 406.2L993.3 406.7L991.3 406.9L989.9 410.3L982.3 403.7L977.7 406.1L973.8 404.1L967.4 404.3L958.7 405.2L958 404.3L955 403.6L955.6 402.5L953.4 397.6L950 396.5L948.4 395.4L946.1 397.3L944 395.2L943.5 390.8L947.3 384.7L944.2 381L943 376.7L939.6 378.8L935.8 381.4L932.8 379.8L930.6 380.4L922 384.2L920.4 385.6L918.6 386.3L912.9 384.6L912.1 386.3L912.7 387.8L912.6 391.6L911.4 395.4L907.7 396L909.2 398.6L907.5 400.7L905.3 404L903.9 405.5L900.7 406.1L900.1 408.1L901.5 411L902.2 412.9L899.7 416.9L900.3 419.6L901.2 420.2L900.3 422.2L900.3 423.3L901.1 424.1L900.1 425.6L900.3 427.6L901.1 428.4L902.2 431.8L899.6 435.5L899.6 438.6L904.6 444L910.7 445L912.5 445.4L916.2 444L921.9 443.2L923.3 448.2L924.9 447.2L926.4 455.3L922.8 456.5L918.4 459.5L918.7 460.6L918.1 462L918.8 464.8L916.6 466L915.4 467.5L914.6 467.3L914.5 469.5L913.3 473.6L920.6 484.1L924.8 487.8L924.4 489.3L926.1 490.1L925.9 491.7L929.2 497.8L922.5 506.7L918.7 508.3L914.4 508.2L910.7 507.5L908 508.6L905.3 510.6L903.3 508.5L902 505.2L902.2 503.2L903 501.4L903.7 501L902.2 495L892.4 490.6L889.6 482L889.3 479.9L887.2 473.4L889.3 468.9L889 467.6L887.2 467.8L880.7 460.8L881.5 459.3L875.9 460.4L875.2 462.6L873.9 463.2L873.4 461.7L872.1 461.8L870.2 458.5L864.2 462.4L857.3 463.7L853.5 464.8L848.5 468.8L843 471.2L839.7 472.9L832.3 468.3L829.5 471.3L830.4 473.9L829.6 474.4L830.1 480.1L828.4 482.4L826.7 487L822 486.4L817.9 484.4L815.7 485.7L813.7 486.8L812.6 488.1L807.9 488.1L805.8 487.4L800.9 486.5L796.6 484.7L794.2 483.5L793.6 482.4L791.4 483.6L784.2 473.9L783.6 474L782.3 467.9L780.6 466.4L775.9 461.5L771.9 460L772.3 459L772.1 457.6L773.6 455.8L770.9 447.2L770.5 445.6L771 440.5L771.5 431.9L772.9 429.9L772.2 426.5L769.5 426.6L769.3 425.2L771.9 425.1L772.7 417.7L771.4 417.5L770.6 418.5L766 420.8L763.9 427.7L760.9 430.8L756.3 428.8L752.7 419.1L750.2 417.1L750.1 417.3L747.8 418.5L745.1 419L739 418.9L734.5 421.1L731.9 424.2L730.9 425.4L730.7 431.1L731.7 432.7L729.1 435.8L724.9 437.3L727.9 444.3L729.9 446.5L732.2 448.1L732.3 450.9L731.8 451.2L732 452.6L731.1 453.9L731.8 455.8L731.1 460.8L731.3 462.6L732.7 465.8L735.8 466.5L735.7 468.6L736.5 470.4L734.8 472.9L735.1 474.2L736.6 475.9L735.6 477L733.3 479.8L732.5 481.5L733.3 485.4L729.4 490.1L727.6 491.3L727.1 494.2L726 494.9L726.2 496.5L725.8 500L725.2 501.3L724.7 506.2L719.2 507.2L717.7 513L715 513.8L713.4 518.6L713.3 523.4L708.6 525.9L707.7 525.7L705.6 526.3L697.3 537.5L690.2 540.3L686.5 542.8L690.2 551.8L690.3 553.2L689.9 554L688.2 556.2L688 556.4L687.8 559.8L683.9 561.3L681.6 560.7L680.4 561.8L679.2 561.8L676.3 563.8L675 564.3L674.3 566.9L675.6 575.6L676 580.4L676.9 582.8L675.5 584.1L673.1 586.1L672.2 587L669.6 587L669.7 589.5L668.6 589.8L668.1 589.4L673.7 593.4L674.4 597.1L673.3 598.8L673.6 599.5L674.8 603.7L677.1 604.4L683.8 606.1L685.6 608.7L685.5 609.4L686.6 608.7L687.4 609.2L690.1 612.6L688.5 615.5L687.7 615.4L688 616.6L686.3 618.7L685.2 620.8L683.2 620.8L681.4 624.8L681.2 627.9L680.2 630L679.2 631.1L678.4 632.2L678.9 633.5L677.4 637L678.2 637.6L677.5 638.3L675.5 637.9L675.3 638.3L674.2 639.2L669.2 637.9L670 633.7L668.4 633.6L666.5 633.5L662.1 633.3L662.2 632.4L660.9 631.2L658.9 631.2L655 634.2L653.1 634L651.3 635.2L657.2 624.5L658.6 623.4L656.7 623.3L656.1 622.3L654.1 611.6L653.1 609.9L652.2 608.2L647 602.2L647.2 593.9L639.8 591.6L636.9 588.4L636 586.7L635.3 585.8L633.6 584.6L631.4 584.8L625.7 583.3L624.9 583.7L624.6 584.4L623.5 584.2L626 576.8L631 572.5L632.8 569.7L633.2 567.4L634.4 566.7L633 565.8L634.2 564.3L638.1 556.4L637.1 556.4L634.1 554.1L627.1 549.6L626.6 550.3L616.9 547L613.9 541.5L607.7 549.5L604.2 548.1L593.2 541.1L585.3 541.7L581.7 534.9L581.1 534.8L583.4 531.4L579.6 528.8L576.5 527.1L576 523.9L574.2 521.5L572.5 519.1L567.8 510.6L565.4 509.5L564 510L559 507.2L553.8 505.9L552.8 502.2L548.2 500.3L548 499.1L548.6 498.5L549.4 496.9L551 496L546.7 489L546.2 487L547.6 483.1L547.9 481.2L550.5 477.6L552 475.3L552.6 472.6L552.8 470.1L552.2 467.3L553.3 458.7L553.7 448.5L551.2 444.8L552.2 437.5L552.3 436L548.8 431.8L547.2 432.2L547.2 431.6L542.5 433.4L539.9 434.1L537.8 434.8L535.3 435.5L534.1 436L529 437.2L528.3 438.9L522.3 444L520 444.7L518.4 444L516.5 446.7L514.3 449.7L517.5 451.5L518.2 451.6L518.9 451L520.8 456.7L519.6 459.6L513.3 464L510.8 462.9L509.9 463.4L508.8 463.8L508.1 464.9L509 466.1L507.9 468.8L508.6 469.6L508.5 469.6L505.7 471.3L500 473.3L500.2 473.9L500.3 475.9L498 478.1L498 479.2L497.2 480.4L495.9 482.5L493.2 483L486.7 485.6L486.2 485.7L483.1 483.9L481.8 483.8L481 483.8L479.1 486.1L478.5 486.4L475.8 490.4L469.7 495.1L469.7 496.6L468.5 497.1L473 499.7L473.1 500.6L475 500.6L475.6 504.1L476.1 505L478.1 507L481.3 508.1L485.8 520.8L487.2 522.2L487.1 523.9L484.9 533.3L478.3 537.3L475.8 542.7L474.5 544.9L468.8 546.9L462.7 548.2L460.3 548.6L458.3 548.3L455.7 556.7L455.5 558.5L456.2 559L456 560.5L458.5 566.6L455.6 568.2L453.4 570.7L454.6 572.8L453.1 574.7L453.7 575.6L453.5 576.9L450.6 577.9L448.4 582L445.7 580.9L441.4 582L439.7 581.5L430.7 581.7L423.8 589.1L424.8 592.3L423.8 597.1L422.3 597.6L421.9 600.8L421.9 601.2L423.7 604.1L422.9 606.3L420.8 607.5L414.9 605.9L406.7 607.3L404.8 604.8L395.3 599.7L392.6 605.1L386.5 601.7L384.8 595.5L379.8 592L371.5 590.3L367.2 589.6L365.1 590.6L358.8 589L357.3 584.7L354.5 585.3L350.9 585.9L350 588.4L351.1 592.6L350.9 593.2L349.3 595.2L348.7 594.6L344.8 592.8L340.7 592.8L338.1 594.9L336 596L334.6 597.7L334.7 601.9L331.8 601.4L331.2 602.5L328.8 602.7L326.5 606.4L321.3 610.1L319.3 609.2L317.1 612.5L311.4 611.5L310.4 611.8L306.6 607.9L303.7 609.5L300.9 609.1L295.7 605.8L291.8 612.6L287.4 616.6L285.8 615L283.9 616L281.1 615.4L278.5 616.4L276.3 619.2L275.1 624.7L274.2 625.6L270.3 624.6L269.5 624.8L267 620.3L264.7 619.5L260.7 621.6L259.8 623.5L256.9 625.9L251.9 620.6L247.8 616L247.8 614.4L245.1 609.8L240.8 605.6L239.4 598.5L233.2 589.6L235.6 588.1L235.8 587L233.6 584.8L232.2 580.4L227.6 579.1L223.6 570.7L222.8 570.9L219.9 564.1L216.9 563L217.2 560.2L216.3 559.3L215.2 560.1L214.2 559.9L211 564.5L203.6 565.4L203.1 562.9L204.8 558.4L207.1 557L206.4 555.4L207.2 553.4L205.2 550.2L208 546L208.9 540.9L206.9 540.5L205.1 541.2L198.3 540.1L196.1 538.3L190.3 539.2L188.7 537L187.2 537.3L186.5 536.8L184.9 531.2L185 530.8L188.6 523.6L189.7 522.5L188.5 517.7L189.2 512.1L191.6 506.9L195.1 503.4L199.1 499L199 497.6L200.2 495.4L201.2 490.6L200 487.5L198.9 486.9L197.4 487.6L193.7 484.4L193.6 482.4L191.3 479.5L188.5 477.7L187.1 478L183.6 473.8L181.4 469.2L180.5 466.7L180.8 464.7L185.2 462.8L188.3 457.7L188.2 454.2L191.6 443.6L161 434.9L125.3 434.2L104.7 447.2L84.8 451.1L66.7 465L64.2 470.4L62.1 475L59.4 480.6L64.2 482.9L65.9 483.9L65.5 484.3L65.8 486.2L66.5 487.1L66.5 487.2L64.8 489.2L66.1 496.5L69.7 501.2L73.6 498.5L76 498.5L77.3 498.9L79.4 498.5L79 498.8L79.1 500.5L79.3 502.4L75.3 509L71.9 511.6L65 514.4L64.6 515L62.6 514.4L61.7 515.4L60.3 516.1L57 518.9L54.8 521.7L52.1 523.5L48.3 530.5L43.4 533.9L43 534.2L41 535.4L37.8 534.9L31.3 532L27.6 532.8L22.5 532.2L21.7 535.3L19.3 537.1L19 537.5L16.5 535.5L14.5 534.8L12 535.2L9.8 534.4L7.4 535.1L4.2 538.9L3.5 539.1L2.5 538.9L1.5 538.3L3.7 536.7L3.4 534.2L5.9 529.3L7.2 525.3L7.8 525L8.6 525.9L9.5 523.9L3.2 517.5L5.5 511.8L6.4 511.1L9.7 511.5L9.3 509.3L11.2 510.1L13.3 507.2L14.1 507.2L14.8 506.3L18.5 504.2L23 504.2L24.8 501.9L26.5 503.3L33.5 504.5L38.3 500.3L37.5 496.9L37.5 495.7L35.4 494L33.9 491.4L33.7 489.3L37.3 486.2L37.8 485.3L37.3 481.9L38.5 478.8L38.8 478.8L39 477.6L40.1 476.5L41.7 473.3L41.3 473L43.9 470.7L45.9 468L48.6 463L46 458.9L41 456.2L36.1 452.3L36.2 453.3L25.2 447.1L27.6 442.1L29.7 439.6L30.1 438.4L27.6 435.2L27.3 433L32.5 426.1L36 417L45.5 405.6L35.6 395.6L37.9 393.2L41.7 389L50.5 382.9L52.8 380.1L55.1 377.1L59.4 373.6L62.5 370.4L70.2 363.1L70.4 361.5L78.7 356.4L82.4 354L88.6 351.1L92.8 346.7L92.5 346.2L95.9 345.7L97.2 343.7L97 343.2L97.9 340.6L100 339.9L102.8 339L105.9 337.6L107.6 334.6L110.5 330.7L106.7 323.2L105.9 319.9L108 318.6L107.8 316.1L112.3 307.3L113.2 294.8L106.3 282.6L114.8 273.9L118 270.2L122.4 270.5L135 266.2L141.3 262.6L146.8 262.3L152.7 257.5L160.2 248.3L164.8 247.2L167 241L163.2 238.3L166.7 234.2L165.6 233.5L170 230.5L170.7 230.1L173.6 230.6L174.6 229.9L173.8 224.7L179.3 221L185.3 218.8L190.3 216.1L193.3 212.6L196.2 210.1L200 206.6L196.1 204.6L203.3 200.1L203.2 198.8L204.6 195.4L206.7 193.8L216.2 185.5L218.1 184.7L221.2 181.6L220 176.7L220.4 173.3L220.7 165.7L224 165.6L225.1 166L225.8 164.5L231.7 162.9L232.6 162.9L233.1 156.6L238.5 154.2L241 154.7L242.6 151.5L244.5 149.3L241.9 148.1L242.5 146.7L240.5 142.7L238.4 141.5L235.5 140.7L234.9 139.9L233.9 140.3L233.7 139.9L230.1 142.9L220.3 144.1L218.2 144.8L213.6 145.6L208.8 144.8L208 144.7L207 145.6L204.5 146.5L204.3 144.8L205.7 141.8L205.4 139.8L207.9 137.1L211.6 135.6L211.1 132.4L212.5 131.6L212 129.7L213.2 129.1L213.6 129.5L217.5 129.1L217.6 120.4L221.7 120.4L223 119.7L224.4 116.1L228.8 115.8L231.2 113.2L230.5 111.9L231.2 111.4L231 109.7L228.4 103.2L227.2 100.9L228 101.2L231.1 99.1L236.3 97.7L239.1 99.9L240.8 99.7L244.2 100.6L247.4 102.9L255.5 100.7L264 100L273.9 101.3L275.2 101L275.4 101.8L270.3 110.6L270.1 112.5L268.4 117.3L276.3 120L280.6 118.4L282.8 119.3L284.8 122.6L286.8 123.5L297.6 118.8L302.6 118.5L302.7 118.4L303.5 117.9L305.4 118L314.7 121L319.5 119.8L319.5 119L323.5 116.3L325.1 114L328.8 111.4L331 108.6L331.2 107.8L330 107L329.4 107.4L328.5 106L323.5 105.5L326.5 99.7L330.9 102.5L334.5 105.3L338.1 104.8L341 102.2L341.3 101.2L343.3 100.1L343.3 98.2L342.9 96L344.6 93.6L345 94.2L346.1 94.2L347.8 90.2L346.2 88.8L345.1 88L341.4 89.9L340.7 87.8L341.9 85.3L345.1 84.3L352.2 78.7L353 78.4L353.8 76.8L353.5 75.8L355.4 74.2L360.4 70.2L363.9 71.9L363.9 74.1L367 74.4L368.2 73.6L372.9 67.9L379.4 69.5L383.4 66.8L380.6 72.5L382.5 76.1L379.4 78.1L379.9 78.6L378.3 77.9L374.9 79L373.5 79.8L370.8 78.5L370.3 79.5L374.2 84L379.4 88.3L387.9 86.4L396.4 84.6L403.2 82L406.7 79L411 71.1L420.1 71L428.3 72.1L431.3 76.9L430.4 79.6L432.6 83.8L435.9 84L438.8 85L441 80.7L442 80.4L450.6 81L455.1 82.9L460.9 81.3L462.3 80.1L466.5 78.5L472.1 79.5L475.6 72.2L478.5 72.4L480.8 72.1L483.2 68.6L487.2 68.8L489.1 66.3L493.4 61.7L495.1 60.5L499.4 62L500 64.8L508.2 62.6L512.3 63.2L514.2 63.7L515.7 68.2L515.6 68.7L522.1 75.8L535.1 78.1L537 75L538.6 74.3L542.3 76.4L544.5 77.4L546.9 77.5L551 75.9L552.8 75.9L557.1 74.3L557.8 74.1L559.5 73L557.8 71L553.8 72.1L553 70.8L552.1 69.4L551.3 67.9L553.7 65.8L554.4 64.8L554.2 64.3L555.8 63.5L557 62.6L559.3 62.3L562.3 59.3L564 59.5L563.5 58.8L564.3 56.7L564.1 56.1L565.3 55.9L569.1 57L569.2 58.6L570.1 58.3L573.3 59.1L574.5 61.6L575.9 61.4L576.3 63L575.3 63.8L574.5 67.1L577.1 68.4L577.6 68L578.8 68.2L580 66.4L581.7 65.2ZM663.4 592.6L665.2 593.1L666.1 590L665.7 586.3L665.5 586.2L663.4 592.6ZM596.6 39.4L598.2 39.7L602.4 36.3L605 37.5L608.5 37.9L608.5 36.5L607.3 34.5L605.3 30.3L605 30L604.5 30.2L604.1 30.4L602.4 31.1L601.6 32.1L600.6 30.9L596.8 30.6L598.9 33.3L598.9 35.5L597.7 37.4L596.7 38.7L596.6 39.4Z"};
+const PK = Math.cos(46.8 * Math.PI / 180), PS = 1000 / ((10.5 - 5.95) * PK);
+const P = (lat, lon) => [Math.round((lon - 5.95) * PK * PS), Math.round((47.81 - lat) * PS)];
+/* cantoni: numero UST, sigla, nome, capitale, km² (scheda), periodo di entrata (scheda) */
+const CT = [
+[1, 'ZH', 'Zurigo', 'Zurigo (Zürich)', 1700, 1353], [2, 'BE', 'Berna', 'Berna (Bern)', 5900, 1353], [3, 'LU', 'Lucerna', 'Lucerna (Luzern)', 1500, 1353],
+[4, 'UR', 'Uri', 'Altdorf', 1100, 1291], [5, 'SZ', 'Svitto', 'Svitto (Schwyz)', 900, 1291], [6, 'OW', 'Obvaldo', 'Sarnen', 500, 1291],
+[7, 'NW', 'Nidvaldo', 'Stans', 270, 1291], [8, 'GL', 'Glarona', 'Glarona (Glarus)', 680, 1353], [9, 'ZG', 'Zugo', 'Zugo (Zug)', 240, 1353],
+[10, 'FR', 'Friborgo', 'Friborgo (Fribourg)', 1600, 1513], [11, 'SO', 'Soletta', 'Soletta (Solothurn)', 800, 1513], [12, 'BS', 'Basilea Città', 'Basilea (Basel)', 37, 1513],
+[13, 'BL', 'Basilea Campagna', 'Liestal', 500, 1513], [14, 'SH', 'Sciaffusa', 'Sciaffusa (Schaffhausen)', 290, 1513], [15, 'AR', 'Appenzello Esterno', 'Herisau', 240, 1513],
+[16, 'AI', 'Appenzello Interno', 'Appenzello (Appenzell)', 170, 1513], [17, 'SG', 'San Gallo', 'San Gallo (St. Gallen)', 2000, 1803], [18, 'GR', 'Grigioni', 'Coira (Chur)', 7100, 1803],
+[19, 'AG', 'Argovia', 'Aarau', 1400, 1803], [20, 'TG', 'Turgovia', 'Frauenfeld', 1000, 1803], [21, 'TI', 'Ticino', 'Bellinzona', 2800, 1803],
+[22, 'VD', 'Vaud', 'Losanna (Lausanne)', 3200, 1803], [23, 'VS', 'Vallese', 'Sion', 5200, 1815], [24, 'NE', 'Neuchâtel', 'Neuchâtel', 800, 1815],
+[25, 'GE', 'Ginevra', 'Ginevra (Genève)', 280, 1815], [26, 'JU', 'Giura', 'Delémont', 830, 1979]
+].map(([id, s, n, cap, km, y]) => ({ id, s, n, cap, km, y }));
+const CTi = id => CT.find(c => c.id === id);
+const PER = [[1291, '#f5c400', 'Svizzera primitiva'], [1353, '#f07c1a', 'Svizzera degli 8 cantoni'], [1513, '#3fa34d', 'Svizzera dei 13 (15) cantoni'], [1803, '#d6338a', 'Atto di mediazione'], [1815, '#5b4bd1', 'Congresso di Vienna'], [1979, '#9aa3b5', 'Nasce il Giura']];
+const CAPS = { 'Altdorf': [46.881, 8.644], 'Liestal': [47.484, 7.735], 'Svitto': [47.021, 8.653], 'Sarnen': [46.896, 8.245], 'Stans': [46.958, 8.366], 'Glarona': [47.040, 9.068], 'Herisau': [47.386, 9.279], 'Appenzello': [47.331, 9.409], 'Frauenfeld': [47.557, 8.899], 'Soletta': [47.208, 7.537] };
+/* le 33 località della scheda: nome, lat, lon, regione (A Altipiano, B Giura, C Alpi), acqua (1 vicino, 2 lontano), nota */
+const LOC = [
+['Delémont', 47.365, 7.344, 'B', 1], ['Aarau', 47.392, 8.044, 'A', 1], ['Winterthur', 47.500, 8.724, 'A', 2], ['Locarno', 46.170, 8.795, 'C', 1],
+['Basilea', 47.560, 7.588, '?', 1, 'È sul Reno, nella pianura del Reno: non è né Altipiano né Alpi. Sulla scheda Giona l’ha segnata con l’asterisco «zona Reno».'],
+['Sciaffusa', 47.697, 8.635, '?', 1, 'È sul Reno, a nord: come Basilea non rientra bene in nessuna delle tre regioni. Sulla scheda c’è l’asterisco «zona Reno».'],
+['Baden', 47.473, 8.307, 'A', 1], ['La Chaux-de-Fonds', 47.099, 6.826, 'B', 2], ['Zurigo', 47.377, 8.540, 'A', 1], ['Friborgo', 46.806, 7.161, 'A', 1],
+['Kreuzlingen', 47.650, 9.175, 'A', 1], ['Altdorf', 46.881, 8.644, 'C', 1], ['Interlaken', 46.686, 7.863, 'C', 1], ['Morges', 46.511, 6.498, 'A', 1],
+['Sierre', 46.292, 7.535, 'C', 1], ['Bienne', 47.137, 7.247, 'A', 1],
+['San Gallo', 47.424, 9.377, 'A', '?', 'È sull’Altipiano, ma non è su un grande fiume o lago: probabilmente va «lontano da fiumi e laghi». Chiedete alla maestra.'],
+['Ginevra', 46.204, 6.143, 'A', 1], ['Lugano', 46.004, 8.951, 'C', 1], ['Sion', 46.233, 7.360, 'C', 1], ['Neuchâtel', 46.990, 6.929, 'A', 1], ['Thun', 46.758, 7.628, 'A', 1],
+['Zugo', 47.166, 8.516, 'A', 1], ['Yverdon-les-Bains', 46.778, 6.641, 'A', 1], ['Coira', 46.850, 9.532, 'C', 1], ['Lucerna', 47.050, 8.309, 'A', 1], ['Nyon', 46.383, 6.240, 'A', 1],
+['Chiasso', 45.832, 9.031, '?', '?', 'È al confine, all’inizio della Pianura Padana (asterisco sulla scheda): non è sulle Alpi vere e proprie e non è su un grande fiume o lago.'],
+['Olten', 47.350, 7.903, 'A', 1], ['Bellinzona', 46.192, 9.017, 'C', 1], ['Losanna', 46.520, 6.633, 'A', 1], ['Berna', 46.948, 7.447, 'A', 1], ['Vevey', 46.463, 6.843, 'A', 1]
+].map(([n, la, lo, r, w, nota], i) => ({ i: i + 1, n, xy: P(la, lo), r, w, nota }));
+const REG = { A: 'Altipiano (pianura)', B: 'Giura (collina)', C: 'Alpi (montagna)' };
+/* confini semplificati delle tre regioni naturali, come le fasce della scheda */
+const JURA_L = [[46.40, 6.05], [46.62, 6.33], [46.83, 6.62], [47.02, 6.92], [47.17, 7.25], [47.25, 7.55], [47.37, 7.88], [47.50, 8.15], [47.62, 8.35]];
+const ALPI_L = [[45.95, 6.05], [46.18, 6.45], [46.36, 6.80], [46.62, 7.45], [46.80, 7.80], [46.98, 8.22], [47.10, 8.62], [47.25, 9.10], [47.40, 9.55], [47.55, 9.75]];
+const CT_TABLE = `<table class="tb"><tr><th>Sigla</th><th>Cantone</th><th>Capitale</th></tr>${CT.slice().sort((a, b) => a.n.localeCompare(b.n)).map(c => `<tr><td><b>${c.s}</b></td><td>${c.n}</td><td>${c.cap}</td></tr>`).join('')}</table>`;
+const PER_TABLE = `<table class="tb"><tr><th>Anno</th><th>Cantoni</th><th>Chi entra</th></tr>
+<tr><td><b>1291</b><br>Svizzera primitiva</td><td>3</td><td>Uri, Svitto, Untervaldo (che poi sarà diviso in Nidvaldo e Obvaldo)</td></tr>
+<tr><td><b>1353</b></td><td>8</td><td>Lucerna (1332), Zurigo (1351), Glarona e Zugo (1352), Berna (1353)</td></tr>
+<tr><td><b>1513</b></td><td>15</td><td>Friborgo e Soletta (1481), Basilea Campagna, Basilea Città e Sciaffusa (1501), Appenzello Esterno e Interno (1513)</td></tr>
+<tr><td><b>1803</b></td><td>21 (22)</td><td>San Gallo, Argovia, Turgovia, Ticino, Vaud e Grigioni</td></tr>
+<tr><td><b>1815</b></td><td>25</td><td>Vallese, Neuchâtel e Ginevra</td></tr>
+<tr><td><b>1979</b></td><td>26</td><td>il Giura, prima parte del cantone di Berna, diventa indipendente</td></tr></table>`;
+const POT_TABLE = `<table class="tb"><tr><th></th><th>Legislativo<br><small>fa le leggi</small></th><th>Esecutivo<br><small>governa</small></th><th>Giudiziario<br><small>giudica</small></th></tr>
+<tr><td><b>Confederazione</b><br>(Berna, Palazzo federale)</td><td><b>Assemblea federale</b> = Consiglio nazionale (<b>200</b> membri) + Consiglio degli Stati (<b>46</b> membri)</td><td><b>Consiglio federale</b>: <b>7</b> consiglieri federali</td><td><b>Tribunale federale</b> di Losanna</td></tr>
+<tr><td><b>Cantone</b><br>(Ticino: Bellinzona)</td><td><b>Parlamento cantonale</b>: in Ticino il <b>Gran Consiglio</b>, <b>90</b> membri</td><td><b>Consiglio di Stato</b>: da 5 a 7 membri; in Ticino <b>5</b></td><td><b>Tribunale cantonale</b></td></tr>
+<tr><td><b>Comune</b><br>(es. Mendrisio)</td><td><b>Consiglio comunale</b> (Mendrisio: 60 membri) o, nei piccoli Comuni, <b>Assemblea comunale</b></td><td><b>Municipio</b>, eletto dal popolo</td><td><b>Tribunale distrettuale</b></td></tr></table>`;
+/* cartina in SVG */
+const lineXY = L => L.map(([la, lo]) => P(la, lo));
+const polyJ = () => { const l = lineXY(JURA_L); return 'M' + [[-60, l[0][1]], ...l, [l[l.length - 1][0], -60], [-60, -60]].map(p => p.join(' ')).join('L') + 'Z'; };
+const polyA = () => { const l = lineXY(ALPI_L); return 'M' + [[-60, l[0][1]], ...l, [1060, l[l.length - 1][1]], [1060, 720], [-60, 720]].map(p => p.join(' ')).join('L') + 'Z'; };
+let MAPN = 0;
+function mapSVG(o = {}) {
+  const k = ++MAPN, fill = o.fill || (() => 'var(--cn)');
+  return `<svg class="gsvg" viewBox="-12 -12 1024 670" role="img" aria-label="${o.label || 'Cartina della Svizzera'}">
+<defs><clipPath id="cp${k}"><path d="${MAP.country}"/></clipPath></defs>
+<path d="${MAP.country}" class="cty"/>
+${o.regions ? `<g clip-path="url(#cp${k})"><path d="${MAP.country}" fill="#cfe9a8"/><path d="${polyJ()}" fill="#f6dd7a"/><path d="${polyA()}" fill="#d9b8e8"/></g>` : ''}
+<g class="cns">${MAP.cant.map(([id, d]) => `<path d="${d}" class="cn${o.regions ? ' thin' : ''}" data-id="${id}" fill="${o.regions ? 'none' : fill(id)}"><title>${CTi(id).n}</title></path>`).join('')}</g>
+<g class="lks">${MAP.lakes.map(d => `<path d="${d}"/>`).join('')}</g>
+${(o.dots || []).map(d => `<g class="dot${d.cls ? ' ' + d.cls : ''}" data-i="${d.i}" transform="translate(${d.xy[0]} ${d.xy[1]})"><circle r="${d.r || 9}"/>${d.t ? `<text y="${d.ty || 4}">${d.t}</text>` : ''}</g>`).join('')}
+<g class="fx"></g></svg>`;
+}
+const mapBox = (inner, extra = '') => `<div class="gwrap"><div class="gsc">${inner}</div><div class="row gtools"><button type="button" class="btn gz">🔍 Ingrandisci</button>${extra}</div></div>`;
+const zoomable = box => box.querySelectorAll('.gz').forEach(b => b.addEventListener('click', () => { const w = b.closest('.gwrap'); const z = w.classList.toggle('zoom'); b.textContent = z ? '🔍 Rimpicciolisci' : '🔍 Ingrandisci'; }));
+function PIC(n) {
+  const base = `<path d="${MAP.country}" fill="#fff" stroke="#14213d" stroke-width="5"/>`;
+  let inner = '';
+  if (n === 1) inner = `<path d="${MAP.country}" fill="#fff4e0" stroke="#14213d" stroke-width="5"/><g transform="translate(500 330)"><circle r="150" fill="#fff" stroke="#e07b00" stroke-width="8" opacity=".95"/><path d="M0-135L22 0 0 135-22 0Z" fill="#e07b00"/><path d="M-135 0L0-22 135 0 0 22Z" fill="#f5b301"/><path d="M0-135L22 0H-22Z" fill="#d93a2f"/><circle r="12" fill="#14213d"/>${[['N', 0, -175], ['S', 0, 200], ['E', 185, 12], ['O', -185, 12]].map(([t, x, y]) => `<text x="${x}" y="${y}" text-anchor="middle" font-size="56" font-weight="800" fill="#14213d" font-family="Baloo 2,sans-serif">${t}</text>`).join('')}</g><circle cx="1010" cy="300" r="40" fill="#ffd23f"/>`;
+  if (n === 2) inner = `<defs><clipPath id="pc2"><path d="${MAP.country}"/></clipPath></defs><g clip-path="url(#pc2)"><path d="${MAP.country}" fill="#cfe9a8"/><path d="${polyJ()}" fill="#f6dd7a"/><path d="${polyA()}" fill="#d9b8e8"/></g><path d="${MAP.country}" fill="none" stroke="#14213d" stroke-width="5"/>${MAP.lakes.map(d => `<path d="${d}" fill="#5aa9e6"/>`).join('')}${LOC.filter(l => /Berna|Zurigo|Losanna|Ginevra|Lucerna|Lugano/.test(l.n)).map(l => `<circle cx="${l.xy[0]}" cy="${l.xy[1]}" r="13" fill="#d93a2f" stroke="#fff" stroke-width="4"/>`).join('')}`;
+  if (n === 3) inner = `${MAP.cant.map(([id, d]) => `<path d="${d}" fill="${PER.find(p => p[0] === CTi(id).y)[1]}" stroke="#fff" stroke-width="3"/>`).join('')}${MAP.lakes.map(d => `<path d="${d}" fill="#5aa9e6"/>`).join('')}`;
+  if (n === 4) inner = `${MAP.cant.map(([id, d]) => `<path d="${d}" fill="#f4f6fb" stroke="#9aa3b5" stroke-width="2"/>`).join('')}<path d="${MAP.country}" fill="none" stroke="#14213d" stroke-width="5"/><g transform="translate(330 210)"><rect x="-80" y="-80" width="160" height="160" rx="14" fill="#d52b1e"/><path d="M-16-56h32v40h40v32h-40v40h-32v-40h-40v-32h40z" fill="#fff"/></g><text x="640" y="250" font-size="90" font-weight="800" fill="#2a5fd0" font-family="Baloo 2,sans-serif">1848</text>`;
+  return `<svg viewBox="-60 -40 1120 725" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Cartina della Svizzera">${n === 1 || n === 4 ? '' : ''}${inner}</svg>`;
+}
+
+const CH = [
+{
+id: 'cap1', n: 1, c: '#e07b00', title: 'I punti cardinali', wid: 'bussola',
+sub: 'Nord, Sud, Est, Ovest e i loro sinonimi.',
+pic: PIC(1),
+sections: [
+['I quattro punti cardinali', `<p class="dub"><b>⚠ Da controllare</b> Per questo argomento non abbiamo ancora le pagine di scuola: qui c’è quello che si studia di solito. Confrontate i sinonimi con il quaderno.</p>
+<p>I <span class="k">punti cardinali</span> sono quattro: <b>Nord</b> (N), <b>Est</b> (E), <b>Sud</b> (S) e <b>Ovest</b> (O). Servono per <b>orientarsi</b>, cioè per sapere in che direzione andare.</p>
+<p>Sulle carte geografiche di solito il <b>Nord è in alto</b>, il Sud in basso, l’Est a destra e l’Ovest a sinistra.</p>
+<p><i>(In più)</i> La <b>bussola</b> ha un ago calamitato che punta sempre verso il Nord.</p>`, 'Nord in alto, Sud in basso, Est a destra, Ovest a sinistra.'],
+['I sinonimi', `<p>Ogni punto cardinale ha altri nomi, i <span class="k">sinonimi</span>:</p>
+<table class="tb"><tr><th>Punto</th><th>Sinonimi</th><th>Aggettivo</th></tr>
+<tr><td><b>Nord</b></td><td>Settentrione, Mezzanotte</td><td>settentrionale</td></tr>
+<tr><td><b>Sud</b></td><td>Meridione, Mezzogiorno</td><td>meridionale</td></tr>
+<tr><td><b>Est</b></td><td>Oriente, Levante</td><td>orientale</td></tr>
+<tr><td><b>Ovest</b></td><td>Occidente, Ponente</td><td>occidentale</td></tr></table>
+<p>Esempio: «la Svizzera <b>meridionale</b>» vuol dire la Svizzera del Sud, cioè il Ticino.</p>`, 'Nord = Settentrione = Mezzanotte. Sud = Meridione = Mezzogiorno. Est = Oriente = Levante. Ovest = Occidente = Ponente.'],
+['Perché si chiamano così', `<p><i>(In più)</i> I nomi vengono dal <b>sole</b>:</p>
+<ul><li><b>Levante</b>: il sole «si leva», cioè sorge, a <b>Est</b>;</li>
+<li><b>Ponente</b>: il sole «si pone», cioè tramonta, a <b>Ovest</b>;</li>
+<li><b>Mezzogiorno</b>: a mezzogiorno, da noi, il sole è verso <b>Sud</b>;</li>
+<li><b>Mezzanotte</b>: è la direzione opposta, il <b>Nord</b>.</li></ul>
+<p><i>Settentrione</i> viene dal latino: sono le sette stelle dell’Orsa, che si vedono verso Nord.</p>`, 'Il sole sorge a Levante (Est), è a Mezzogiorno verso Sud e tramonta a Ponente (Ovest).'],
+['I punti intermedi', `<p><i>(In più)</i> Tra i quattro punti ci sono i punti <b>intermedi</b>: <b>Nord-Est</b>, <b>Sud-Est</b>, <b>Sud-Ovest</b> e <b>Nord-Ovest</b>.</p>
+<p>In Svizzera: il <b>Ticino</b> è a Sud, <b>Sciaffusa</b> e <b>Basilea</b> sono a Nord, <b>Ginevra</b> è a Sud-Ovest, i <b>Grigioni</b> sono a Est.</p>`, 'Tra Nord ed Est c’è il Nord-Est, e così via.']
+],
+keywords: ['Nord', 'Sud', 'Est', 'Ovest', 'Settentrione', 'Mezzogiorno', 'Levante', 'Ponente', 'Orientarsi'],
+frasi: ['I punti cardinali sono Nord, Est, Sud e Ovest.', 'Nord = Settentrione = Mezzanotte; Sud = Meridione = Mezzogiorno.', 'Est = Oriente = Levante; Ovest = Occidente = Ponente.', 'Il sole sorge a Est e tramonta a Ovest.'],
+vocab: [
+['I punti e i sinonimi', [['Punti cardinali', 'Le quattro direzioni principali: Nord, Est, Sud, Ovest.'], ['Orientarsi', 'Capire dove ci si trova e in che direzione andare.'], ['Settentrione', 'Altro nome del Nord.'], ['Mezzanotte', 'Altro nome del Nord.'], ['Meridione', 'Altro nome del Sud.'], ['Mezzogiorno', 'Altro nome del Sud.'], ['Oriente', 'Altro nome dell’Est.'], ['Levante', 'Altro nome dell’Est: dove il sole si leva.'], ['Occidente', 'Altro nome dell’Ovest.'], ['Ponente', 'Altro nome dell’Ovest: dove il sole tramonta.']]],
+['Strumenti', [['Bussola', 'Strumento con un ago che punta sempre a Nord.'], ['Sinonimo', 'Una parola che vuol dire la stessa cosa di un’altra.'], ['Punti intermedi', 'Le direzioni tra due punti cardinali, come il Nord-Est.']]]
+],
+fey: [
+['Quali sono i quattro punti cardinali? Dove sono su una carta?', 'Nord in alto, Sud in basso, Est a destra, Ovest a sinistra.'],
+['Dimmi due sinonimi per ogni punto cardinale.', 'Nord: Settentrione, Mezzanotte. Sud: Meridione, Mezzogiorno. Est: Oriente, Levante. Ovest: Occidente, Ponente.'],
+['Perché l’Est si chiama Levante e l’Ovest Ponente?', 'A Est il sole si leva (sorge), a Ovest si pone (tramonta).'],
+['In che parte della Svizzera si trova il Ticino? E Basilea?', 'Il Ticino a Sud (meridionale), Basilea a Nord (settentrionale).']
+],
+quiz: [
+['Un altro nome del Nord è…', ['Meridione', 'Settentrione', 'Levante'], 1, 'Meridione è il Sud, Levante l’Est.'],
+['Il Levante è…', ['L’Est', 'L’Ovest', 'Il Sud'], 0, 'Il sole si leva a Est.'],
+['Il Ponente è…', ['Il Nord', 'L’Ovest', 'L’Est'], 1, 'Il sole tramonta (si pone) a Ovest.'],
+['Il Mezzogiorno è…', ['Il Sud', 'Il Nord', 'L’Ovest'], 0, 'A mezzogiorno il sole è verso Sud.'],
+['Occidente vuol dire…', ['Est', 'Ovest', 'Nord'], 1, 'Oriente è l’Est.'],
+['Su una carta, l’Est è…', ['In alto', 'A destra', 'A sinistra'], 1, 'Il Nord è in alto, l’Ovest a sinistra.'],
+['Il Ticino si trova nella Svizzera…', ['Settentrionale', 'Meridionale', 'Occidentale'], 1, 'Meridionale = del Sud.']
+],
+order: [['Gira in senso orario partendo dal Nord', ['Nord', 'Nord-Est', 'Est', 'Sud-Est', 'Sud', 'Sud-Ovest', 'Ovest', 'Nord-Ovest']]]
+},
+{
+id: 'cap2', n: 2, c: '#2f8a3e', title: 'I fattori di insediamento', wid: 'localita',
+sub: 'Perché le città svizzere sono proprio lì e non altrove.',
+pic: PIC(2),
+sections: [
+['Perché proprio lì?', `<p>Conosciamo la posizione delle principali località svizzere. Ma un geografo non si accontenta di sapere <b>dove</b> si trova una città: si chiede anche <b>«perché proprio lì e non altrove?»</b>.</p>
+<p>I <span class="k">fattori di insediamento</span> (o di <b>localizzazione</b>) sono le <b>qualità naturali del territorio</b> che hanno favorito l’<b>insediamento</b> delle persone, cioè il fatto che le persone ci vadano a vivere.</p>`, 'Fattori di insediamento = i motivi naturali per cui la gente è andata a vivere in un posto.'],
+['Le tre regioni naturali', `<p>La Svizzera ha tre <span class="k">regioni naturali</span>:</p>
+<ul><li>il <b>Giura</b>: colline, a Nord-Ovest (es. Delémont, La Chaux-de-Fonds);</li>
+<li>l’<b>Altipiano</b>: la parte più pianeggiante, al centro, tra il lago Lemano e il lago di Costanza (es. Berna, Zurigo, Losanna);</li>
+<li>le <b>Alpi</b>: le montagne, a Sud e a Est (es. Sion, Coira, Bellinzona).</li></ul>
+<p><i>(In più)</i> Le Alpi occupano circa il 60% della Svizzera, l’Altipiano circa il 30% e il Giura circa il 10%.</p>`, 'Giura = colline. Altipiano = pianura in mezzo. Alpi = montagne.'],
+['La tabella delle 33 località', `<p>Sulla scheda abbiamo diviso 33 località in:</p>
+<ul><li><b>A</b> in pianura (Altipiano), <b>B</b> in collina (Giura), <b>C</b> in montagna (Alpi);</li>
+<li><b>1</b> vicino a un fiume o a un lago, <b>2</b> lontano da fiumi e laghi.</li></ul>
+<p>Risultato: quasi tutte sono <b>A1</b>, cioè <b>sull’Altipiano e vicino all’acqua</b>. Prova con la cartina qui sotto!</p>
+<p class="dub"><b>⚠ Da controllare</b> Quattro località sono casi speciali: <b>Basilea</b> e <b>Sciaffusa</b> sono sul Reno («zona Reno»), <b>Chiasso</b> è all’inizio della Pianura Padana, <b>San Gallo</b> è sull’Altipiano ma non vicino a un grande fiume o lago. Chiedete alla maestra come vanno segnate.</p>`, 'Quasi tutte le città sono sull’Altipiano, vicino a un lago o a un fiume.'],
+['Le conclusioni', `<p>Osservando dove sono le città, vediamo l’importanza di due fattori: <b>le regioni pianeggianti (l’Altipiano)</b> e <b>la vicinanza di laghi e fiumi</b>.</p>
+<ul><li><b>La pianura</b> favorisce l’insediamento perché è più facile da sfruttare per l’<b>agricoltura</b> e per l’<b>industria</b>, e di solito ha un <b>clima più mite</b>. Offre spazio per le attività umane, le case e le <b>vie di comunicazione</b>.</li>
+<li><b>I laghi e i fiumi</b> erano fondamentali in passato per la <b>pesca</b> e il <b>trasporto delle merci</b>, ma anche per l’agricoltura e l’energia. Oggi sono anche un’importante <b>attrazione turistica</b>.</li></ul>
+<p>Per ora abbiamo visto solo i <b>fattori naturali</b>. Più avanti studieremo anche quelli <b>economici</b>.</p>`, 'Pianura: facile da coltivare e costruire, clima mite. Acqua: pesca, trasporti, energia e oggi turismo.']
+],
+keywords: ['Perché proprio lì?', 'Fattori di insediamento', 'Giura', 'Altipiano', 'Alpi', 'Vicino all’acqua', 'Pianura', 'Laghi e fiumi', 'Turismo'],
+frasi: ['I fattori di insediamento sono le qualità naturali del territorio che hanno favorito l’insediamento delle persone.', 'La Svizzera ha tre regioni naturali: Giura, Altipiano e Alpi.', 'La maggior parte delle città si trova sull’Altipiano, vicino a un lago o a un fiume.', 'La pianura è facile da sfruttare per agricoltura e industria e ha un clima più mite.', 'Laghi e fiumi servivano per pesca e trasporti; oggi attirano anche i turisti.'],
+vocab: [
+['Le parole dell’insediamento', [['Insediamento', 'Un luogo dove le persone vanno a vivere e costruiscono le case.'], ['Insediarsi', 'Andare a vivere in un posto e restarci.'], ['Fattore', 'Un motivo, una causa che fa succedere qualcosa.'], ['Localizzazione', 'Il posto dove si trova qualcosa.'], ['Località', 'Un paese o una città.'], ['Territorio', 'Un pezzo di terra con le sue caratteristiche.']]],
+['Il territorio', [['Regione naturale', 'Una parte del paese con lo stesso tipo di territorio.'], ['Altipiano', 'La zona più pianeggiante della Svizzera, al centro.'], ['Giura', 'La regione di colline a Nord-Ovest della Svizzera.'], ['Alpi', 'Le grandi montagne a Sud e a Est della Svizzera.'], ['Idrografia', 'L’insieme delle acque di un paese: fiumi e laghi.'], ['Clima mite', 'Un clima non troppo freddo e non troppo caldo.'], ['Vie di comunicazione', 'Strade, ferrovie e vie d’acqua.'], ['Attrazione turistica', 'Un posto che attira i turisti.']]]
+],
+fey: [
+['Che cosa sono i fattori di insediamento?', 'Le qualità naturali del territorio che hanno favorito l’insediamento delle persone.'],
+['Quali sono le tre regioni naturali della Svizzera? Dove sono?', 'Giura (colline, Nord-Ovest), Altipiano (pianura, al centro), Alpi (montagne, Sud ed Est).'],
+['Dove si trova la maggior parte delle città svizzere?', 'Sull’Altipiano, vicino a un lago o a un fiume.'],
+['Perché la pianura favorisce l’insediamento?', 'È più facile da sfruttare per agricoltura e industria, ha un clima più mite e c’è spazio per case e vie di comunicazione.'],
+['A che cosa servivano laghi e fiumi? E oggi?', 'Pesca, trasporto delle merci, agricoltura, energia. Oggi sono anche un’attrazione turistica.']
+],
+quiz: [
+['Che cosa si chiede un geografo?', ['Solo dove si trova una città', 'Perché una città è proprio lì', 'Quanti anni ha una città'], 1, 'Dove e anche perché proprio lì.'],
+['La regione di colline a Nord-Ovest è…', ['Il Giura', 'L’Altipiano', 'Le Alpi'], 0, 'L’Altipiano è in mezzo, le Alpi a Sud.'],
+['La maggior parte delle città svizzere è…', ['Sulle Alpi', 'Sull’Altipiano', 'Nel Giura'], 1, 'Spesso vicino a un lago o a un fiume.'],
+['La pianura favorisce l’insediamento perché…', ['È più facile da sfruttare e ha un clima più mite', 'Ci sono più montagne', 'Fa più freddo'], 0, 'Agricoltura, industria e vie di comunicazione.'],
+['In passato laghi e fiumi servivano soprattutto per…', ['Sciare', 'Pesca e trasporto delle merci', 'Fare le leggi'], 1, 'Oggi sono anche un’attrazione turistica.'],
+['Lugano si trova…', ['Sull’Altipiano', 'Nel Giura', 'Sulle Alpi, vicino a un lago'], 2, 'Sul lago di Lugano, nella regione alpina.'],
+['La Chaux-de-Fonds si trova…', ['Nel Giura, lontano da fiumi e laghi', 'Sulle Alpi', 'Sull’Altipiano vicino a un lago'], 0, 'È una delle poche città lontane dall’acqua.'],
+['Per ora abbiamo studiato i fattori…', ['Economici', 'Naturali', 'Politici'], 1, 'Quelli economici li vedremo più avanti.']
+],
+order: [['Come abbiamo lavorato con la scheda', ['Troviamo le località sulla cartina', 'Guardiamo in che regione naturale sono', 'Guardiamo se sono vicino a un fiume o a un lago', 'Completiamo la tabella', 'Concludiamo: quasi tutte sono sull’Altipiano vicino all’acqua']]]
+},
+{
+id: 'cap3', n: 3, c: '#d93a2f', title: 'I cantoni', wid: 'cantoni',
+sub: 'I 26 cantoni: dove sono, le capitali e come sono entrati nella Confederazione.',
+pic: PIC(3),
+sections: [
+['Un insieme di microstati', `<p>La Svizzera è formata da <span class="k">26 cantoni</span>. Ogni cantone è come un <b>piccolo Stato sovrano</b> su alcuni aspetti:</p>
+<ul><li>ha la sua <b>Costituzione</b> (le regole sui diritti e i doveri) ed elegge le sue <b>autorità</b>;</li>
+<li>ha le sue <b>risorse finanziarie</b>: riscuote le <b>imposte</b> con le sue leggi;</li>
+<li>si occupa delle <b>scuole</b>.</li></ul>
+<p>I cantoni sono divisi in <span class="k">Comuni</span>. In Ticino sono circa <b>100</b>.</p>`, 'La Svizzera ha 26 cantoni, come piccoli Stati con le loro leggi, imposte e scuole.'],
+['Cantoni, capitali e sigle', `<p>Ogni cantone ha una <b>capitale</b> (capoluogo) e una <b>sigla</b> di due lettere, quella delle targhe delle auto. Tocca i cantoni sulla cartina qui sotto per impararli.</p>${CT_TABLE}`, 'Ogni cantone ha una capitale e una sigla: Ticino → Bellinzona → TI.'],
+['Grandi e piccoli', `<p>I cantoni hanno <b>superfici</b> molto diverse. La Svizzera misura circa <b>42 000 km²</b>.</p>
+<ul><li>i più grandi: <b>Grigioni</b> (7100 km²), <b>Berna</b> (5900), <b>Vallese</b> (5200); il Ticino è quinto (2800);</li>
+<li>il più piccolo: <b>Basilea Città</b>, solo <b>37 km²</b>.</li></ul>
+<p>Attenzione: una <b>grande superficie</b> non vuol dire <b>tanti abitanti</b>, e viceversa. Basilea Città ha 37 km² e circa 200 000 abitanti; i Grigioni hanno oltre 7000 km² e circa 200 000 abitanti.</p>`, 'Il più grande è il Grigioni, il più piccolo Basilea Città. Grande non vuol dire tanti abitanti.'],
+['Come è nata la Confederazione', `<p>I cantoni sono entrati nella Confederazione un po’ alla volta:</p>${PER_TABLE}
+<p class="dub"><b>⚠ Nota</b> Nel 1513 i cantoni erano 13: la scheda ne conta 15 perché conta già separati Basilea Città e Campagna e Appenzello Esterno e Interno, che si sono divisi più tardi. Per la verifica usate i numeri della scheda.</p>`, '1291: i 3 cantoni fondatori. Poi 8, 15, 21, 25 e nel 1979 il Giura: 26.']
+],
+keywords: ['26 cantoni', 'Piccoli Stati', 'Costituzione', 'Imposte', 'Scuole', 'Comuni', 'Capitale e sigla', '1291', '1979: Giura'],
+frasi: ['La Svizzera è formata da 26 cantoni.', 'Ogni cantone ha la sua Costituzione, le sue imposte e si occupa delle scuole.', 'I cantoni sono divisi in Comuni.', 'Il cantone più grande è il Grigioni, il più piccolo Basilea Città.', 'Nel 1291 c’erano 3 cantoni: Uri, Svitto e Untervaldo; l’ultimo, nel 1979, è il Giura.'],
+vocab: [
+['Le parole dei cantoni', [['Cantone', 'Uno dei 26 Stati che formano la Svizzera.'], ['Capitale', 'La città dove si trova il governo di un cantone o di uno Stato.'], ['Sigla', 'Le due lettere che indicano un cantone, come TI.'], ['Stemma', 'Il disegno con i colori e i simboli di un cantone.'], ['Sovrano', 'Che decide da solo, senza qualcuno sopra.'], ['Microstato', 'Uno Stato molto piccolo.'], ['Semicantone', 'Mezzo cantone, come Obvaldo e Nidvaldo: oggi si dice cantone.']]],
+['Soldi e territorio', [['Imposta', 'I soldi che i cittadini pagano allo Stato, al cantone o al Comune.'], ['Risorse finanziarie', 'I soldi che un cantone ha per fare le sue cose.'], ['Superficie', 'Quanto è grande un territorio, in km².'], ['Abitanti', 'Le persone che vivono in un posto.'], ['Comune', 'Un paese o una città con il suo governo, dentro un cantone.'], ['Aderire', 'Entrare a far parte di un gruppo.']]]
+],
+fey: [
+['Quanti sono i cantoni? In che senso sono come piccoli Stati?', 'Sono 26. Hanno la loro Costituzione e autorità, le loro imposte e si occupano delle scuole.'],
+['Dimmi la capitale di Ticino, Grigioni, Vallese, Vaud e Giura.', 'Bellinzona, Coira, Sion, Losanna, Delémont.'],
+['Qual è il cantone più grande e quale il più piccolo?', 'Il più grande è il Grigioni (7100 km²), il più piccolo Basilea Città (37 km²).'],
+['Un cantone grande ha sempre tanti abitanti?', 'No: Basilea Città è piccolissima ma ha tanti abitanti come i Grigioni.'],
+['Racconta come sono entrati i cantoni nella Confederazione.', '1291 i 3 fondatori, 1353 otto cantoni, 1513 quindici, 1803 ventuno (con il Ticino), 1815 venticinque, 1979 il Giura: 26.']
+],
+quiz: [
+['Quanti sono i cantoni svizzeri?', ['23', '26', '20'], 1, 'Sono 26 dal 1979.'],
+['La capitale del Ticino è…', ['Lugano', 'Bellinzona', 'Locarno'], 1, 'Lugano è la città più grande, ma la capitale è Bellinzona.'],
+['La capitale dei Grigioni è…', ['Coira', 'Davos', 'Sion'], 0, 'Sion è la capitale del Vallese.'],
+['La sigla del Vallese è…', ['VD', 'VS', 'VA'], 1, 'VD è Vaud.'],
+['Il cantone più grande è…', ['Berna', 'Grigioni', 'Ticino'], 1, '7100 km².'],
+['Il cantone più piccolo è…', ['Zugo', 'Ginevra', 'Basilea Città'], 2, 'Solo 37 km².'],
+['I tre cantoni del 1291 sono…', ['Uri, Svitto, Untervaldo', 'Zurigo, Berna, Lucerna', 'Ticino, Vallese, Grigioni'], 0, 'Sono i cantoni fondatori.'],
+['Il Ticino è entrato nella Confederazione nel…', ['1291', '1803', '1979'], 1, 'Con San Gallo, Argovia, Turgovia, Vaud e Grigioni.'],
+['L’ultimo cantone, nel 1979, è…', ['Il Giura', 'Ginevra', 'Neuchâtel'], 0, 'Prima era parte del cantone di Berna.'],
+['Ogni cantone si occupa…', ['Della difesa nazionale', 'Delle scuole', 'Delle relazioni con l’estero'], 1, 'Difesa ed estero sono della Confederazione.']
+],
+order: [['La nascita della Confederazione', ['1291: Uri, Svitto, Untervaldo', '1353: Lucerna, Zurigo, Glarona, Zugo, Berna', '1513: Friborgo, Soletta, Basilea, Sciaffusa, Appenzello', '1803: San Gallo, Argovia, Turgovia, Ticino, Vaud, Grigioni', '1815: Vallese, Neuchâtel, Ginevra', '1979: Giura']]]
+},
+{
+id: 'cap4', n: 4, c: '#2a5fd0', title: 'La Svizzera politica', wid: 'poteri',
+sub: 'La nascita della Svizzera moderna, il federalismo e i tre poteri.',
+pic: PIC(4),
+sections: [
+['La Svizzera moderna nasce nel 1848', `<p>La <span class="k">Svizzera moderna</span> è nata nel <b>1848</b>. Prima non era un vero Stato, ma una <b>«libera alleanza»</b> di cantoni autonomi, che potevano anche <b>staccarsi</b> dalla Confederazione.</p>
+<p>La <span class="k">Costituzione del 1848</span> ha trasformato la Svizzera in uno <b>Stato federale</b>, con un’<b>autorità centrale</b> che limita il potere dei singoli cantoni:</p>
+<ul><li>alcuni poteri, come gli <b>affari esteri</b>, sono solo dell’autorità centrale;</li>
+<li>i cantoni <b>non possono più staccarsi</b>.</li></ul>
+<p>La <b>Costituzione</b> è un testo che contiene i principi e le leggi che stanno alla base di uno Stato.</p>`, 'Nel 1848, con la Costituzione, la Svizzera diventa uno Stato federale con un governo centrale.'],
+['Il nome: Confederazione Svizzera, CH', `<p>Il nome ufficiale è rimasto <b>Confederazione Svizzera</b>, in latino <b>Confoederatio Helvetica</b>: da qui la sigla <span class="k">CH</span>, che troviamo anche sulle targhe delle auto.</p>
+<p>In realtà «confederazione» non è il termine giusto: una <b>confederazione</b> è un’alleanza di Stati autonomi, mentre dal 1848 la Svizzera è una <b>federazione</b>, cioè Stati uniti da un’<b>autorità centrale</b>.</p>
+<p><b>Helvetica</b> viene dagli <b>Elvezi</b>, un popolo celtico che abitava la Svizzera quando arrivarono i Romani. Il nome <b>Svizzera</b> viene da <b>Svitto</b>, uno dei 3 cantoni fondatori (Uri, Svitto, Untervaldo).</p>`, 'CH = Confoederatio Helvetica. Helvetica dagli Elvezi, Svizzera da Svitto.'],
+['Il federalismo: Confederazione, Cantoni, Comuni', `<p>La Svizzera è uno <span class="k">Stato federale</span>: il potere è <b>ripartito</b> tra <b>Confederazione</b>, <b>Cantoni</b> e <b>Comuni</b>, che hanno molta libertà nei loro compiti. Grazie al <b>federalismo</b> la Svizzera resta uno Stato unito, anche se ci vivono <b>quattro culture linguistiche</b> e tante differenze regionali.</p>
+<ul><li><b>Confederazione</b> (Berna): relazioni con l’estero, difesa nazionale, strade nazionali, energia nucleare. Si finanzia con l’<b>imposta federale diretta</b>.</li>
+<li><b>Cantoni</b>: scuole, ospedali, cultura, polizia. Riscuotono le <b>imposte cantonali</b>.</li>
+<li><b>Comuni</b>: sistemazione del territorio, gestione delle scuole, assistenza, pompieri. Riscuotono le <b>imposte comunali</b>. Nelle città ci sono parlamenti e votazioni; nei piccoli Comuni i cittadini decidono nell’<b>assemblea comunale</b>.</li></ul>`, 'Il potere è diviso in tre livelli: Confederazione, Cantoni, Comuni. Così la Svizzera sta unita.'],
+['I tre poteri', `<p>A ogni livello il potere è diviso in tre: <b>legislativo</b> (fa le leggi), <b>esecutivo</b> (governa) e <b>giudiziario</b> (giudica).</p>${POT_TABLE}
+<ul><li>Il <b>Consiglio nazionale</b> ha 200 membri, divisi tra i cantoni secondo la <b>popolazione</b>: il Ticino ne ha <b>8</b>.</li>
+<li>Il <b>Consiglio degli Stati</b> ha 46 membri: <b>2 per cantone</b> (20 cantoni) e <b>1</b> per ciascuno dei 6 ex semicantoni.</li>
+<li>Il <b>Consiglio federale</b> ha 7 membri eletti dall’Assemblea federale per 4 anni; il <b>presidente</b> è uno dei 7 e resta in carica un anno.</li>
+<li>Il <b>Tribunale federale</b> di Losanna è il tribunale più importante (38 giudici a tempo pieno e 19 a tempo parziale). A Lucerna c’è il tribunale delle assicurazioni, a San Gallo il Tribunale amministrativo federale, a Bellinzona il Tribunale penale federale.</li>
+<li>Le elezioni ci sono di solito ogni <b>4 anni</b>; votano i cittadini svizzeri <b>maggiorenni</b>.</li></ul>`, 'Legislativo fa le leggi, esecutivo governa, giudiziario giudica: a livello di Confederazione, Cantone e Comune.']
+],
+keywords: ['1848', 'Costituzione', 'Stato federale', 'CH', 'Elvezi', 'Svitto', 'Federalismo', 'Confederazione, Cantoni, Comuni', 'Tre poteri'],
+frasi: ['La Svizzera moderna è nata nel 1848 con la Costituzione.', 'Dal 1848 la Svizzera è uno Stato federale con un’autorità centrale.', 'CH vuol dire Confoederatio Helvetica; Helvetica viene dagli Elvezi.', 'Il potere è ripartito tra Confederazione, Cantoni e Comuni: è il federalismo.', 'I tre poteri sono legislativo, esecutivo e giudiziario.'],
+vocab: [
+['Lo Stato', [['Costituzione', 'Il testo con i principi e le leggi alla base di uno Stato.'], ['Stato federale', 'Uno Stato formato da cantoni uniti da un’autorità centrale.'], ['Federalismo', 'Il potere diviso tra Confederazione, Cantoni e Comuni.'], ['Confederazione', 'Alleanza di Stati autonomi; in Svizzera è il nome dello Stato centrale.'], ['Federazione', 'Insieme di Stati uniti da un’autorità centrale.'], ['Autorità centrale', 'Il governo di tutta la Svizzera, a Berna.'], ['Autonomo', 'Che si governa da solo.'], ['Alleanza', 'Un patto tra Stati per aiutarsi.'], ['Partizione politica', 'La divisione del territorio in cantoni e Comuni.']]],
+['I poteri', [['Potere legislativo', 'Il potere di fare le leggi: il Parlamento.'], ['Potere esecutivo', 'Il potere di governare e far rispettare le leggi.'], ['Potere giudiziario', 'Il potere di giudicare: i tribunali.'], ['Parlamento', 'L’assemblea che fa le leggi.'], ['Bicamerale', 'Con due camere: Consiglio nazionale e Consiglio degli Stati.'], ['Consiglio federale', 'Il governo della Svizzera: 7 consiglieri.'], ['Municipio', 'Il governo di un Comune.'], ['Elvezi', 'Antico popolo celtico che abitava la Svizzera.']]]
+],
+fey: [
+['Quando è nata la Svizzera moderna? Che cosa c’era prima?', 'Nel 1848. Prima c’era una libera alleanza di cantoni autonomi, che potevano staccarsi.'],
+['Che cos’è la Costituzione?', 'Il testo con i principi e le leggi alla base di uno Stato.'],
+['Perché la sigla della Svizzera è CH? Da dove viene il nome Svizzera?', 'CH = Confoederatio Helvetica (dagli Elvezi). Svizzera viene da Svitto, uno dei 3 cantoni fondatori.'],
+['Che cosa permette alla Svizzera di esistere come Stato unito, con quattro culture?', 'Il federalismo: il potere è diviso tra Confederazione, Cantoni e Comuni.'],
+['Quali sono i tre poteri? Chi li ha nella Confederazione?', 'Legislativo: Assemblea federale (Consiglio nazionale 200 + Consiglio degli Stati 46). Esecutivo: Consiglio federale (7). Giudiziario: Tribunale federale di Losanna.']
+],
+quiz: [
+['La Svizzera moderna è nata nel…', ['1291', '1848', '1979'], 1, 'Con la Costituzione del 1848.'],
+['Prima del 1848 i cantoni…', ['Potevano staccarsi', 'Non esistevano', 'Erano 26'], 0, 'Era una libera alleanza.'],
+['CH vuol dire…', ['Confoederatio Helvetica', 'Cantoni Helvetici', 'Confederazione Hispanica'], 0, 'Helvetica dagli Elvezi.'],
+['Il nome Svizzera viene da…', ['Zurigo', 'Svitto', 'Berna'], 1, 'Uno dei 3 cantoni fondatori.'],
+['Le relazioni con l’estero sono compito…', ['Della Confederazione', 'Dei Cantoni', 'Dei Comuni'], 0, 'Anche la difesa nazionale.'],
+['I pompieri sono compito…', ['Della Confederazione', 'Dei Comuni', 'Del Tribunale federale'], 1, 'Anche assistenza e gestione delle scuole.'],
+['Il Consiglio federale ha…', ['5 membri', '7 membri', '200 membri'], 1, '200 sono i membri del Consiglio nazionale.'],
+['Il Consiglio degli Stati ha…', ['46 membri', '26 membri', '90 membri'], 0, '2 per cantone e 1 per i 6 ex semicantoni.'],
+['Il potere legislativo…', ['Fa le leggi', 'Giudica', 'Governa'], 0, 'Il giudiziario giudica, l’esecutivo governa.'],
+['Il Tribunale federale si trova a…', ['Berna', 'Losanna', 'Bellinzona'], 1, 'A Bellinzona c’è il Tribunale penale federale.'],
+['Il Gran Consiglio ticinese ha…', ['90 membri', '5 membri', '46 membri'], 0, 'Il Consiglio di Stato ticinese ne ha 5.']
+],
+order: [['Dalla Svizzera primitiva a oggi', ['1291: i 3 cantoni fondatori', 'Libera alleanza di cantoni autonomi', '1848: la nuova Costituzione', 'Stato federale con un’autorità centrale', '1979: nasce il cantone Giura']]]
+}
+];
+
+
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const KEY = 'geografia-l1-v1';
+let S = { vocab: {}, fey: {}, quiz: {} };
+try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const vTotal = c => c.vocab.reduce((n, s) => n + s[1].length, 0);
+const allWords = (filter) => CH.filter(c => !filter || filter === 'all' || c.id === filter).flatMap(c => c.vocab.flatMap(s => s[1].map(([w, m]) => ({ w, m, c: c.id }))));
+
+/* tabs */
+const TABS = [['home', 'Inizio'], ...CH.map(c => [c.id, `Cap. ${c.n}`]), ['cartina', 'Cartina'], ['giochi', 'Giochi'], ['verifica', 'Verifica']];
+$('#tabs').innerHTML = TABS.map(([id, t]) => `<a class="tab" href="#${id}" data-id="${id}">${t}</a>`).join('');
+let sub = 'riassunto';
+
+function route() {
+  const h = (location.hash || '#home').slice(1);
+  const id = TABS.some(t => t[0] === h) ? h : 'home';
+  document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-current', t.dataset.id === id ? 'page' : 'false'));
+  const ch = CH.find(c => c.id === id);
+  document.documentElement.style.setProperty('--c', ch ? ch.c : '#e07b00');
+  if (id === 'home') home(); else if (id === 'cartina') cartina(); else if (id === 'giochi') games(); else if (id === 'verifica') verifica(); else chapter(ch);
+  window.scrollTo(0, 0);
+}
+addEventListener('hashchange', () => { sub = 'riassunto'; route(); });
+
+/* home */
+function home() {
+  app.innerHTML = `<h1>La Svizzera</h1>
+  <p class="lead">Il quaderno di Geografia per la verifica, in 4 capitoli: punti cardinali, fattori di insediamento, cantoni e Svizzera politica. In ognuno trovi il riassunto semplice, la cartina o lo strumento da toccare, il vocabolario, le domande "spiegalo tu" e il quiz. Alla fine ci sono i giochi e la verifica.</p>
+  <p class="dub"><b>⚠ Da controllare</b> I riquadri arancioni come questo segnano i punti da controllare con la maestra o con il quaderno. Per i punti cardinali non abbiamo ancora le pagine di scuola.</p>
+  <div class="home">${CH.map(c => {
+    const vn = (S.vocab[c.id] || []).length, vt = vTotal(c), q = S.quiz[c.id];
+    return `<a class="ccard" href="#${c.id}" style="--c:${c.c}"><span class="n">Capitolo ${c.n}</span><h3>${c.title}</h3><p>${c.sub}</p>
+    <div class="bar"><i style="width:${vn / vt * 100}%"></i></div><small>${vn} parole scoperte su ${vt}${q != null ? ` · quiz: ${q} su ${c.quiz.length}` : ''}</small></a>`;
+  }).join('')}
+  <a class="ccard" href="#cartina" style="--c:#d93a2f"><span class="n">Da toccare</span><h3>La cartina</h3><p>I 26 cantoni con capitali e sigle, e le 33 località con le regioni naturali.</p></a>
+  <a class="ccard" href="#giochi" style="--c:#f5b301"><span class="n">Alla fine</span><h3>Giochi e quiz</h3><p>Dov’è il cantone, capitali, sigle, città, bussola, abbina, memory e il quiz finale.</p></a>
+  <a class="ccard" href="#verifica" style="--c:#1f9d55"><span class="n">Prima della verifica</span><h3>Verifica con le flash card</h3><p>${VER.length} domande di verifica e le flash card di tutte le ${allWords('all').length} parole.</p></a></div>
+  <h2>Come si studia</h2>
+  <ol class="sec" style="border:0"><li>Leggi il <b>riassunto</b> di un capitolo, una parte alla volta, e prova la <b>cartina</b>.</li><li>Nel <b>vocabolario</b> tocca solo le parole che non conosci.</li><li>In <b>Spiegalo tu</b> rispondi a voce, con parole tue.</li><li>Fai il <b>quiz</b> del capitolo, poi i <b>giochi</b>: soprattutto «Dov’è il cantone?» e «Le capitali».</li><li>Alla fine prova la <b>verifica</b> con le flash card.</li></ol>
+  <p class="note">I progressi restano salvati su questo dispositivo. Cartina: dati swisstopo/UST tramite «swiss-maps» (Interactive Things).</p>`;
+}
+
+/* chapter */
+function chapter(c) {
+  const tabs = [['riassunto', 'Riassunto'], ['vocabolario', 'Vocabolario'], ['spiega', 'Spiegalo tu'], ['quiz', 'Quiz']];
+  app.innerHTML = `<div class="pic">${c.pic}</div>
+  <h1>${c.n}. ${c.title}</h1><p class="lead">${c.sub}</p>
+  <div class="subtabs" role="group" aria-label="Parti del capitolo">${tabs.map(([k, t]) => `<button type="button" class="st" data-k="${k}" aria-pressed="${k === sub}">${t}</button>`).join('')}</div>
+  <div id="body"></div>`;
+  app.querySelector('.subtabs').addEventListener('click', e => {
+    const b = e.target.closest('.st'); if (!b) return;
+    sub = b.dataset.k;
+    app.querySelectorAll('.st').forEach(x => x.setAttribute('aria-pressed', x === b));
+    renderSub(c);
+    const top = app.querySelector('.subtabs').offsetTop - 110;
+    if (scrollY > top) scrollTo(0, top);
+  });
+  renderSub(c);
+}
+function renderSub(c) {
+  const old = $('#body'), body = old.cloneNode(false);
+  old.replaceWith(body);
+  if (sub === 'riassunto') {
+    body.innerHTML = `${c.anim ? `<p style="margin-top:14px"><a class="link" href="${ANIM}">Guarda l'animazione del capitolo</a></p>` : ''}
+    ${c.sections.map(([h, html, simple], i) => `<div class="sec"><h2>${i + 1}. ${h}</h2>${html}<p class="simple"><b>In parole semplici</b>${simple}</p>${c.tav && c.tav[i] ? `<figure class="tav"><div class="sc">${c.tav[i][1]}</div><figcaption>${c.tav[i][0]}<span class="hint">Scorri la figura di lato per vederla tutta →</span></figcaption></figure>` : ''}</div>`).join('')}
+    ${c.wid ? `<div class="sec"><h2>▶ ${WID[c.wid].t}</h2><div class="wid"></div></div>` : ''}
+    <div class="sec"><h2>Parole chiave in fila</h2><div class="chips">${c.keywords.map((k, i) => `<span class="chip">${k}</span>${i < c.keywords.length - 1 ? '<span class="arr" aria-hidden="true">→</span>' : ''}`).join('')}</div>
+    <h2>Frasi da ricordare</h2><ol class="frasi">${c.frasi.map(f => `<li>${f}</li>`).join('')}</ol>
+    <p class="row" style="margin-top:16px"><button type="button" class="btn pri" data-go="vocabolario">Vai al vocabolario</button></p></div>`;
+      if (c.wid) WID[c.wid].run(body.querySelector('.wid'));
+  } else if (sub === 'vocabolario') {
+    const open = new Set(S.vocab[c.id] || []), vt = vTotal(c);
+    body.innerHTML = `<p style="margin-top:12px">Tocca solo le parole che <b>non conosci</b>. Poi usale in una frase tua. Una parte alla volta: non serve impararle tutte insieme.</p>
+    <div><b id="vn">${open.size}</b> parole scoperte su ${vt}</div><div class="bar"><i id="vb" style="width:${open.size / vt * 100}%"></i></div>
+    ${c.vocab.map(([t, ws]) => `<h3>${t}</h3><div class="vgrid">${ws.map(([w, m]) => `<button type="button" class="vc${open.has(w) ? ' open' : ''}" data-w="${w}" aria-expanded="${open.has(w)}"><span class="word">${w}</span><span class="mean">${m}</span><span class="hint">Tocca per scoprire</span></button>`).join('')}</div>`).join('')}
+    <p class="row" style="margin-top:16px"><button type="button" class="btn" id="vr">Copri di nuovo tutte</button><button type="button" class="btn" id="vfc">Ripassa con le flash card</button><button type="button" class="btn pri" data-go="spiega">Ora spiegalo tu</button></p>`;
+    const sync = () => { S.vocab[c.id] = [...open]; save(); $('#vn').textContent = open.size; $('#vb').style.width = open.size / vt * 100 + '%'; };
+    body.addEventListener('click', e => {
+      const b = e.target.closest('.vc'); if (!b) return;
+      const w = b.dataset.w; open.has(w) ? open.delete(w) : open.add(w);
+      b.classList.toggle('open', open.has(w)); b.setAttribute('aria-expanded', open.has(w)); sync();
+    });
+    $('#vfc').addEventListener('click', () => { vMode = 'parole'; vFilt = c.id; location.hash = '#verifica'; });
+    $('#vr').addEventListener('click', () => { open.clear(); body.querySelectorAll('.vc').forEach(b => { b.classList.remove('open'); b.setAttribute('aria-expanded', 'false'); }); sync(); });
+  } else if (sub === 'spiega') {
+    const done = new Set(S.fey[c.id] || []);
+    body.innerHTML = `<p style="margin-top:12px">Rispondi <b>a voce</b>, con parole tue, come se lo spiegassi a un amico. Se ti blocchi, apri l'aiuto e poi riprova senza guardare. Quando ci riesci, premi "Ce l'ho fatta".</p>
+    ${c.fey.map(([q, h], i) => `<div class="fq${done.has(i) ? ' done' : ''}" data-i="${i}"><p>${i + 1}. ${q}</p><div class="row"><button type="button" class="btn hb">Mostra un aiuto</button><button type="button" class="btn ok">Ce l'ho fatta</button></div><div class="help">${h}</div></div>`).join('')}
+    <p class="row"><button type="button" class="btn pri" data-go="quiz">Vai al quiz</button></p>`;
+    body.addEventListener('click', e => {
+      const f = e.target.closest('.fq'); if (!f) return;
+      if (e.target.closest('.hb')) { f.classList.toggle('show'); e.target.textContent = f.classList.contains('show') ? 'Nascondi l’aiuto' : 'Mostra un aiuto'; }
+      if (e.target.closest('.ok')) { const i = +f.dataset.i; f.classList.toggle('done'); f.classList.contains('done') ? done.add(i) : done.delete(i); S.fey[c.id] = [...done]; save(); }
+    });
+  } else {
+    body.innerHTML = '<div id="qz" style="margin-top:14px"></div>';
+    quiz($('#qz'), c.quiz, c.id);
+  }
+  body.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => app.querySelector(`.st[data-k="${b.dataset.go}"]`).click()));
+}
+
+/* quiz */
+function quiz(box, Q, saveId) {
+  let i = 0, score = 0, done = false;
+  const order = Q.map(q => ({ q: q[0], opts: shuffle(q[1].map((o, k) => ({ o, ok: k === q[2] }))), ex: q[3] }));
+  const render = () => {
+    if (i >= order.length) {
+      if (saveId) { S.quiz[saveId] = Math.max(S.quiz[saveId] || 0, score); save(); }
+      const r = score / order.length;
+      box.innerHTML = `<div class="qcard"><div class="qq">Hai fatto ${score} su ${order.length}!</div><p>${r === 1 ? 'Perfetto, sei un vero esperto!' : r >= .7 ? 'Molto bene! Rileggi le parti delle risposte sbagliate.' : 'Rileggi il riassunto e riprova: ce la fai.'}</p><button class="btn pri" type="button">Ricomincia</button></div>`;
+      box.querySelector('button').addEventListener('click', () => quiz(box, Q, saveId));
+      return;
+    }
+    const it = order[i]; done = false;
+    box.innerHTML = `<div class="qcard"><div class="qn">Domanda ${i + 1} di ${order.length}</div><div class="qq">${it.q}</div>${it.opts.map((o, k) => `<button type="button" class="opt" data-k="${k}">${o.o}</button>`).join('')}<div class="fb" aria-live="polite"></div><button class="btn pri nx" type="button" hidden>${i < order.length - 1 ? 'Prossima domanda' : 'Vedi il risultato'}</button></div>`;
+    box.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
+      if (done) return; done = true;
+      const ok = it.opts[+b.dataset.k].ok; if (ok) score++;
+      box.querySelectorAll('.opt').forEach(x => { if (it.opts[+x.dataset.k].ok) x.classList.add('ok'); });
+      if (!ok) b.classList.add('no');
+      box.querySelector('.fb').textContent = (ok ? 'Giusto! ' : 'Non proprio. ') + it.ex;
+      const n = box.querySelector('.nx'); n.hidden = false; n.focus();
+      n.addEventListener('click', () => { i++; render(); });
+    }));
+  };
+  render();
+}
+
+/* games */
+let gSel = 'dove', gFilt = 'all';
+function games() {
+  const G = [['dove', 'Dov’è il cantone?', 'Leggi il nome e tocca il cantone sulla cartina.'], ['capitali', 'Le capitali', 'Scegli la capitale del cantone colorato.'], ['sigle', 'Le sigle', 'Scegli la sigla del cantone colorato.'], ['citta', 'Le città', 'Altipiano, Giura o Alpi? Vicino all’acqua?'], ['bussola', 'La bussola', 'Trova la direzione dei sinonimi.'], ['abbina', 'Abbina le parole', 'Collega ogni parola al suo significato.'], ['memory', 'Memory', 'Trova le coppie parola e significato.'], ['indovina', 'Indovina la parola', 'Leggi il significato e trova la parola.'], ['ordine', 'Metti in ordine', 'Rimetti in fila i passaggi.'], ['finale', 'Quiz finale', '15 domande da tutti i capitoli.']];
+  app.innerHTML = `<h1>Giochi</h1><p class="lead">Scegli un gioco e un capitolo. Ogni volta le parole cambiano!</p>
+  <div class="ggrid" role="group" aria-label="Giochi">${G.map(([k, t, d]) => `<button type="button" class="gcard" data-g="${k}" aria-pressed="${k === gSel}">${t}<span>${d}</span></button>`).join('')}</div>
+  <div class="filt" role="group" aria-label="Capitolo">${[['all', 'Tutti i capitoli'], ...CH.map(c => [c.id, `Cap. ${c.n}`])].map(([k, t]) => `<button type="button" class="st" data-f="${k}" aria-pressed="${k === gFilt}">${t}</button>`).join('')}</div>
+  <div class="stage" id="stage"></div>`;
+  app.querySelector('.ggrid').addEventListener('click', e => { const b = e.target.closest('.gcard'); if (!b) return; gSel = b.dataset.g; app.querySelectorAll('.gcard').forEach(x => x.setAttribute('aria-pressed', x === b)); play(); });
+  app.querySelector('.filt').addEventListener('click', e => { const b = e.target.closest('.st'); if (!b) return; gFilt = b.dataset.f; app.querySelectorAll('.filt .st').forEach(x => x.setAttribute('aria-pressed', x === b)); play(); });
+  play();
+}
+function play() {
+  const st = $('#stage');
+  app.querySelector('.filt').style.display = ['abbina', 'memory', 'indovina', 'ordine'].includes(gSel) ? '' : 'none';
+  ({ dove, capitali, sigle, citta, bussola: bussolaG, abbina, memory, indovina, ordine, finale })[gSel](st);
+}
+
+function abbina(st) {
+  let pool = shuffle(allWords(gFilt)).slice(0, 5), sel = null, found = 0, err = 0;
+  const means = shuffle(pool);
+  st.innerHTML = `<h2>Abbina le parole</h2><p>Tocca una parola, poi il suo significato.</p><div class="score" aria-live="polite" id="sc">Trovate: 0 su 5</div>
+  <div class="match"><div class="col">${pool.map((p, i) => `<button type="button" class="tile" data-w="${i}">${p.w}</button>`).join('')}</div>
+  <div class="col">${means.map(p => `<button type="button" class="tile m" data-m="${pool.indexOf(p)}">${p.m}</button>`).join('')}</div></div>
+  <p class="row" style="margin-top:14px"><button type="button" class="btn pri" id="again">Nuove parole</button></p>`;
+  st.querySelector('#again').addEventListener('click', () => abbina(st));
+  st.querySelector('.match').addEventListener('click', e => {
+    const t = e.target.closest('.tile'); if (!t || t.classList.contains('ok')) return;
+    if (t.dataset.w != null) { st.querySelectorAll('[data-w]').forEach(x => x.classList.remove('sel')); t.classList.add('sel'); sel = t; return; }
+    if (!sel) { t.classList.remove('no'); void t.offsetWidth; t.classList.add('no'); return; }
+    if (t.dataset.m === sel.dataset.w) { t.classList.add('ok'); sel.classList.remove('sel'); sel.classList.add('ok'); sel = null; found++; }
+    else { err++; [t, sel].forEach(x => { x.classList.remove('no'); void x.offsetWidth; x.classList.add('no'); }); }
+    st.querySelector('#sc').textContent = found === 5 ? `Bravo! Tutte giuste${err ? `, con ${err} errori` : ' senza errori'}!` : `Trovate: ${found} su 5`;
+  });
+}
+
+function memory(st) {
+  const pool = shuffle(allWords(gFilt)).slice(0, 6);
+  const cards = shuffle(pool.flatMap((p, i) => [{ i, t: p.w, m: false }, { i, t: p.m, m: true }]));
+  let up = [], pairs = 0, moves = 0, busy = false;
+  st.innerHTML = `<h2>Memory</h2><p>Gira due carte: trova la parola e il suo significato.</p><div class="score" id="sc" aria-live="polite">Mosse: 0 · Coppie: 0 su 6</div>
+  <div class="mem">${cards.map((c, k) => `<button type="button" class="mc" data-k="${k}" aria-label="Carta coperta"><span class="b">?</span><span class="f${c.m ? ' m' : ''}">${c.t}</span></button>`).join('')}</div>
+  <p class="row" style="margin-top:14px"><button type="button" class="btn pri" id="again">Nuova partita</button></p>`;
+  st.querySelector('#again').addEventListener('click', () => memory(st));
+  st.querySelector('.mem').addEventListener('click', e => {
+    const b = e.target.closest('.mc'); if (!b || busy || b.classList.contains('up') || b.classList.contains('done')) return;
+    b.classList.add('up'); b.setAttribute('aria-label', cards[+b.dataset.k].t); up.push(b);
+    if (up.length < 2) return;
+    moves++;
+    const [a, c] = up.map(x => cards[+x.dataset.k]);
+    if (a.i === c.i) { up.forEach(x => { x.classList.remove('up'); x.classList.add('done'); }); up = []; pairs++; }
+    else { busy = true; setTimeout(() => { up.forEach(x => { x.classList.remove('up'); x.setAttribute('aria-label', 'Carta coperta'); }); up = []; busy = false; }, 1300); }
+    st.querySelector('#sc').textContent = pairs === 6 ? `Fantastico! Tutte le coppie in ${moves} mosse.` : `Mosse: ${moves} · Coppie: ${pairs} su 6`;
+  });
+}
+
+function indovina(st) {
+  const norm = ch => ch.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
+  const words = allWords(gFilt).filter(p => /^[A-Za-zÀ-ÿ' ]+$/.test(p.w) && p.w.length <= 20);
+  const p = words[Math.floor(Math.random() * words.length)];
+  const word = p.w.toUpperCase();
+  const letters = new Set([...word].filter(ch => /[A-ZÀ-Ý]/.test(ch)).map(norm));
+  const got = new Set(); let lives = 6, over = false;
+  const ab = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+  const draw = () => {
+    const win = [...letters].every(l => got.has(l));
+    if (win || lives === 0) over = true;
+    st.querySelector('.slots').innerHTML = [...word].map(ch => ch === ' ' ? '<span class="sp"></span>' : ch === "'" ? '<span>’</span>' : `<span>${got.has(norm(ch)) || over ? ch : ''}</span>`).join('');
+    st.querySelector('.lives').innerHTML = 'Scudi: ' + Array.from({ length: 6 }, (_, k) => `<i class="${k < lives ? '' : 'off'}"></i>`).join('');
+    st.querySelector('#msg').textContent = win ? 'Bravo, l’hai indovinata!' : lives === 0 ? `Peccato! La parola era: ${p.w}` : '';
+    st.querySelectorAll('.key').forEach(k => { if (over) k.disabled = true; });
+  };
+  st.innerHTML = `<div class="hang"><h2>Indovina la parola</h2><p>Leggi il significato e trova la parola. Hai 6 scudi: ogni lettera sbagliata ne perdi uno.</p>
+  <div class="defn">${p.m}</div><div class="slots" aria-live="polite"></div><div class="lives"></div><div class="score" id="msg" aria-live="polite"></div>
+  <div class="keys">${ab.map(l => `<button type="button" class="key" data-l="${l}">${l}</button>`).join('')}</div>
+  <p class="row" style="margin-top:14px"><button type="button" class="btn pri" id="again">Nuova parola</button></p></div>`;
+  st.querySelector('#again').addEventListener('click', () => indovina(st));
+  st.querySelector('.keys').addEventListener('click', e => {
+    const k = e.target.closest('.key'); if (!k || k.disabled || over) return;
+    k.disabled = true; const l = k.dataset.l;
+    if (letters.has(l)) { got.add(l); k.classList.add('hit'); } else lives--;
+    draw();
+  });
+  draw();
+}
+
+function ordine(st) {
+  const list = CH.filter(c => gFilt === 'all' || c.id === gFilt).flatMap(c => c.order.map(o => ({ t: o[0], steps: o[1], n: c.n })));
+  const g = list[Math.floor(Math.random() * list.length)];
+  let next = 0, err = 0;
+  const mixed = shuffle(g.steps.map((s, i) => ({ s, i })));
+  st.innerHTML = `<h2>Metti in ordine</h2><p><b>${g.t}</b> (Cap. ${g.n}). Tocca i passaggi nell'ordine giusto, dal primo all'ultimo.</p>
+  <div class="ans" id="ans"></div><div class="ord">${mixed.map(m => `<button type="button" class="tile m" data-i="${m.i}">${m.s}</button>`).join('')}</div>
+  <div class="score" id="sc" aria-live="polite"></div>
+  <p class="row" style="margin-top:14px"><button type="button" class="btn pri" id="again">Un’altra sequenza</button></p>`;
+  st.querySelector('#again').addEventListener('click', () => ordine(st));
+  st.querySelector('.ord').addEventListener('click', e => {
+    const t = e.target.closest('.tile'); if (!t) return;
+    if (+t.dataset.i === next) {
+      const d = document.createElement('div'); d.textContent = t.textContent; st.querySelector('#ans').appendChild(d); t.remove(); next++;
+      if (next === g.steps.length) st.querySelector('#sc').textContent = err ? `Finito, con ${err} errori. Riprova per farlo perfetto!` : 'Perfetto, tutto in ordine al primo colpo!';
+    } else { err++; t.classList.remove('no'); void t.offsetWidth; t.classList.add('no'); st.querySelector('#sc').textContent = 'Non è questo il prossimo passaggio. Riprova!'; }
+  });
+}
+
+function finale(st) {
+  const Q = shuffle(CH.flatMap(c => c.quiz)).slice(0, 15);
+  st.innerHTML = '<h2>Quiz finale</h2><p>15 domande prese a caso da tutti i capitoli.</p><div id="qz"></div>';
+  quiz(st.querySelector('#qz'), Q, 'finale');
+}
+
+/* suoni (Web Audio, nessun file) */
+let SOUND_ON = true, AC = null;
+const SFX = (name) => {
+  if (!SOUND_ON) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume();
+    const t = AC.currentTime, o = AC.createOscillator(), g = AC.createGain(); o.connect(g); g.connect(AC.destination);
+    const env = (a, d, v = 0.18) => { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); o.start(t); o.stop(t + a + d + 0.05); };
+    if (name === 'tick') { o.type = 'square'; o.frequency.setValueAtTime(900, t); env(0.005, 0.05, 0.06); }
+    else if (name === 'pop') { o.type = 'sine'; o.frequency.setValueAtTime(380, t); o.frequency.exponentialRampToValueAtTime(900, t + 0.12); env(0.01, 0.14); }
+    else if (name === 'ding') { o.type = 'triangle'; o.frequency.setValueAtTime(1046, t); o.frequency.setValueAtTime(1568, t + 0.12); env(0.01, 0.6, 0.2); }
+    else if (name === 'ok') { o.type = 'triangle'; o.frequency.setValueAtTime(660, t); o.frequency.setValueAtTime(880, t + 0.1); o.frequency.setValueAtTime(1320, t + 0.2); env(0.01, 0.45, 0.2); }
+    else if (name === 'no') { o.type = 'sawtooth'; o.frequency.setValueAtTime(220, t); o.frequency.exponentialRampToValueAtTime(140, t + 0.3); env(0.01, 0.32, 0.08); }
+    else if (name === 'splash' || name === 'whoosh') {
+      o.disconnect(); const n = AC.createBufferSource(), len = name === 'splash' ? 0.5 : 0.7, buf = AC.createBuffer(1, AC.sampleRate * len, AC.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, name === 'splash' ? 3 : 1.2);
+      const f = AC.createBiquadFilter(); f.type = name === 'splash' ? 'lowpass' : 'bandpass'; f.frequency.value = name === 'splash' ? 1400 : 700;
+      n.buffer = buf; n.connect(f); f.connect(g); g.gain.setValueAtTime(name === 'splash' ? 0.5 : 0.2, t); n.start(t);
+    }
+  } catch (e) { }
+};
+/* strumenti interattivi dei capitoli */
+const DIRS = [['N', 'Nord', 0, ['Settentrione', 'Mezzanotte']], ['NE', 'Nord-Est', 45, []], ['E', 'Est', 90, ['Oriente', 'Levante']], ['SE', 'Sud-Est', 135, []], ['S', 'Sud', 180, ['Meridione', 'Mezzogiorno']], ['SO', 'Sud-Ovest', 225, []], ['O', 'Ovest', 270, ['Occidente', 'Ponente']], ['NO', 'Nord-Ovest', 315, []]];
+const WID = {
+  bussola: { t: 'La bussola dei sinonimi', run(box) {
+    const sec = (a, r1, r2) => { const p = (r, d) => [Math.sin((a + d) * Math.PI / 180) * r, -Math.cos((a + d) * Math.PI / 180) * r]; const [x1, y1] = p(r1, -22.5), [x2, y2] = p(r2, -22.5), [x3, y3] = p(r2, 22.5), [x4, y4] = p(r1, 22.5); return `M${x1} ${y1}L${x2} ${y2}A${r2} ${r2} 0 0 1 ${x3} ${y3}L${x4} ${y4}A${r1} ${r1} 0 0 0 ${x1} ${y1}Z`; };
+    box.innerHTML = `<p>Tocca una direzione per scoprire il nome e i sinonimi. Poi prova il gioco!</p>
+    <div class="cmp"><svg viewBox="-200 -200 400 400" role="img" aria-label="Bussola con gli otto punti">
+      <circle r="190" class="cring"/><path class="sunpath" d="M190 0A190 190 0 0 1-190 0" />
+      ${DIRS.map(([s, n, a]) => `<path class="cs${s.length > 1 ? ' mid' : ''}" data-s="${s}" d="${sec(a, 60, 185)}"><title>${n}</title></path>`).join('')}
+      ${DIRS.map(([s, n, a]) => { const r = s.length > 1 ? 140 : 135, x = Math.sin(a * Math.PI / 180) * r, y = -Math.cos(a * Math.PI / 180) * r; return `<text class="cl${s.length > 1 ? ' mid' : ''}" x="${x}" y="${y + (s.length > 1 ? 7 : 12)}">${s}</text>`; }).join('')}
+      <g class="needle"><path d="M0-95L14 0 0 95-14 0Z" fill="#d93a2f"/><path d="M0 95L14 0H-14Z" fill="#fff" stroke="#14213d" stroke-width="2"/><circle r="9" fill="#14213d"/></g>
+      <circle class="sun" r="16" cx="190" cy="0" opacity="0"/>
+    </svg></div>
+    <div class="cinfo" aria-live="polite"><b>Tocca una direzione</b></div>
+    <p class="row"><button type="button" class="btn" id="csun">☀️ Guarda il sole</button><button type="button" class="btn pri" id="cgame">🎯 Gioca: trova la direzione</button></p>`;
+    const svg = box.querySelector('svg'), info = box.querySelector('.cinfo'), needle = box.querySelector('.needle'), sun = box.querySelector('.sun');
+    let rot = 0, game = null;
+    const turn = a => { let d = ((a - rot) % 360 + 540) % 360 - 180; rot += d; needle.style.transform = `rotate(${rot}deg)`; };
+    const show = s => { const d = DIRS.find(x => x[0] === s); turn(d[2]); svg.querySelectorAll('.cs').forEach(p => p.classList.toggle('on', p.dataset.s === s)); info.innerHTML = `<b>${d[1]}</b>${d[3].length ? ` = ${d[3].join(' = ')}` : ' (punto intermedio)'}`; };
+    const ask = () => { const pool = DIRS.flatMap(d => [d[1], ...d[3]].map(w => [w, d[0]])); const [w, s] = pool[Math.floor(Math.random() * pool.length)]; game.w = w; game.s = s; info.innerHTML = `Domanda ${game.n + 1} di 8 · Dov’è <b>${w}</b>? Tocca la direzione.`; };
+    svg.addEventListener('click', e => {
+      const p = e.target.closest('.cs'); if (!p) return; const s = p.dataset.s;
+      if (!game) { show(s); SFX('tick'); return; }
+      turn(DIRS.find(x => x[0] === s)[2]);
+      if (s === game.s) { game.ok++; SFX('ok'); p.classList.add('good'); setTimeout(() => p.classList.remove('good'), 600); } else { SFX('no'); p.classList.add('bad'); setTimeout(() => p.classList.remove('bad'), 600); svg.querySelector(`.cs[data-s="${game.s}"]`).classList.add('good'); setTimeout(() => svg.querySelectorAll('.good').forEach(x => x.classList.remove('good')), 900); }
+      game.n++;
+      if (game.n >= 8) { info.innerHTML = `<b>Hai fatto ${game.ok} su 8!</b> ${game.ok === 8 ? 'Perfetto!' : 'Riprova per farle tutte giuste.'}`; if (game.ok === 8) SFX('ding'); game = null; box.querySelector('#cgame').textContent = '🎯 Gioca ancora'; return; }
+      setTimeout(ask, 500);
+    });
+    box.querySelector('#cgame').addEventListener('click', () => { game = { n: 0, ok: 0 }; svg.querySelectorAll('.cs').forEach(p => p.classList.remove('on')); ask(); });
+    box.querySelector('#csun').addEventListener('click', () => {
+      const steps = [[90, 'Il sole sorge a <b>Est</b>: per questo l’Est si chiama <b>Levante</b>.'], [180, 'A mezzogiorno il sole è verso <b>Sud</b>: per questo il Sud si chiama <b>Mezzogiorno</b>.'], [270, 'Il sole tramonta a <b>Ovest</b>: per questo l’Ovest si chiama <b>Ponente</b>.'], [0, 'Il <b>Nord</b>, dalla parte opposta al sole di mezzogiorno, si chiama anche <b>Mezzanotte</b>.']];
+      let i = 0; sun.setAttribute('opacity', 1);
+      const go = () => { if (i >= steps.length || !box.isConnected) { sun.setAttribute('opacity', i >= steps.length ? 0 : 1); return; } const [a, t] = steps[i]; const r = a === 0 ? 0 : 190; sun.setAttribute('cx', Math.sin(a * Math.PI / 180) * r); sun.setAttribute('cy', -Math.cos(a * Math.PI / 180) * r); sun.setAttribute('opacity', a === 0 ? 0 : 1); turn(a); info.innerHTML = t; SFX('pop'); i++; setTimeout(go, 2600); };
+      go();
+    });
+  } },
+  localita: { t: 'La cartina delle 33 località', run(box) {
+    box.innerHTML = `<p>Le fasce colorate mostrano le tre regioni, disegnate in modo semplice come sulla scheda: <span class="lg" style="--k:#f6dd7a">Giura</span> <span class="lg" style="--k:#cfe9a8">Altipiano</span> <span class="lg" style="--k:#d9b8e8">Alpi</span>. Tocca un numero per scoprire la località.</p>
+    ${mapBox(mapSVG({ regions: true, dots: LOC.map(l => ({ i: l.i, xy: l.xy, t: l.i, r: 13, ty: 5 })), label: 'Cartina con le 33 località e le tre regioni' }), '<button type="button" class="btn pri" id="lgame">🎯 Gioca</button>')}
+    <div class="ginfo" aria-live="polite"><b>Tocca un numero sulla cartina</b></div>`;
+    zoomable(box);
+    const info = box.querySelector('.ginfo'), svg = box.querySelector('svg');
+    let game = null;
+    const desc = l => `<b>${l.i}. ${l.n}</b><br>Regione: ${l.r === '?' ? 'caso speciale' : REG[l.r]} · ${l.w === 1 ? 'vicino a un fiume o a un lago' : l.w === 2 ? 'lontano da fiumi e laghi' : 'acqua: da controllare'}${l.nota ? `<br><span class="dubs">⚠ ${l.nota}</span>` : ''}`;
+    const sel = i => svg.querySelectorAll('.dot').forEach(d => d.classList.toggle('on', +d.dataset.i === i));
+    const next = () => {
+      if (game.n >= 8) { info.innerHTML = `<b>Hai fatto ${game.ok} su ${game.n * 2} risposte giuste!</b>`; if (game.ok === 16) SFX('ding'); game = null; sel(0); return; }
+      const pool = LOC.filter(l => l.r !== '?' && l.w !== '?' && !game.used.includes(l.i)); const l = pool[Math.floor(Math.random() * pool.length)]; game.used.push(l.i); game.l = l; game.step = 0; sel(l.i);
+      info.innerHTML = `Località ${game.n + 1} di 8: <b>${l.n}</b> (n. ${l.i}). In che regione si trova?<div class="row">${Object.entries(REG).map(([k, v]) => `<button type="button" class="btn ga" data-a="${k}">${k} · ${v}</button>`).join('')}</div>`;
+    };
+    info.addEventListener('click', e => {
+      const b = e.target.closest('.ga'); if (!b || !game) return; const l = game.l, a = b.dataset.a;
+      if (game.step === 0) { const ok = a === l.r; if (ok) game.ok++; SFX(ok ? 'ok' : 'no'); game.step = 1;
+        info.innerHTML = `${ok ? '✅ Giusto' : `❌ No, è ${REG[l.r]}`}. <b>${l.n}</b> è vicino a un fiume o a un lago?<div class="row"><button type="button" class="btn ga" data-a="1">1 · Vicino</button><button type="button" class="btn ga" data-a="2">2 · Lontano</button></div>`;
+      } else { const ok = +a === l.w; if (ok) game.ok++; SFX(ok ? 'ok' : 'no'); game.n++; info.innerHTML = `${ok ? '✅ Giusto!' : `❌ No: ${l.w === 1 ? 'è vicino all’acqua' : 'è lontano dall’acqua'}.`}`; setTimeout(next, 1100); }
+    });
+    svg.addEventListener('click', e => { if (game) return; const d = e.target.closest('.dot'); if (!d) return; const l = LOC[+d.dataset.i - 1]; sel(l.i); info.innerHTML = desc(l); SFX('tick'); });
+    box.querySelector('#lgame').addEventListener('click', () => { game = { n: 0, ok: 0, used: [] }; next(); });
+  } },
+  cantoni: { t: 'La cartina dei cantoni', run(box) { cantonMap(box); } },
+  poteri: { t: 'Lo schema dei tre poteri: mettiti alla prova', run(box) {
+    const L = [['Confederazione', ['Assemblea federale: Consiglio nazionale (200) + Consiglio degli Stati (46)', 'Consiglio federale (7 membri)', 'Tribunale federale (Losanna)']], ['Cantone (Ticino)', ['Gran Consiglio (90 membri)', 'Consiglio di Stato (5 membri)', 'Tribunale cantonale']], ['Comune', ['Consiglio comunale o Assemblea comunale', 'Municipio', 'Tribunale distrettuale']]];
+    box.innerHTML = `<p>Prova a dire a voce chi ha ogni potere, poi tocca la casella per controllare.</p>
+    <div class="pg"><div></div><div class="ph">Legislativo<small>fa le leggi</small></div><div class="ph">Esecutivo<small>governa</small></div><div class="ph">Giudiziario<small>giudica</small></div>
+    ${L.map(([lv, cs]) => `<div class="pl">${lv}</div>${cs.map(c => `<button type="button" class="pc"><span class="q">?</span><span class="a">${c}</span></button>`).join('')}`).join('')}</div>
+    <p class="row"><button type="button" class="btn" id="pall">Scopri tutto</button><button type="button" class="btn" id="pnone">Copri tutto</button></p>`;
+    box.querySelector('.pg').addEventListener('click', e => { const b = e.target.closest('.pc'); if (b) { b.classList.toggle('open'); SFX('pop'); } });
+    box.querySelector('#pall').addEventListener('click', () => box.querySelectorAll('.pc').forEach(b => b.classList.add('open')));
+    box.querySelector('#pnone').addEventListener('click', () => box.querySelectorAll('.pc').forEach(b => b.classList.remove('open')));
+  } }
+};
+function cantonMap(box) {
+  let mode = 'norm';
+  const col = { norm: id => `hsl(${(id * 47) % 360} 55% 78%)`, per: id => PER.find(p => p[0] === CTi(id).y)[1], km: id => `hsl(5 70% ${92 - Math.sqrt(CTi(id).km / 7100) * 55}%)` };
+  box.innerHTML = `<p>Tocca un cantone per vedere nome, capitale e sigla. Con i pulsanti puoi colorarli in modi diversi.</p>
+  <div class="vt" role="group" aria-label="Colori della cartina">${[['norm', 'Cantoni'], ['per', 'Anno di entrata'], ['km', 'Superficie']].map(([k, t]) => `<button type="button" class="st" data-m="${k}" aria-pressed="${k === mode}">${t}</button>`).join('')}</div>
+  <div class="gm"></div><div class="glg"></div><div class="ginfo" aria-live="polite"><b>Tocca un cantone</b></div>`;
+  const gm = box.querySelector('.gm'), info = box.querySelector('.ginfo'), lg = box.querySelector('.glg');
+  const capDots = () => CT.map(c => { const base = c.cap.split(' (')[0], lc = LOC.find(l => l.n === base), cc = CAPS[base]; return { i: c.id, xy: lc ? lc.xy : P(cc[0], cc[1]), r: 6, cls: 'cap' }; });
+  let selId = 0;
+  const draw = () => {
+    gm.innerHTML = mapBox(mapSVG({ fill: col[mode], dots: capDots(), label: 'Cartina dei 26 cantoni svizzeri' }));
+    zoomable(gm);
+    lg.innerHTML = mode === 'per' ? PER.map(p => `<span class="lg" style="--k:${p[1]}">${p[0]}</span>`).join(' ') : mode === 'km' ? '<span class="lg" style="--k:hsl(5 70% 88%)">piccolo</span> <span class="lg" style="--k:hsl(5 70% 40%)">grande</span>' : '';
+    gm.querySelector('svg').addEventListener('click', e => { const p = e.target.closest('.cn'); if (!p) return; selId = +p.dataset.id; mark(); SFX('tick'); });
+    mark();
+  };
+  const mark = () => { gm.querySelectorAll('.cn').forEach(p => p.classList.toggle('on', +p.dataset.id === selId)); if (!selId) return; const c = CTi(selId); info.innerHTML = `<b>${c.n}</b> · sigla <b>${c.s}</b><br>Capitale: <b>${c.cap}</b><br>Superficie: ${c.km} km² · nella Confederazione dal periodo <b>${c.y}</b>`; };
+  box.querySelector('.vt').addEventListener('click', e => { const b = e.target.closest('.st'); if (!b) return; mode = b.dataset.m; box.querySelectorAll('.vt .st').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); });
+  draw();
+}
+
+/* la cartina (scheda in alto) */
+function cartina() {
+  app.innerHTML = `<h1>La cartina della Svizzera</h1><p class="lead">I 26 cantoni con le capitali e le 33 località della scheda. Usa 🔍 per ingrandire e scorrere la cartina.</p>
+  <h2>I cantoni</h2><div id="w1"></div><h2>Le località e le regioni naturali</h2><div id="w2"></div>`;
+  WID.cantoni.run($('#w1')); WID.localita.run($('#w2'));
+}
+
+/* giochi con la cartina */
+function mapRounds(st, title, help, render) {
+  const pool = shuffle(CT).slice(0, 10); let i = 0, ok = 0;
+  st.innerHTML = `<h2>${title}</h2><p>${help}</p><div class="score" id="sc" aria-live="polite"></div><div class="gq"></div>${mapBox(mapSVG({ label: 'Cartina dei cantoni' }))}<p class="row" style="margin-top:10px"><button type="button" class="btn pri" id="again">Ricomincia</button></p>`;
+  zoomable(st); st.querySelector('#again').addEventListener('click', () => mapRounds(st, title, help, render));
+  const svg = st.querySelector('svg'), q = st.querySelector('.gq'), sc = st.querySelector('#sc');
+  const step = () => {
+    svg.querySelectorAll('.cn').forEach(p => p.classList.remove('on', 'good', 'bad'));
+    if (i >= pool.length) { sc.textContent = `Finito! Hai fatto ${ok} su ${pool.length}. ${ok === pool.length ? 'Perfetto!' : 'Gioca ancora per migliorare.'}`; q.innerHTML = ''; if (ok === pool.length) SFX('ding'); return; }
+    sc.textContent = `Domanda ${i + 1} di ${pool.length} · giuste: ${ok}`;
+    render({ c: pool[i], svg, q, done: good => { if (good) { ok++; SFX('ok'); } else SFX('no'); i++; setTimeout(step, 1300); } });
+  };
+  step();
+}
+function choices(q, c, txt, key, done, svg) {
+  const opts = shuffle([c, ...shuffle(CT.filter(x => x !== c)).slice(0, 3)]);
+  q.innerHTML = `<div class="qq">${txt}</div><div class="row">${opts.map(o => `<button type="button" class="btn opt2" data-id="${o.id}">${o[key]}</button>`).join('')}</div>`;
+  q.onclick = e => { const b = e.target.closest('.opt2'); if (!b || q.dataset.lock === '1') return; q.dataset.lock = '1'; const good = +b.dataset.id === c.id; q.querySelectorAll('.opt2').forEach(x => { if (+x.dataset.id === c.id) x.classList.add('okb'); }); if (!good) b.classList.add('nob'); setTimeout(() => { q.dataset.lock = '0'; }, 1300); done(good); };
+}
+function dove(st) {
+  mapRounds(st, 'Dov’è il cantone?', 'Leggi il nome e tocca il cantone sulla cartina. Hai due tentativi.', ({ c, svg, q, done }) => {
+    let tries = 0; q.innerHTML = `<div class="qq">Dov’è <b>${c.n}</b>?</div>`;
+    svg.onclick = e => { const p = e.target.closest('.cn'); if (!p || svg.dataset.lock === '1') return; const id = +p.dataset.id;
+      if (id === c.id) { p.classList.add('good'); svg.dataset.lock = '1'; setTimeout(() => svg.dataset.lock = '0', 1300); q.innerHTML = `<div class="qq">✅ Giusto: <b>${c.n}</b>, capitale ${c.cap}.</div>`; done(tries === 0); }
+      else { tries++; p.classList.add('bad'); setTimeout(() => p.classList.remove('bad'), 600); SFX('no');
+        if (tries >= 2) { svg.dataset.lock = '1'; setTimeout(() => svg.dataset.lock = '0', 1300); svg.querySelector(`.cn[data-id="${c.id}"]`).classList.add('good'); q.innerHTML = `<div class="qq">Eccolo: <b>${c.n}</b> è quello verde.</div>`; done(false); }
+        else q.innerHTML = `<div class="qq">No, quello è ${CTi(id).n}. Riprova: dov’è <b>${c.n}</b>?</div>`; } };
+  });
+}
+function capitali(st) {
+  mapRounds(st, 'Le capitali', 'Guarda il cantone colorato e scegli la sua capitale.', ({ c, svg, q, done }) => { svg.onclick = null; svg.querySelector(`.cn[data-id="${c.id}"]`).classList.add('on'); choices(q, c, `Qual è la capitale di <b>${c.n}</b>?`, 'cap', done); });
+}
+function sigle(st) {
+  mapRounds(st, 'Le sigle', 'Guarda il cantone colorato e scegli la sua sigla.', ({ c, svg, q, done }) => { svg.onclick = null; svg.querySelector(`.cn[data-id="${c.id}"]`).classList.add('on'); choices(q, c, `Qual è la sigla di <b>${c.n}</b>?`, 's', done); });
+}
+function citta(st) { st.innerHTML = '<h2>Le città</h2><div id="wc"></div>'; WID.localita.run(st.querySelector('#wc')); st.querySelector('#lgame').click(); }
+function bussolaG(st) { st.innerHTML = '<h2>La bussola</h2><div id="wb"></div>'; WID.bussola.run(st.querySelector('#wb')); st.querySelector('#cgame').click(); }
+
+/* verifica */
+const VER = [ ['cap1', 'Quali sono i quattro punti cardinali? Dove sono su una carta geografica?', 'Nord, Est, Sud e Ovest. Di solito il Nord è in alto, il Sud in basso, l’Est a destra e l’Ovest a sinistra.', ['Nord, Est, Sud, Ovest', 'Nord in alto']], ['cap1', 'Scrivi i sinonimi di Nord e di Sud.', 'Nord: Settentrione, Mezzanotte (settentrionale). Sud: Meridione, Mezzogiorno (meridionale).', ['Settentrione', 'Mezzanotte', 'Meridione', 'Mezzogiorno']], ['cap1', 'Scrivi i sinonimi di Est e di Ovest.', 'Est: Oriente, Levante (orientale). Ovest: Occidente, Ponente (occidentale).', ['Oriente', 'Levante', 'Occidente', 'Ponente']], ['cap1', 'Perché l’Est si chiama Levante e l’Ovest Ponente?', 'A Est il sole si leva (sorge), a Ovest si pone (tramonta).', ['sorge', 'tramonta']], ['cap2', 'Che cosa sono i fattori di insediamento (o di localizzazione)?', 'Sono le qualità naturali del territorio che hanno favorito l’insediamento delle persone: rispondono alla domanda «perché proprio lì e non altrove?».', ['qualità naturali', 'insediamento']], ['cap2', 'Quali sono le tre regioni naturali della Svizzera?', 'Il Giura (colline, a Nord-Ovest), l’Altipiano (pianura, al centro) e le Alpi (montagne, a Sud e a Est).', ['Giura', 'Altipiano', 'Alpi']], ['cap2', 'Dove si trova la maggior parte delle città svizzere? Quali fattori lo spiegano?', 'Sull’Altipiano, vicino a un lago o a un fiume. I fattori sono le regioni pianeggianti e la vicinanza di laghi e fiumi.', ['Altipiano', 'laghi e fiumi']], ['cap2', 'Perché la pianura favorisce l’insediamento?', 'Perché è più facile da sfruttare per l’agricoltura e per l’industria, offre spazio per case e vie di comunicazione e di solito ha un clima più mite.', ['agricoltura e industria', 'clima mite']], ['cap2', 'Perché laghi e fiumi erano importanti? E oggi?', 'In passato per la pesca, il trasporto delle merci, l’agricoltura e l’energia. Oggi sono anche un’importante attrazione turistica.', ['pesca', 'trasporto', 'turismo']], ['cap2', 'Classifica Lugano, Berna e La Chaux-de-Fonds: regione e vicinanza all’acqua.', 'Lugano: Alpi, vicino a un lago. Berna: Altipiano, vicino a un fiume. La Chaux-de-Fonds: Giura, lontano da fiumi e laghi.', ['C1', 'A1', 'B2']], ['cap3', 'Quanti sono i cantoni svizzeri? In che senso ogni cantone è un piccolo Stato sovrano?', 'Sono 26. Ogni cantone ha la sua Costituzione ed elegge le sue autorità, ha le sue risorse finanziarie (le imposte) e si occupa delle scuole.', ['26', 'Costituzione', 'imposte', 'scuole']], ['cap3', 'Scrivi la capitale di: Ticino, Grigioni, Vallese, Vaud, Giura, Uri.', 'Bellinzona, Coira, Sion, Losanna, Delémont, Altdorf.', ['Bellinzona', 'Coira', 'Sion', 'Losanna', 'Delémont', 'Altdorf']], ['cap3', 'Scrivi la capitale di: Appenzello Esterno, Appenzello Interno, Basilea Campagna, Turgovia, Argovia, Obvaldo, Nidvaldo.', 'Herisau, Appenzello, Liestal, Frauenfeld, Aarau, Sarnen, Stans.', ['Herisau', 'Liestal', 'Frauenfeld', 'Sarnen', 'Stans']], ['cap3', 'Qual è il cantone più grande e quale il più piccolo? Superficie e abitanti vanno sempre insieme?', 'Il più grande è il Grigioni (7100 km²), il più piccolo Basilea Città (37 km²). No: Basilea Città è piccolissima ma ha circa tanti abitanti quanto i Grigioni.', ['Grigioni', 'Basilea Città', 'no']], ['cap3', 'Quali sono i cantoni della Svizzera primitiva del 1291?', 'Uri, Svitto e Untervaldo (poi diviso in Nidvaldo e Obvaldo).', ['Uri', 'Svitto', 'Untervaldo']], ['cap3', 'Quando sono entrati nella Confederazione il Ticino, il Vallese e il Giura?', 'Il Ticino nel 1803, il Vallese nel 1815, il Giura nel 1979 (prima era parte del cantone di Berna).', ['1803', '1815', '1979']], ['cap4', 'Quando è nata la Svizzera moderna? Che cosa c’era prima?', 'Nel 1848, con la Costituzione. Prima c’era una libera alleanza di cantoni autonomi, che potevano anche staccarsi.', ['1848', 'libera alleanza']], ['cap4', 'Che cos’è la Costituzione? Che cosa è cambiato con quella del 1848?', 'È il testo con i principi e le leggi alla base di uno Stato. Nel 1848 la Svizzera è diventata uno Stato federale con un’autorità centrale: gli affari esteri sono suoi e i cantoni non possono più staccarsi.', ['principi e leggi', 'Stato federale', 'autorità centrale']], ['cap4', 'Che cosa vuol dire CH? Da dove vengono i nomi Helvetica e Svizzera?', 'CH = Confoederatio Helvetica. Helvetica viene dagli Elvezi, popolo celtico; Svizzera viene da Svitto, uno dei 3 cantoni fondatori.', ['Confoederatio Helvetica', 'Elvezi', 'Svitto']], ['cap4', 'Che differenza c’è tra confederazione e federazione?', 'La confederazione è un’alleanza di Stati autonomi; la federazione è un insieme di Stati uniti da un’autorità centrale. Dal 1848 la Svizzera è una federazione, anche se si chiama Confederazione.', ['alleanza', 'autorità centrale']], ['cap4', 'Che cosa permette alla Svizzera di esistere come Stato unitario, con quattro culture linguistiche?', 'Il federalismo: il potere è ripartito tra Confederazione, Cantoni e Comuni, che hanno molta libertà nei loro compiti.', ['federalismo', 'Confederazione, Cantoni, Comuni']], ['cap4', 'Che cosa significa che la Svizzera è uno Stato federale? Fai un esempio per ogni livello.', 'Che c’è un’autorità centrale (Confederazione, a Berna), le autorità dei cantoni (es. Bellinzona) e quelle dei Comuni (es. Mendrisio).', ['Berna', 'Bellinzona', 'Mendrisio']], ['cap4', 'Scrivi due compiti della Confederazione, due dei Cantoni e due dei Comuni.', 'Confederazione: estero, difesa, strade nazionali, energia nucleare. Cantoni: scuole, ospedali, cultura, polizia. Comuni: territorio, scuole, assistenza, pompieri.', ['estero, difesa', 'scuole, polizia', 'pompieri']], ['cap4', 'Quali sono i tre poteri? Chi li ha nella Confederazione?', 'Legislativo (fa le leggi): Assemblea federale. Esecutivo (governa): Consiglio federale, 7 membri. Giudiziario (giudica): Tribunale federale di Losanna.', ['legislativo', 'esecutivo', 'giudiziario']], ['cap4', 'Com’è formata l’Assemblea federale?', 'È un parlamento bicamerale: Consiglio nazionale (200 membri, divisi secondo la popolazione; il Ticino ne ha 8) e Consiglio degli Stati (46 membri: 2 per cantone e 1 per i 6 ex semicantoni).', ['200', '46', 'Ticino 8']], ['cap4', 'Chi ha i tre poteri nel Canton Ticino?', 'Legislativo: Gran Consiglio (90 membri). Esecutivo: Consiglio di Stato (5 membri). Giudiziario: Tribunale cantonale.', ['Gran Consiglio 90', 'Consiglio di Stato 5']] ].map(([c, q, a, k], i) => ({ i, c, q, a, k }));
+let vFilt = 'all', vMode = 'carte', pDir = 'w';
+function verifica() {
+  S.ver = S.ver || {};
+  const chC = id => CH.find(c => c.id === id);
+  app.innerHTML = `<h1>Verifica</h1><p class="lead">${vMode === 'parole' ? `Le ${allWords('all').length} parole del vocabolario, una carta alla volta. Di’ <b>a voce</b> il significato, poi gira la carta e controlla.` : `${VER.length} domande di verifica. Rispondi <b>a voce</b>, poi gira la carta e controlla.`} Sii onesto: se non la sapevi bene, metti “Da ripassare”.</p>
+  <div class="vt" role="group" aria-label="Modo">${[['carte', 'Flash card domande'], ['parole', 'Flash card parole'], ['lista', 'Domande e risposte']].map(([k, t]) => `<button type="button" class="st" data-m="${k}" aria-pressed="${k === vMode}">${t}</button>`).join('')}</div>
+  <div class="filt" role="group" aria-label="Capitolo">${[['all', 'Tutti i capitoli'], ...CH.map(c => [c.id, `Cap. ${c.n}`])].map(([k, t]) => `<button type="button" class="st" data-f="${k}" aria-pressed="${k === vFilt}">${t}</button>`).join('')}</div>
+  <div id="vbox"></div>`;
+  app.querySelector('.vt').addEventListener('click', e => { const b = e.target.closest('.st'); if (!b) return; vMode = b.dataset.m; verifica(); });
+  app.querySelector('.filt').addEventListener('click', e => { const b = e.target.closest('.st'); if (!b) return; vFilt = b.dataset.f; app.querySelectorAll('.filt .st').forEach(x => x.setAttribute('aria-pressed', x === b)); draw(); });
+  const pool = () => VER.filter(v => vFilt === 'all' || v.c === vFilt);
+  function draw() { const old = $('#vbox'), box = old.cloneNode(false); old.replaceWith(box); vMode === 'lista' ? list(box) : vMode === 'parole' ? words(box) : deck(box, shuffle(pool())); }
+  function words(box) {
+    S.par = S.par || {};
+    const all = allWords(vFilt), weak = all.filter(x => S.par[x.w] === 0);
+    box.innerHTML = `<div class="vt" role="group" aria-label="Lato della carta">${[['w', 'Vedo la parola'], ['m', 'Vedo il significato']].map(([k, t]) => `<button type="button" class="st" data-d="${k}" aria-pressed="${k === pDir}">${t}</button>`).join('')}</div>
+    <p class="tip">${pDir === 'w' ? 'Leggi la parola e spiega che cosa vuol dire.' : 'Leggi il significato e trova la parola giusta.'} ${weak.length ? `Hai ${weak.length} parole da ripassare.` : ''}</p>
+    <p class="row"><button type="button" class="btn pri" id="pgo">Inizia: ${all.length} parole</button>${weak.length ? `<button type="button" class="btn" id="pko" style="background:var(--bg)">Solo da ripassare (${weak.length})</button>` : ''}</p>`;
+    box.querySelector('.vt').addEventListener('click', e => { const b = e.target.closest('.st'); if (!b) return; pDir = b.dataset.d; words(box); });
+    $('#pgo').addEventListener('click', () => pdeck(box, shuffle(all)));
+    const k = $('#pko'); if (k) k.addEventListener('click', () => pdeck(box, shuffle(weak)));
+  }
+  function pdeck(box, cards) {
+    let i = 0; const res = [];
+    const show = () => {
+      if (i >= cards.length) return end();
+      const v = cards[i], c = chC(v.c), fw = pDir === 'w';
+      box.innerHTML = `<div class="fc pc" style="--k:${c.c}"><div class="fci">
+        <div class="fcs f"><div class="qn">Parola ${i + 1} di ${cards.length} · Capitolo ${c.n}</div><div class="${fw ? 'q pw' : 'a pm'}">${fw ? v.w : v.m}</div><p class="tip">${fw ? 'Che cosa vuol dire? Dillo a voce.' : 'Qual è la parola? Dilla a voce.'}</p><div class="row" style="margin-top:auto"><button type="button" class="btn pri" id="gira">Gira la carta</button></div></div>
+        <div class="fcs b" aria-hidden="true"><div class="qn">${fw ? 'Significato' : 'La parola'}</div><div class="q pw">${v.w}</div><div class="a">${v.m}</div></div>
+      </div></div>
+      <div class="row" id="giudica" hidden><button type="button" class="btn ok2" data-r="1">La sapevo</button><button type="button" class="btn no2" data-r="0">Da ripassare</button></div>
+      <div class="bar" style="max-width:700px;margin-top:12px"><i style="width:${i / cards.length * 100}%"></i></div>`;
+      $('#gira').addEventListener('click', () => { box.querySelector('.fc').classList.add('flip'); box.querySelector('.fcs.f').setAttribute('aria-hidden', 'true'); box.querySelector('.fcs.b').removeAttribute('aria-hidden'); const g = $('#giudica'); g.hidden = false; g.querySelector('button').focus(); });
+      $('#giudica').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (!b) return; const r = +b.dataset.r; res.push([v, r]); S.par[v.w] = r; save(); i++; show(); });
+    };
+    const end = () => {
+      const ok = res.filter(x => x[1]).length, ko = res.filter(x => !x[1]).map(x => x[0]), r = ok / res.length;
+      box.innerHTML = `<div class="qcard"><div class="qq">Ne sapevi ${ok} su ${res.length}!</div><p>${r === 1 ? 'Perfetto: le sai tutte!' : r >= .7 ? 'Molto bene! Ripassa le parole che hai sbagliato.' : 'Rileggi il vocabolario dei capitoli e riprova: ce la fai.'}</p>
+      ${ko.length ? `<p><b>Da ripassare:</b></p><ul>${ko.map(v => `<li><b>${v.w}</b>: ${v.m}</li>`).join('')}</ul>` : ''}
+      <p class="row">${ko.length ? '<button type="button" class="btn pri" id="rip">Ripassa solo queste</button>' : ''}<button type="button" class="btn" id="tutte" style="background:var(--bg)">Ricomincia da capo</button></p></div>`;
+      const rp = $('#rip'); if (rp) rp.addEventListener('click', () => pdeck(box, shuffle(ko)));
+      $('#tutte').addEventListener('click', () => words(box));
+    };
+    show();
+  }
+  function list(box) {
+    box.innerHTML = `<p class="tip">Per il tutor: tocca una domanda per vedere la risposta. In rosso quelle segnate “da ripassare”.</p><div class="vl">${pool().map(v => { const c = chC(v.c); return `<details style="--k:${c.c}"><summary>${v.i + 1}. ${v.q} <small>(Cap. ${c.n})</small>${S.ver[v.i] === 0 ? ' <span class="ko">· da ripassare</span>' : ''}</summary><p>${v.a}</p><p><b>Parole da dire:</b> ${v.k.join(', ')}</p></details>`; }).join('')}</div>`;
+  }
+  function deck(box, cards) {
+    let i = 0; const res = [];
+    const show = () => {
+      if (i >= cards.length) return end();
+      const v = cards[i], c = chC(v.c);
+      box.innerHTML = `<div class="fc" style="--k:${c.c}"><div class="fci">
+        <div class="fcs f"><div class="qn">Carta ${i + 1} di ${cards.length} · Capitolo ${c.n}</div><div class="q">${v.q}</div><p class="tip">Prima rispondi a voce, con parole tue.</p><div class="row" style="margin-top:auto"><button type="button" class="btn pri" id="gira">Gira la carta</button></div></div>
+        <div class="fcs b" aria-hidden="true"><div class="qn">Risposta</div><div class="a">${v.a}</div><div class="chips">${v.k.map(w => `<span class="chip">${w}</span>`).join('')}</div></div>
+      </div></div>
+      <div class="row" id="giudica" hidden><button type="button" class="btn ok2" data-r="1">La sapevo</button><button type="button" class="btn no2" data-r="0">Da ripassare</button></div>
+      <div class="bar" style="max-width:700px;margin-top:12px"><i style="width:${i / cards.length * 100}%"></i></div>`;
+      $('#gira').addEventListener('click', () => { box.querySelector('.fc').classList.add('flip'); box.querySelector('.fcs.f').setAttribute('aria-hidden', 'true'); box.querySelector('.fcs.b').removeAttribute('aria-hidden'); const g = $('#giudica'); g.hidden = false; g.querySelector('button').focus(); });
+      $('#giudica').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (!b) return; const r = +b.dataset.r; res.push([v, r]); S.ver[v.i] = r; save(); i++; show(); });
+    };
+    const end = () => {
+      const ok = res.filter(x => x[1]).length, ko = res.filter(x => !x[1]).map(x => x[0]), r = ok / res.length;
+      box.innerHTML = `<div class="qcard"><div class="qq">Ne sapevi ${ok} su ${res.length}!</div><p>${r === 1 ? 'Perfetto: sei pronto per la verifica!' : r >= .7 ? 'Molto bene! Ripassa le carte che hai sbagliato.' : 'Rileggi il riassunto dei capitoli e riprova: ce la fai.'}</p>
+      ${ko.length ? `<p><b>Da ripassare:</b></p><ul>${ko.map(v => `<li>${v.q}</li>`).join('')}</ul>` : ''}
+      <p class="row">${ko.length ? '<button type="button" class="btn pri" id="rip">Ripassa solo queste</button>' : ''}<button type="button" class="btn" id="tutte" style="background:var(--bg)">Ricomincia da capo</button></p></div>`;
+      const rp = $('#rip'); if (rp) rp.addEventListener('click', () => deck(box, shuffle(ko)));
+      $('#tutte').addEventListener('click', () => deck(box, shuffle(pool())));
+    };
+    show();
+  }
+  draw();
+}
+
+route();
+
+}
+</script>
+</body>
+</html>
