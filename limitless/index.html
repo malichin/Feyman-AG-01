@@ -217,6 +217,11 @@ function render(){
  ({oggi,mattino,pausa,sera,diario,impostazioni})[view]();
 }
 
+/* ---------- riprendi i dati ---------- */
+const importBox=()=>`<textarea id="imp" rows="3" placeholder="Incolla qui i dati copiati"></textarea>
+ <div class="row"><button class="btn" id="ld">Carica i dati</button></div>`;
+function bindImport(){document.getElementById('ld').onclick=()=>{const t=document.getElementById('imp').value.trim();let d;try{d=JSON.parse(t)}catch(e){toast('Testo non valido: copia di nuovo i dati');return}if(!d||typeof d!=='object'||!d.days||!d.name){toast('Questi non sono dati di Limitless');return}const old=S;S=Object.assign(def(),d);S.days=Object.assign({},old.days,d.days);S.lessons=Object.assign({},old.lessons,d.lessons);save();toast('Dati caricati');go('oggi')}}
+
 /* ---------- benvenuto ---------- */
 function welcome(){
  app.innerHTML=`<div class="stack" style="padding-top:8vh">
@@ -225,9 +230,13 @@ function welcome(){
  <label for="nm">Come ti chiami?</label><input type="text" id="nm" autocomplete="given-name">
  <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label for="tm">Mattino</label><input type="time" id="tm" value="${S.morning}"></div><div style="flex:1"><label for="tp">Pausa</label><input type="time" id="tp" value="${S.pause}"></div><div style="flex:1"><label for="te">Sera</label><input type="time" id="te" value="${S.evening}"></div></div>
  <p class="sm mute" style="margin-top:14px">Circa 25 minuti al giorno: mattino 7, pausa 10, sera 8. I dati restano solo su questo telefono. Limitless è allenamento, non terapia.</p>
+ <details style="margin-top:22px"><summary style="cursor:pointer;color:var(--acc)">Hai già iniziato? Riprendi i tuoi dati</summary>
+ <p class="sm mute" style="margin-top:10px">Apri Limitless dove l’hai usato finora (per esempio in Safari), vai in Impostazioni e tocca «Copia i dati». Poi incollali qui.</p>
+ ${importBox()}</details>
  </div>`;
  foot.innerHTML=`<div class="foot"><div class="in"><button class="btn acc" id="go">Inizia</button></div></div>`;
  document.getElementById('go').onclick=()=>{const n=document.getElementById('nm').value.trim();if(!n)return document.getElementById('nm').focus();S.name=n;S.morning=document.getElementById('tm').value||'07:00';S.pause=document.getElementById('tp').value||'10:30';S.evening=document.getElementById('te').value||'23:00';save();go('oggi')};
+ bindImport();
 }
 
 /* ---------- oggi ---------- */
@@ -406,11 +415,15 @@ function impostazioni(){
  </ol>
  <h2 style="margin-top:30px">I tuoi dati</h2>
  <p class="mute">Sono salvati solo in questo browser. Fai una copia ogni tanto.</p>
- <div class="row"><button class="btn ghost" id="cp">Copia i dati</button><button class="btn ghost" id="dl">Scarica i dati</button><button class="btn ghost" id="rs" style="color:var(--acc)">Cancella tutto</button></div>`;
+ <div class="row"><button class="btn ghost" id="cp">Copia i dati</button><button class="btn ghost" id="dl">Scarica i dati</button><button class="btn ghost" id="rs" style="color:var(--acc)">Cancella tutto</button></div>
+ <h2 style="margin-top:30px">Riprendi i tuoi dati</h2>
+ <p class="mute">Safari e l’app sulla schermata Home tengono i dati separati. Per portarli qui: nella versione vecchia tocca «Copia i dati», poi incollali in questo riquadro e tocca «Carica».</p>
+ ${importBox()}`;
  const bind=(id,f)=>document.getElementById(id).onchange=e=>{S[f]=e.target.value.trim()||S[f];save();toast('Salvato')};
  bind('nm','name');bind('tm','morning');bind('tp','pause');bind('te','evening');
  document.getElementById('cp').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));toast('Copiati')}catch(e){toast('Copia non riuscita')}};
  document.getElementById('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='limitless-'+dayKey()+'.json';a.click()};
+ bindImport();
  let armed=false;document.getElementById('rs').onclick=e=>{if(!armed){armed=true;e.target.textContent='Tocca ancora per confermare';return}try{localStorage.removeItem(KEY)}catch(_){}S=def();go('oggi')};
 }
 
