@@ -339,7 +339,7 @@ function goalBadge(){
  const c=S.cycle,due=cycleDue(),n=c?Math.min(cDay(),CYC):0;
  const pulse=!c||!!due;
  const L=2*Math.PI*33,prog=c?n/CYC:0;
- const cap=!c?'Fissa l’obiettivo':due?({goal:'Scegli l’obiettivo',start:'Test',mid:'Test di metà',end:'Check-up',review:'Revisione',close:'Chiudi il ciclo'})[due.what]:`giorno ${n}/${CYC}`;
+ const cap=!c?'Fissa l’obiettivo':due?({goal:'Scegli l’obiettivo',plan:'Il tuo piano',start:'Test',mid:'Test di metà',end:'Check-up',review:'Revisione',close:'Chiudi il ciclo'})[due.what]:`giorno ${n}/${CYC}`;
  return `<button class="goal ${pulse?'pulse':''}" id="hgoal" aria-label="Obiettivo: ${esc(cap)}"><svg viewBox="0 0 72 72" width="72" height="72" aria-hidden="true">
   <circle cx="36" cy="36" r="33" fill="none" stroke="var(--line)" stroke-width="3"/>
   <circle cx="36" cy="36" r="33" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(c?prog:1)*L} ${L}" transform="rotate(-90 36 36)"/>
@@ -782,6 +782,7 @@ const weekNo=()=>Math.min(3,Math.floor((cDay()-1)/7)+1);
 function cycleDue(){
  const c=S.cycle;if(!c)return null;const n=cDay();
  if(!c.goal)return{what:'goal',label:'Scegli l’obiettivo'};
+ if(!c.planSeen&&PLAN[c.area])return{what:'plan',label:'Scopri il tuo piano'};
  if(c.tests.end?.done)return{what:'close',label:'Chiudi il ciclo'};
  if(n>=CYC&&!c.tests.end?.done)return{what:'end',label:'Fai il test finale'};
  if(n>=MID&&n<CYC&&!c.tests.mid?.done)return{what:'mid',label:'Fai il test di metà ciclo'};
@@ -860,6 +861,7 @@ function ciclo(){
  }
  // il piano, subito dopo aver scelto l'obiettivo
  if(step===150){
+  if(!c.planSeen){c.planSeen=dayKey();save()}
   app.innerHTML=`<p class="stepk">Il tuo piano · 21 giorni · ${esc(AREAS[c.area]?.[0]||'')}</p><h1>Ecco cosa farai.</h1>${planHTML(c,true)}
   <div class="panel sm" style="margin-top:16px"><p style="margin:0">Ogni giorno trovi la pratica nella schermata Oggi, sotto il tuo obiettivo, con una spunta «Fatto oggi». Il mattino e la sera restano come sono: sono la palestra dove la pratica si allena.</p></div>`;
   return footer(null,()=>go('oggi'),'Inizia',true);
@@ -902,7 +904,7 @@ function ciclo(){
  document.getElementById('cedit').onclick=()=>{c.goalDraft=c.goal;save();go('ciclo',100)};
  let armed=false;document.getElementById('cstop').onclick=e=>{if(!armed){armed=true;e.target.textContent='Tocca ancora: il ciclo verrà archiviato com’è';return}S.cycles=(S.cycles||[]).concat([Object.assign({},c,{closed:dayKey(),stopped:true})]);S.cycle=null;save();go('ciclo')};
 }
-function startDue(due){if(!due)return go('ciclo');if(due.what==='goal')return go('ciclo',100);if(due.what==='close')return go('ciclo',200);if(due.what==='review'){cMode='review';return go('ciclo')}cMode=due.what;go('ciclo',0)}
+function startDue(due){if(!due)return go('ciclo');if(due.what==='goal')return go('ciclo',100);if(due.what==='plan')return go('ciclo',150);if(due.what==='close')return go('ciclo',200);if(due.what==='review'){cMode='review';return go('ciclo')}cMode=due.what;go('ciclo',0)}
 
 /* ---------- il piano di 21 giorni per area ---------- */
 // ogni settimana: [tema, perché funziona, pratica quotidiana, strumento: parti | chiaro:lente | dire | null]
@@ -989,7 +991,7 @@ function diario(){
 /* ---------- impostazioni ---------- */
 function impostazioni(){
  app.innerHTML=`<h1>Impostazioni</h1>
- <p class="row sp"><button class="linkb" id="sg">Come funziona Limitless</button><span class="mute sm">Versione 20.12 · controllo</span></p>
+ <p class="row sp"><button class="linkb" id="sg">Come funziona Limitless</button><span class="mute sm">Versione 20.12 · percorso</span></p>
  <label for="nm">Nome</label><input type="text" id="nm" value="${esc(S.name)}">
  <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label for="tm">Mattino</label><input type="time" id="tm" value="${S.morning}"></div><div style="flex:1"><label for="tp">Pausa</label><input type="time" id="tp" value="${S.pause}"></div><div style="flex:1"><label for="te">Sera</label><input type="time" id="te" value="${S.evening}"></div></div>
  <h2 style="margin-top:30px">Promemoria sull’iPhone</h2>
