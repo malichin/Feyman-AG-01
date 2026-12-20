@@ -355,7 +355,7 @@ function cyclePanel(){
  if(!c)return `<button class="tbtn" id="cyc" style="border-color:var(--line);margin-top:22px"><span><b style="color:var(--ink)">Ciclo di 21 giorni</b><span class="mute sm">Misura da dove parti e scegli cosa vuoi migliorare.</span></span><span class="go">→</span></button>`;
  const n=cDay(),due=cycleDue(),w=c.goal?planWeek(c):null,doneToday=!!c.log?.[dayKey()];
  return `<section class="panel" id="cyc" style="margin-top:22px;cursor:pointer"><p class="stepk">Ciclo · giorno ${Math.min(n,CYC)} di ${CYC}</p><h3>${esc(c.goal||'Obiettivo da scegliere')}</h3>${c.area2&&AREAS[c.area2]?`<p class="mute sm" style="margin:2px 0 0">Secondaria: ${esc(AREAS[c.area2][0])}</p>`:''}<div class="tbar" style="margin-top:10px"><i style="width:${Math.min(100,n/CYC*100)}%"></i></div>
- ${w?`<div class="ptoday"><p class="by">Settimana ${Math.min(3,weekNo())} · ${esc(w[0])} · la pratica di oggi</p><p style="margin:4px 0 10px">${esc(w[2])}</p><div class="row"><label class="check ${doneToday?'done':''}" id="cycchk" style="margin:0;padding:0;border:0;color:inherit;font-size:15px"><input type="checkbox" ${doneToday?'checked':''}><span>Fatto oggi</span></label>${w[3]?`<button class="btn ghost" id="cyctool" style="min-height:40px;padding:0 16px;margin-left:auto">${TOOL[w[3].split(':')[0]]} →</button>`:''}</div></div>`:''}${due?`<button class="btn acc" id="cycdue" style="margin-top:14px;min-height:44px">${due.label}</button>`:''}</section>`;
+ ${w?`<div class="ptoday"><p class="by">Livello ${c.level||1} · settimana ${Math.min(3,weekNo())} · ${esc(w[0])} · la pratica di oggi</p><p style="margin:4px 0 10px">${esc(w[2])}</p><div class="row"><label class="check ${doneToday?'done':''}" id="cycchk" style="margin:0;padding:0;border:0;color:inherit;font-size:15px"><input type="checkbox" ${doneToday?'checked':''}><span>Fatto oggi</span></label>${w[3]?`<button class="btn ghost" id="cyctool" style="min-height:40px;padding:0 16px;margin-left:auto">${TOOL[w[3].split(':')[0]]} →</button>`:''}</div></div>`:''}${due?`<button class="btn acc" id="cycdue" style="margin-top:14px;min-height:44px">${due.label}</button>`:''}</section>`;
 }
 function streak(){let n=0;for(let i=0;;i--){const d=S.days[dayKey(i)];if(d&&(d.m?.done||d.e?.done))n++;else if(i===0)continue;else break}return n}
 
@@ -806,6 +806,27 @@ function bars(c){
 
 function ciclo(){
  const c=S.cycle;
+ // appena chiuso un ciclo: salire, ripetere o cambiare area
+ if(!c&&step===210&&(S.cycles||[]).length){
+  const last=S.cycles[S.cycles.length-1],lv=last.level||1,pd=practiceDays(last),a=last.area;
+  const s0=score(last.tests?.start,a),s1=score(last.tests?.end,a),better=s0!=null&&s1!=null&&s1<s0;
+  const good=pd>=15&&better&&last.result!=='no';
+  const rec=good&&lv<3?'up':good&&lv===3?'change':'repeat';
+  const why=rec==='up'?`Hai fatto la pratica ${pd} giorni su 21 e il test sulla tua area è migliorato (${s0} → ${s1}): sei pronto per il livello ${lv+1}.`:rec==='change'?`Hai completato anche il livello 3 di ${AREAS[a][0].toLowerCase()}: puoi passare a un’altra area, o restare in padronanza per consolidare.`:`Hai fatto la pratica ${pd} ${pd===1?'giorno':'giorni'} su 21${s0!=null&&s1!=null?` e il test è passato da ${s0} a ${s1}`:''}. Il livello ${lv} non è ancora solido: ripeterlo è la scelta più utile. Si sale quando la pratica supera i 15 giorni e il test migliora.`;
+  const opt=(id,t,d,on)=>`<button class="panel tchoice" id="${id}" style="${on?'border-color:var(--acc)':''}"><span class="t">${t}${on?' <span class="sm" style="color:var(--acc)">· consigliato</span>':''}</span><span class="mute">${d}</span></button>`;
+  app.innerHTML=`<p class="stepk">Ciclo chiuso · ${esc(AREAS[a]?.[0]||'')} · livello ${lv}</p><h1>E adesso?</h1><p class="mute" style="font-size:17px">${esc(why)}</p>
+  <div class="stack" style="margin-top:18px">
+   ${lv<3?opt('nup',`Sali al livello ${lv+1}`,`${AREAS[a][0]} · ${LEVELS[lv][0]}: ${LEVELS[lv][1].toLowerCase()}.`,rec==='up'):''}
+   ${opt('nrep',`Ripeti il livello ${lv}`,'Lo stesso piano, per consolidare. Le abitudini si fissano ripetendo.',rec==='repeat')}
+   ${opt('nchg','Cambia area','Rifai il test e scegli su cosa lavorare adesso.',rec==='change')}
+  </div>`;
+  const begin=(o)=>{S.cycle=Object.assign({start:dayKey(),tests:{},reviews:{}},o);save();cMode='start';go('ciclo',0)};
+  const keep={area:a,feel:last.feel};
+  const up=document.getElementById('nup');if(up)up.onclick=()=>begin(Object.assign({level:lv+1},keep));
+  document.getElementById('nrep').onclick=()=>begin(Object.assign({level:lv},keep));
+  document.getElementById('nchg').onclick=()=>begin({});
+  return footer(null,()=>go('oggi'),'Decido più tardi');
+ }
  // nessun ciclo: presentazione
  if(!c){
   const past=(S.cycles||[]).slice().reverse();
@@ -816,7 +837,7 @@ function ciclo(){
    <div><h3>2 · Scegli cosa vuoi migliorare</h3><p class="mute sm">Un’area principale e, se vuoi, una secondaria, più come vuoi sentirti. Lo vedrai ogni giorno accanto a GOAL.</p></div>
    <div><h3>3 · Rivedi e rimisura</h3><p class="mute sm">Due minuti ogni domenica. Lo stesso test al giorno 11 e al giorno 21, per vedere cosa è cambiato davvero.</p></div>
   </div>
-  ${past.length?`<h2 style="margin-top:28px">Cicli passati</h2>${past.map(p=>`<details><summary><span>${fmt(p.start)}</span><span class="mute sm">${esc(AREAS[p.area]?.[0]||'')}${p.result?` · ${({si:'raggiunto',parte:'in parte',no:'non raggiunto'})[p.result]}`:''}</span></summary><p style="margin-top:10px">${esc(p.goal||'')}</p>${bars(p)}</details>`).join('')}`:''}`;
+  ${past.length?`<h2 style="margin-top:28px">Cicli passati</h2>${past.map(p=>`<details><summary><span>${fmt(p.start)}</span><span class="mute sm">${esc(AREAS[p.area]?.[0]||'')} · liv. ${p.level||1}${p.result?` · ${({si:'raggiunto',parte:'in parte',no:'non raggiunto'})[p.result]}`:''}</span></summary><p style="margin-top:10px">${esc(p.goal||'')}</p>${bars(p)}</details>`).join('')}`:''}`;
   return footer(null,()=>{S.cycle={start:dayKey(),tests:{},reviews:{}};save();cMode='start';go('ciclo',0)},'Inizia il test',true);
  }
  if(!c.tests.start?.done&&!cMode)cMode='start';
@@ -842,15 +863,18 @@ function ciclo(){
  }
  // obiettivo
  if(step===100||!c.goal){
-  const pickArea=k=>{const auto=!c.goalDraft||c.goalDraft===c.goalAuto;c.area=k;if(c.area2===k)c.area2='none';if(auto){c.goalAuto=composeGoal(c);c.goalDraft=c.goalAuto}save();render()};
+  const pickArea=k=>{const auto=!c.goalDraft||c.goalDraft===c.goalAuto;c.area=k;c.level=sugLevel(k);if(c.area2===k)c.area2='none';if(auto){c.goalAuto=composeGoal(c);c.goalDraft=c.goalAuto}save();render()};
   const pickFeel=k=>{const auto=!c.goalDraft||c.goalDraft===c.goalAuto;c.feel=k;if(auto){c.goalAuto=composeGoal(c);c.goalDraft=c.goalAuto}save();render()};
   if(c.area&&!c.goalDraft){c.goalAuto=composeGoal(c);c.goalDraft=c.goalAuto}
+  if(c.area&&!c.level){c.level=sugLevel(c.area)}
   const ar=c.area||'procrastinazione';
   app.innerHTML=`<p class="stepk">Il tuo obiettivo · 21 giorni</p><h1>Cosa vuoi migliorare?</h1>
   <p class="mute">Un’area principale. Il test ti suggerisce quella più faticosa, ma scegli tu.</p>
   <div class="opts" style="grid-template-columns:repeat(2,minmax(0,1fr))" id="ga">${AK.map(a=>`<button data-a="${a}" class="${c.area===a?'sel':''}">${AREAS[a][0]}</button>`).join('')}</div>
   <label>Come vuoi sentirti?</label><div class="opts" id="gf">${Object.entries(FEEL).map(([k,v])=>`<button data-f="${k}" class="${c.feel===k?'sel':''}">${v[0]}</button>`).join('')}</div>
   <label>Il tuo obiettivo (puoi correggerlo)</label>${C('goalDraft','Scegli l’area e come vuoi sentirti')}
+  ${c.area?`<label>Livello</label><div class="opts">${[1,2,3].map(n=>`<button data-cs="level=${n}" class="${(c.level||1)===n?'sel':''}">${n} · ${LEVELS[n-1][0]}</button>`).join('')}</div>
+  <p class="mute sm" style="margin-top:6px">${LEVELS[(c.level||1)-1][1]}. ${sugLevel(c.area)>1?`Consigliato per te: livello ${sugLevel(c.area)}, in base ai cicli che hai già fatto.`:'Se è la prima volta su quest’area, parti dal livello 1.'}</p>`:''}
   <label>Un’area secondaria? (facoltativa)</label>
   <div class="opts" style="grid-template-columns:repeat(2,minmax(0,1fr))">${[['none','Nessuna']].concat(AK.filter(a=>a!==c.area).map(a=>[a,AREAS[a][0]])).map(([k,l])=>`<button data-cs="area2=${k}" class="${(c.area2||'none')===k?'sel':''}">${l}</button>`).join('')}</div>
   <p class="mute sm" style="margin-top:8px">Consiglio: al primo ciclo lascia «Nessuna». Una cosa alla volta porta più lontano.</p>
@@ -864,7 +888,7 @@ function ciclo(){
  // il piano, subito dopo aver scelto l'obiettivo
  if(step===150){
   if(!c.planSeen){c.planSeen=dayKey();save()}
-  app.innerHTML=`<p class="stepk">Il tuo piano · 21 giorni · ${esc(AREAS[c.area]?.[0]||'')}</p><h1>Ecco cosa farai.</h1>${planHTML(c,true)}
+  app.innerHTML=`<p class="stepk">Il tuo piano · 21 giorni · ${esc(AREAS[c.area]?.[0]||'')} · livello ${c.level||1}</p><h1>Ecco cosa farai.</h1>${planHTML(c,true)}
   <div class="panel sm" style="margin-top:16px"><p style="margin:0">Ogni giorno trovi la pratica nella schermata Oggi, sotto il tuo obiettivo, con una spunta «Fatto oggi». Il mattino e la sera restano come sono: sono la palestra dove la pratica si allena.</p></div>`;
   return footer(null,()=>go('oggi'),'Inizia',true);
  }
@@ -886,11 +910,11 @@ function ciclo(){
   <div class="panel sm"><p class="by">Il tuo obiettivo</p><p style="margin:0">${esc(c.goal)}</p></div>
   <label>Sei cresciuto in questa direzione?</label><div class="opts">${[['si','Sì'],['parte','In parte'],['no','No']].map(([k,l])=>`<button data-cs="result=${k}" class="${c.result===k?'sel':''}">${l}</button>`).join('')}</div>
   <label>Cosa porti con te nel prossimo ciclo?</label>${C('lesson','Quello che hai imparato su di te')}`;
-  return footer(()=>go('ciclo'),()=>{if(!c.result)return toast('Scegli una risposta');S.cycles=(S.cycles||[]).concat([Object.assign({},c,{closed:dayKey()})]);S.cycle=null;save();toast('Ciclo archiviato');go('ciclo')},'Archivia e chiudi',true);
+  return footer(()=>go('ciclo'),()=>{if(!c.result)return toast('Scegli una risposta');S.cycles=(S.cycles||[]).concat([Object.assign({},c,{closed:dayKey(),level:c.level||1})]);S.cycle=null;save();toast('Ciclo archiviato');go('ciclo',210)},'Archivia e chiudi',true);
  }
  // panoramica del ciclo in corso
  const n=cDay(),due=cycleDue(),rev=Object.entries(c.reviews||{}).filter(([,r])=>r.done);
- app.innerHTML=`<p class="stepk">Ciclo · giorno ${Math.min(n,CYC)} di ${CYC} · ${esc(AREAS[c.area]?.[0]||'')}${c.area2&&AREAS[c.area2]?` + ${esc(AREAS[c.area2][0])}`:''}</p><h1 style="font-size:clamp(28px,7.5vw,40px)">${esc(c.goal)}</h1>
+ app.innerHTML=`<p class="stepk">Ciclo · giorno ${Math.min(n,CYC)} di ${CYC} · ${esc(AREAS[c.area]?.[0]||'')} · livello ${c.level||1}${c.area2&&AREAS[c.area2]?` + ${esc(AREAS[c.area2][0])}`:''}</p><h1 style="font-size:clamp(28px,7.5vw,40px)">${esc(c.goal)}</h1>
  ${c.practice?`<p><span class="mute">Come lo alleni:</span> ${esc(c.practice)}</p>`:''}
  ${c.sign?`<p class="mute">Segnale: ${esc(c.sign)}</p>`:''}
  <div class="tbar" style="margin:16px 0 6px"><i style="width:${Math.min(100,n/CYC*100)}%"></i></div>
@@ -945,14 +969,88 @@ const PLAN={
   ['Aspettare prima di reagire','«Il più grande rimedio dell’ira è il rinvio» (Seneca). Chi aspetta prima di rispondere sceglie le parole invece di subirle.','Quando ti irriti, aspetta prima di rispondere e cerca l’interpretazione migliore di quello che l’altro ha fatto: la lente del principio di carità.','chiaro:carita']]}
 };
 const TOOL={parti:'Apri il timer',dire:'Devo dirlo bene',chiaro:'Apri la lente'};
-const planWeek=c=>PLAN[c.area]?.weeks[Math.min(2,weekNo()-1)];
+const planWeek=c=>planOf(c)?.weeks[Math.min(2,weekNo()-1)];
 const practiceDays=(c,w)=>{const L0=c.log||{};return Object.keys(L0).filter(k=>L0[k]&&(!w||Math.min(3,Math.floor(daysBetween(c.start,k)/7)+1)===w)).length};
 function startTool(tool){const d=day(dayKey());d.t=d.t||[];const[k,lens]=(tool||'').split(':');const s={kind:k,at:new Date().toISOString()};if(k==='parti')s.dur=10;if(lens)s.lens=lens;d.t.push(s);tI=d.t.length-1;save();go('turbo',0)}
 function planHTML(c,full){
- const P0=PLAN[c.area];if(!P0)return '';const wn=weekNo();
- return `<p class="mute">${esc(P0.why)}</p>${P0.weeks.map((w,i)=>`<div class="pweek ${i+1===wn?'on':''}"><p class="stepk" style="${i+1===wn?'':'color:var(--mute)'}">Settimana ${i+1}${i+1===wn?' · adesso':''}</p><h3>${esc(w[0])}</h3>${full||i+1===wn?`<p class="sm mute">${esc(w[1])}</p>`:''}<p><b>Ogni giorno:</b> ${esc(w[2])}</p></div>`).join('')}
+ const P0=planOf(c);if(!P0)return '';const wn=weekNo(),lv=P0.level;
+ return `<p class="stepk" style="color:var(--ink)">Livello ${lv} di 3 · ${LEVELS[lv-1][0]} · ${LEVELS[lv-1][1].toLowerCase()}</p><p class="mute">${esc(P0.why)}</p>${P0.weeks.map((w,i)=>`<div class="pweek ${i+1===wn?'on':''}"><p class="stepk" style="${i+1===wn?'':'color:var(--mute)'}">Settimana ${i+1}${i+1===wn?' · adesso':''}</p><h3>${esc(w[0])}</h3>${full||i+1===wn?`<p class="sm mute">${esc(w[1])}</p>`:''}<p><b>Ogni giorno:</b> ${esc(w[2])}</p></div>`).join('')}
  <p class="mute sm" style="margin-top:12px">Lezioni della Pausa collegate: ${P0.lessons.map(id=>esc(L.find(l=>l.id===id)?.t||'')).filter(Boolean).join(' · ')}. Arriveranno per prime.</p>`;
 }
+
+/* ---------- i livelli 2 e 3 del piano ---------- */
+const LEVELS=[['Base','Imparare il gesto'],['Abitudine','Renderlo automatico'],['Padronanza','Portarlo nelle situazioni difficili']];
+const PLAN2={
+ procrastinazione:{why:'Le abitudini nascono ripetendo lo stesso gesto nello stesso contesto: dopo un po’ partono da sole, senza bisogno di forza di volontà.',weeks:[
+  ['Stessa ora, stesso posto','Un gesto ripetuto sempre nello stesso contesto diventa automatico: è il contesto stesso a farlo partire.','Un blocco di lavoro sulla cosa importante ogni giorno alla stessa ora e nello stesso posto, con il timer di Turbo.','parti'],
+  ['Preparare la sera prima','Decidere la sera il primo passo di domani toglie la scelta al mattino, quando la resistenza è più forte.','La sera, nella lista di domani, scrivi il primo passo concreto della cosa più importante, e al mattino parti da lì.',null],
+  ['Cambiare l’ambiente','È più facile cambiare l’ambiente che resistere alle tentazioni: chi sembra avere più autocontrollo spesso si espone semplicemente meno alle distrazioni.','Prima del blocco di lavoro chiudi posta e chat e metti il telefono lontano. La sera annota quale fuga ti ha tentato di più.',null]]},
+ concentrazione:{why:'Tolte le distrazioni, la concentrazione si consolida con un rituale di inizio, con orari fissi per le piccole cose e con un allenamento diretto dell’attenzione.',weeks:[
+  ['Il rituale di inizio','Un piccolo rituale sempre uguale dice al cervello che è il momento di concentrarsi.','Prima di ogni blocco: scrivania sgombra, una riga con l’obiettivo del blocco, poi il timer.','parti'],
+  ['Raggruppare le piccole cose','Controllare posta e messaggi a orari fissi invece che di continuo riduce le interruzioni e anche lo stress (Kushlev e Dunn, 2015).','Controlla posta e messaggi solo tre volte al giorno, a orari fissi.',null],
+  ['Allenare l’attenzione','Pochi minuti al giorno di attenzione al respiro allenano proprio il gesto della concentrazione: accorgersi che la mente è scappata e riportarla.','Cinque minuti al giorno seduto, attenzione al respiro. Ogni volta che la mente scappa, la riporti senza giudicarti.',null]]},
+ stress:{why:'Alleggerito il carico, il livello 2 costruisce le abitudini che tengono basso lo stress: il recupero, la chiusura della giornata e il movimento.',weeks:[
+  ['Il recupero','Lo stress fa danni soprattutto quando manca il recupero. Staccare davvero, anche per poco, permette al corpo di tornare in equilibrio.','Ogni giorno due pause vere di 10 minuti, lontano dagli schermi: camminare, guardare fuori, respirare.',null],
+  ['Chiudere la giornata','Un rito di chiusura del lavoro aiuta la mente a staccare la sera, invece di continuare a girare sulle cose aperte.','A fine lavoro scrivi tre righe: cosa hai chiuso, cosa resta aperto, il primo passo di domani. Poi chiudi davvero.',null],
+  ['Scaricare con il corpo','L’attività fisica è uno dei modi più efficaci per scaricare la tensione accumulata.','Trenta minuti di movimento al giorno: camminata veloce, bici, palestra o calcetto.',null]]},
+ energia:{why:'Il livello 2 rende stabili le basi dell’energia: il ritmo della giornata, il modo di mangiare e la scelta di cosa ti ricarica.',weeks:[
+  ['Il ritmo','Svegliarsi alla stessa ora tutti i giorni, fine settimana compreso, stabilizza il ritmo del sonno.','Sveglia alla stessa ora ogni giorno, sabato e domenica compresi, e dieci minuti di luce all’aperto appena puoi.',null],
+  ['Mangiare per l’energia','Pasti molto pesanti o molto zuccherati danno un picco e poi un calo. Pasti regolari aiutano a tenere l’energia stabile.','Pasti a orari regolari, un bicchiere d’acqua prima di ogni pasto, niente caffè dopo le 15.',null],
+  ['Ciò che ricarica','Alcune attività ricaricano, altre svuotano. Accorgersene permette di scegliere.','Ogni sera segna un’attività che ti ha dato energia e una che te l’ha tolta. A fine settimana scegli cosa aumentare.',null]]},
+ perfezionismo:{why:'Il livello 2 trasforma il «buono abbastanza» in un’abitudine e cambia il rapporto con i piccoli errori.',weeks:[
+  ['Lo standard giusto','Non tutto merita la stessa cura. Decidere prima quanto conta una cosa evita di trattare tutto come se fosse il lavoro più importante.','Prima di ogni lavoro decidi se è da 60, 80 o 100 per cento, e fermati lì.',null],
+  ['Piccoli errori di proposito','Esporsi poco alla volta a piccoli errori, e vedere che non succede niente di grave, riduce la paura di sbagliare.','Ogni giorno lascia di proposito un piccolo difetto senza importanza, per esempio una mail senza rileggerla tre volte. La sera annota cosa è successo.',null],
+  ['Mostrare il lavoro a metà','Chiedere un parere su un lavoro non finito permette di correggere la direzione prima, e toglie peso al giudizio finale.','Mostra a qualcuno un lavoro a metà e chiedi un parere. Preparalo con «Devo dirlo bene».','dire']]},
+ confini:{why:'Il livello 2 rende i confini un’abitudine: priorità chiare, no più brevi, e il senso di colpa che pesa sempre meno.',weeks:[
+  ['Le priorità scritte','È più facile dire no quando sai a cosa stai dicendo sì. Le priorità scritte diventano un criterio per scegliere.','Scrivi le tue tre priorità del mese. Ogni richiesta passa da una domanda: mi avvicina a queste?',null],
+  ['Il no breve','Le lunghe giustificazioni invitano a trattare. Un no breve e gentile è più chiaro, e anche più rispettoso.','Ogni giorno un no breve, con al massimo una ragione. Quelli difficili con «Devo dirlo bene».','dire'],
+  ['Il senso di colpa','Il senso di colpa dopo un no è normale e passa. Osservarlo senza obbedirgli lo rende più debole.','Dopo ogni no, segna quanto ti senti in colpa da 1 a 10, e un’ora dopo di nuovo. Guarda quanto scende.',null]]},
+ fiducia:{why:'Il livello 2 consolida la fiducia: mantenere le promesse fatte a te stesso e cambiare il modo in cui ti parli.',weeks:[
+  ['Promesse piccole, mantenute','La fiducia in sé cresce come quella negli altri: mantenendo le promesse.','Ogni mattina prometti a te stesso una cosa piccola, e mantienila. La sera segna se l’hai fatta.',null],
+  ['Come ti parli','Parlare a se stessi con il proprio nome, come si farebbe con un amico, aiuta a prendere distanza dai pensieri negativi (Kross e colleghi, 2014).','Quando ti critichi, riformula la frase usando il tuo nome: «(il tuo nome), cosa ti serve adesso?».',null],
+  ['Presenza','Respiro e ritmo della voce mandano segnali anche a te stesso. Non fanno miracoli, ma aiutano a sentirti più presente.','Prima di un momento importante: un minuto di respiro lento, e poi parla più piano del solito.',null]]},
+ relazioni:{why:'Il livello 2 porta la buona comunicazione nelle conversazioni di tutti i giorni e nei momenti di tensione.',weeks:[
+  ['Fare domande','Chi fa domande di approfondimento risulta più gradito e capisce di più (Huang e colleghi, 2017).','In ogni conversazione importante, fai almeno due domande di approfondimento prima di dire la tua.',null],
+  ['Il feedback utile','Un feedback funziona quando descrive un comportamento preciso e il suo effetto, non quando giudica la persona.','Una volta al giorno dai un feedback: «quando hai fatto X, l’effetto è stato Y». Alterna quelli positivi a quelli critici.','dire'],
+  ['Le conversazioni rimandate','Le conversazioni rimandate di solito peggiorano. Prepararle le rende possibili.','Scegli una conversazione che rimandi e falla entro la settimana, preparandola con «Devo dirlo bene».','dire']]}
+};
+const PLAN3={
+ procrastinazione:{why:'I progetti lunghi si rimandano perché il traguardo è lontano e vago. Il livello 3 lo avvicina con tappe, priorità e qualcuno a cui rendere conto.',weeks:[
+  ['Spezzare il progetto','Un traguardo lontano non spinge, le tappe vicine sì. Le scadenze intermedie aiutano più di una sola scadenza finale (Ariely e Wertenbroch, 2002).','Prendi il progetto che rimandi da più tempo, dividilo in tappe con una data ciascuna, e ogni giorno fai un passo della tappa di questa settimana.','chiaro:cartesio'],
+  ['Il più difficile per primo','La prima ora della giornata è spesso quella con più energia e meno interruzioni: usarla per la cosa che eviti di più la toglie di mezzo.','Ogni mattina, prima di tutto il resto, 45 minuti sulla cosa che eviti di più.','parti'],
+  ['Rendere conto','Dire a qualcuno cosa farai, e poi raccontargli com’è andata, aiuta a mantenere l’impegno.','Scegli una persona e mandale ogni venerdì tre righe: cosa avevi promesso, cosa hai fatto, cosa farai. La prima volta preparale con «Devo dirlo bene».','dire']]},
+ concentrazione:{why:'Il livello 3 porta la concentrazione sui lavori difficili e lunghi, e la protegge dalle richieste degli altri.',weeks:[
+  ['Il blocco lungo','I lavori complessi hanno bisogno di tempi lunghi senza interruzioni: due ore piene valgono più di una giornata a pezzi.','Una volta al giorno, un blocco di 90 minuti su un lavoro difficile, con una pausa breve a metà.','parti'],
+  ['Proteggere il tempo','Se il tempo per concentrarti non è in agenda, lo occupano gli altri.','Metti in agenda i blocchi di lavoro profondo e di’ a chi lavora con te quando non sei disponibile. Preparalo con «Devo dirlo bene».','dire'],
+  ['Meno rumore','Togliere per qualche giorno gli stimoli superflui (social, notizie) fa vedere quanto ti tolgono.','Niente social e notizie fino a sera, ogni giorno di questa settimana. La sera annota cosa hai notato.',null]]},
+ stress:{why:'Il livello 3 lavora su come leggi le situazioni difficili: lo stress dipende anche da come interpreti quello che succede.',weeks:[
+  ['Rileggere la situazione','Cambiare l’interpretazione di una situazione (la rivalutazione cognitiva) riduce lo stress più che cercare di soffocarlo (Gross).','Ogni volta che qualcosa ti agita, Turbo «Non mi è chiaro»: fatti, interpretazioni e una lettura diversa.','chiaro'],
+  ['La premeditazione','Immaginare in anticipo le difficoltà, come facevano gli stoici, toglie forza alla sorpresa e prepara la risposta.','Al mattino, nella premeditazione, scegli la situazione più tesa della giornata e decidi come vuoi rispondere.',null],
+  ['Le proporzioni','Molto stress viene da cose che non conteranno. Chiedersi se conterà tra un anno rimette le cose in proporzione.','Ogni sera prendi una preoccupazione e passala dalla lente di Seneca: conterà ancora tra un anno?','chiaro:seneca']]},
+ energia:{why:'Il livello 3 lega l’energia al senso: si ha più voglia quando quello che fai è collegato a ciò che conta per te.',weeks:[
+  ['I tuoi valori','La motivazione dura di più quando un’attività è collegata a un valore personale, non solo a un dovere.','Scrivi tre valori che contano per te. Ogni giorno fai una cosa che ne serve almeno uno.',null],
+  ['Allenarsi davvero','L’esercizio regolare e un po’ impegnativo dà più energia e migliora il sonno.','Tre allenamenti questa settimana in cui ti affatichi davvero: corsa, calcetto, palestra.',null],
+  ['Il progetto che ti accende','Avere qualcosa di tuo a cui lavorare, per scelta, dà energia anche al resto della giornata.','Venti minuti al giorno su un progetto che ti appassiona, solo per te.','parti']]},
+ perfezionismo:{why:'Il livello 3 lavora sulle convinzioni sotto il perfezionismo: il legame tra il tuo valore e il risultato.',weeks:[
+  ['Il tuo valore non è il risultato','Il perfezionismo lega spesso il valore personale alla prestazione. Separarli è il cuore del lavoro sul perfezionismo.','Quando un lavoro non viene come volevi, Turbo con la lente delle trappole della mente: «se sbaglio valgo meno» è un fatto o un’interpretazione?','chiaro:bias'],
+  ['La gentilezza con te stesso','Trattarsi con comprensione dopo un errore, invece che con durezza, aumenta la voglia di migliorare (Breines e Chen, 2012).','Ogni sera scrivi un errore della giornata e quello che diresti a un amico che l’avesse fatto.',null],
+  ['Chiudere e lasciare andare','Sisifo felice: il valore sta anche nel fare, non solo nel risultato perfetto.','Ogni giorno chiudi una cosa che stavi ritoccando da troppo tempo, e passa oltre.',null]]},
+ confini:{why:'Il livello 3 porta i confini nelle relazioni più strette e in quelle di potere: famiglia, clienti, soci.',weeks:[
+  ['Chiedere quello che ti serve','I confini non sono solo dei no: sono anche richieste. Chi chiede in modo chiaro ottiene di più e accumula meno rancore.','Ogni giorno chiedi in modo diretto una cosa che ti serve. Prepara le richieste importanti con «Devo dirlo bene».','dire'],
+  ['Il sì con condizioni','Tra il sì e il no ci sono le condizioni: «sì, se…». È il modo più forte di dire sì.','Alla prossima richiesta importante non rispondere né sì né no: proponi le tue condizioni.','dire'],
+  ['Le relazioni che ti svuotano','Alcune relazioni chiedono sempre e danno poco. Vederle con chiarezza è il primo passo per cambiarle.','Prendi una relazione che ti pesa e passala da Turbo con la lente di Machiavelli: chi ha quale interesse, e tu cosa ci guadagni?','chiaro:machiavelli']]},
+ fiducia:{why:'Il livello 3 mette la fiducia alla prova delle sfide vere: esporsi, ascoltare le critiche, decidere da solo.',weeks:[
+  ['Esporsi','La fiducia cresce soprattutto facendo cose che fanno un po’ paura e scoprendo di farcela (Bandura).','Scegli tre sfide vere per la settimana, una ogni due giorni: parlare in una riunione, proporre un’idea, chiedere qualcosa di grande.','dire'],
+  ['Ascoltare le critiche','Avere fiducia non vuol dire non essere criticati, ma ascoltare una critica senza crollare e prenderne quello che serve.','Chiedi a una persona di cui ti fidi un parere sincero su qualcosa che fai. Ascolta, ringrazia, poi passalo da Turbo con la lente del principio di carità.','chiaro:carita'],
+  ['Decidere da solo','Ogni decisione presa e portata avanti rafforza la fiducia nel tuo giudizio.','Ogni giorno prendi una decisione che rimandavi, anche piccola, senza chiedere conferme. Se è grande, Turbo con la lente «Decidere».','chiaro:decidere']]},
+ relazioni:{why:'Il livello 3 porta la comunicazione dove conta di più: convincere, gestire i conflitti, parlare a un gruppo.',weeks:[
+  ['Convincere','Si convince meglio partendo da quello che interessa all’altro, non da quello che interessa a te.','Prima di ogni proposta importante scrivi cosa ci guadagna l’altro, e comincia da lì.','dire'],
+  ['Il conflitto costruttivo','In un disaccordo conviene separare le persone dal problema e cercare gli interessi dietro le posizioni (Fisher e Ury, «L’arte del negoziato»).','Nel prossimo disaccordo chiedi: «Cosa ti preoccupa davvero?», e cerca l’interesse dietro la posizione.','chiaro:carita'],
+  ['Parlare a un gruppo','Parlare davanti agli altri si allena come tutto il resto: interventi brevi, preparati, ripetuti.','Ogni giorno un breve intervento preparato in tre parti: in una riunione, con la squadra, con la famiglia.','dire']]}
+};
+const planOf=c=>{const lv=Math.min(3,Math.max(1,c.level||1));const base=PLAN[c.area];if(!base)return null;const p=[PLAN,PLAN2,PLAN3][lv-1][c.area]||base;return {why:p.why,weeks:p.weeks,lessons:base.lessons,level:lv}};
+// il livello consigliato per un’area: si sale quando il livello precedente è stato raggiunto
+const sugLevel=area=>{const past=(S.cycles||[]).filter(p=>p.area===area&&!p.stopped);if(!past.length)return 1;return Math.min(3,Math.max(...past.map(p=>(p.level||1)+(p.result==='si'?1:0))))};
 
 /* ---------- come funziona ---------- */
 function guida(){
@@ -993,7 +1091,7 @@ function diario(){
 /* ---------- impostazioni ---------- */
 function impostazioni(){
  app.innerHTML=`<h1>Impostazioni</h1>
- <p class="row sp"><button class="linkb" id="sg">Come funziona Limitless</button><span class="mute sm">Versione 20.12 · dirlo bene 2</span></p>
+ <p class="row sp"><button class="linkb" id="sg">Come funziona Limitless</button><span class="mute sm">Versione 20.12 · livelli</span></p>
  <label for="nm">Nome</label><input type="text" id="nm" value="${esc(S.name)}">
  <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label for="tm">Mattino</label><input type="time" id="tm" value="${S.morning}"></div><div style="flex:1"><label for="tp">Pausa</label><input type="time" id="tp" value="${S.pause}"></div><div style="flex:1"><label for="te">Sera</label><input type="time" id="te" value="${S.evening}"></div></div>
  <h2 style="margin-top:30px">Promemoria sull’iPhone</h2>
