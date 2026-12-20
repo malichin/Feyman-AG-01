@@ -125,6 +125,12 @@ details dd{margin:0}
 .kind.sel span{color:inherit;opacity:.75}
 .tbar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
 .tbar i{display:block;height:100%;background:var(--acc);transition:width 1s linear}
+/* ciclo */
+.cbars{display:grid;gap:14px}
+.cb{display:grid;gap:3px;font-size:15px}
+.cb i{display:block;height:6px;border-radius:3px}
+.linkb{background:none;border:0;padding:0;color:var(--mute);text-decoration:underline;cursor:pointer;font:inherit}
+.hdrb{background:none;border:0;padding:0;color:var(--mute);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .moon{width:120px;height:120px;border-radius:50%;box-shadow:inset -26px -6px 0 0 #ececee;margin:30px 0 24px;transform:rotate(-20deg)}
 </style>
 </head>
@@ -133,6 +139,7 @@ details dd{margin:0}
 <div id="foot"></div>
 <nav class="tabs" id="tabs" hidden>
  <button data-v="oggi">Oggi</button>
+ <button data-v="ciclo">Ciclo</button>
  <button data-v="diario">Diario</button>
  <button data-v="impostazioni">Impostazioni</button>
 </nav>
@@ -223,11 +230,11 @@ function render(){
  document.body.classList.toggle('night',night);
  document.documentElement.classList.toggle('night',night);
  foot.innerHTML='';clearInterval(tTimer);
- if(!S.name){tabs.hidden=true;return welcome()}
- tabs.hidden=['mattino','pausa','sera','turbo'].includes(view);
+ if(!S.name&&view!=='guida'){tabs.hidden=true;return welcome()}
+ tabs.hidden=!S.name||['mattino','pausa','sera','turbo'].includes(view)||(view==='ciclo'&&(cMode||step));
  tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
  if(S.pause==null)S.pause='10:30';if(!S.lessons)S.lessons={};
- ({oggi,mattino,pausa,sera,turbo,diario,impostazioni})[view]();
+ ({oggi,mattino,pausa,sera,turbo,ciclo,guida,diario,impostazioni})[view]();
 }
 
 /* ---------- riprendi i dati ---------- */
@@ -242,7 +249,7 @@ function welcome(){
  <p class="mute" style="font-size:18px">Ogni giorno si apre e si chiude con un rituale breve: al mattino per scegliere come vuoi essere, alla sera per guardare com’è andata. A metà giornata, dieci minuti per imparare a pensare.</p>
  <label for="nm">Come ti chiami?</label><input type="text" id="nm" autocomplete="given-name">
  <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label for="tm">Mattino</label><input type="time" id="tm" value="${S.morning}"></div><div style="flex:1"><label for="tp">Pausa</label><input type="time" id="tp" value="${S.pause}"></div><div style="flex:1"><label for="te">Sera</label><input type="time" id="te" value="${S.evening}"></div></div>
- <p class="sm mute" style="margin-top:14px">Circa 25 minuti al giorno: mattino 7, pausa 10, sera 8. I dati restano solo su questo telefono. Limitless è allenamento, non terapia.</p>
+ <p class="sm mute" style="margin-top:14px">Circa 25 minuti al giorno: mattino 7, pausa 10, sera 8. I dati restano solo su questo telefono. Limitless è allenamento, non terapia. <button class="linkb" id="wg">Come funziona</button></p>
  <details style="margin-top:22px"><summary style="cursor:pointer;color:var(--acc)">Hai già iniziato? Riprendi i tuoi dati</summary>
  <p class="sm mute" style="margin-top:10px">Apri Limitless dove l’hai usato finora (per esempio in Safari), vai in Impostazioni e tocca «Copia i dati». Poi incollali qui.</p>
  ${importBox()}</details>
@@ -250,6 +257,7 @@ function welcome(){
  foot.innerHTML=`<div class="foot"><div class="in"><button class="btn acc" id="go">Inizia</button></div></div>`;
  document.getElementById('go').onclick=()=>{const n=document.getElementById('nm').value.trim();if(!n)return document.getElementById('nm').focus();S.name=n;S.morning=document.getElementById('tm').value||'07:00';S.pause=document.getElementById('tp').value||'10:30';S.evening=document.getElementById('te').value||'23:00';save();go('oggi')};
  bindImport();
+ document.getElementById('wg').onclick=()=>go('guida');
 }
 
 /* ---------- oggi ---------- */
@@ -267,7 +275,7 @@ function oggi(){
  const ticks=[];for(let h=6;h<=24;h+=1)ticks.push(`<div class="tick ${h%3===0?'h':''}" style="left:${pos(h*60)}%">${h%3===0?`<span>${pad(h%24)}</span>`:''}</div>`);
  const prios=(d.m?.prios||[]).filter(p=>p&&p.t);
  app.innerHTML=`
- <div class="row sp"><span class="mute">${now.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})}</span><span class="mute sm">Limitless</span></div>
+ <div class="row sp"><span class="mute">${now.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})}</span><button class="hdrb" id="hg">Come funziona</button></div>
  <div class="readout"><b id="clock">${pad(now.getHours())}:${pad(now.getMinutes())}</b><span style="text-align:right">${saluto},<br><b style="font-size:20px;font-weight:500;letter-spacing:0">${esc(S.name)}</b></span></div>
  <div class="scale" aria-hidden="true">
   ${ticks.join('')}
@@ -289,9 +297,12 @@ function oggi(){
   <p class="ask">${esc(q[3])}</p>
  </section>
  ${d.m?.mission||prios.length?`<section class="panel" style="margin-top:22px"><p class="stepk">Oggi</p>${d.m?.mission?`<h3>${esc(d.m.mission)}</h3>`:''}<div id="pl"></div></section>`:''}
+ ${cyclePanel()}
  <div class="figs"><div><b>${streak()}</b><span>giorni di fila</span></div><div><b>${Object.values(S.lessons).filter(x=>x.done).length}/${L.length}</b><span>lezioni</span></div><div><b>${count('e')}</b><span>sere</span></div></div>`;
  document.getElementById('bm').onclick=()=>go('mattino',mDone?MORNING.length:0);
  document.getElementById('bp').onclick=()=>go('pausa',pDone?PAUSE.length:0);
+ document.getElementById('hg').onclick=()=>go('guida');
+ const cp0=document.getElementById('cyc');if(cp0)cp0.onclick=e=>{const due=cycleDue();if(e.target.id==='cycdue'&&due){cMode=null;startDue(due)}else go('ciclo')};
  document.getElementById('bt').onclick=()=>{const ts=d.t||[];const run=ts.findIndex(x=>x.kind==='parti'&&!x.done&&x.end>Date.now());if(run>=0){tI=run;go('turbo',2)}else{tI=null;go('turbo')}};
  document.getElementById('be').onclick=()=>go('sera',eDone?EVENING.length-1:0);
  const pl=document.getElementById('pl');
@@ -299,6 +310,12 @@ function oggi(){
  pl&&pl.querySelectorAll('input').forEach(c=>c.onchange=()=>{d.m.prios[c.dataset.i].done=c.checked;save();render()});
 }
 const count=r=>Object.values(S.days).filter(d=>d[r]?.done).length;
+function cyclePanel(){
+ const c=S.cycle;
+ if(!c)return `<button class="tbtn" id="cyc" style="border-color:var(--line);margin-top:22px"><span><b style="color:var(--ink)">Ciclo di 4 settimane</b><span class="mute sm">Misura da dove parti e scegli un obiettivo.</span></span><span class="go">→</span></button>`;
+ const n=cDay(),due=cycleDue();
+ return `<section class="panel" id="cyc" style="margin-top:22px;cursor:pointer"><p class="stepk">Ciclo · giorno ${Math.min(n,28)} di 28</p><h3>${esc(c.goal||'Obiettivo da scegliere')}</h3><div class="tbar" style="margin-top:10px"><i style="width:${Math.min(100,n/28*100)}%"></i></div>${due?`<button class="btn acc" id="cycdue" style="margin-top:14px;min-height:44px">${due.label}</button>`:''}</section>`;
+}
 function streak(){let n=0;for(let i=0;;i--){const d=S.days[dayKey(i)];if(d&&(d.m?.done||d.e?.done))n++;else if(i===0)continue;else break}return n}
 
 /* ---------- passi ---------- */
@@ -567,6 +584,155 @@ function chiaro(t,P){
  return footer(()=>{tI=null;go('turbo')},()=>{tI=null;go('oggi')},'Torna a oggi',true);
 }
 
+/* ---------- ciclo di 4 settimane ---------- */
+// test sulle sei aree all'inizio, a metà (giorno 14) e alla fine (giorno 28); revisione ogni domenica
+const AREAS={
+ azione:['Passare all’azione','Rimando le cose importanti, anche quando so che dovrei farle.','Comincio molte cose e ne porto a termine poche.'],
+ attenzione:['Attenzione','Mi distraggo facilmente, anche con il telefono.','Faccio fatica a restare su un compito per più di venti minuti.'],
+ energia:['Energia e carico','Mi sento stanco o scarico anche dopo aver riposato.','Mi sento sotto pressione quasi tutto il tempo.'],
+ controllo:['Perfezionismo','Prima di iniziare voglio avere tutto chiaro e sotto controllo.','Faccio fatica a considerare finito un lavoro, anche quando lo è.'],
+ confini:['Dire di no','Faccio fatica a dire di no, anche quando sono già pieno.','Metto quello che vogliono gli altri davanti a quello che serve a me.'],
+ giudizio:['Giudizio su di sé','Mi critico duramente quando non rendo come vorrei.','Sento di essere lontano da quello che potrei essere.']
+};
+const AK=Object.keys(AREAS);
+const GOALHINT={
+ azione:'Es. Ogni giorno lavoro 25 minuti sulla cosa più importante, prima di aprire la posta.',
+ attenzione:'Es. Al mattino, per la prima ora di lavoro, il telefono resta in un’altra stanza.',
+ energia:'Es. A letto entro le 23:30 e una passeggiata di 20 minuti al giorno.',
+ controllo:'Es. Consegno le cose quando sono «buone abbastanza», senza un ultimo giro di ritocchi.',
+ confini:'Es. Prima di dire sì a una richiesta, rispondo «ti faccio sapere entro domani».',
+ giudizio:'Es. Quando mi critico, mi chiedo: lo direi così a un amico?'
+};
+const TESTS={start:'Test iniziale',mid:'Test di metà ciclo',end:'Test finale'};
+const daysBetween=(a,b)=>Math.round((new Date(b+'T12:00')-new Date(a+'T12:00'))/864e5);
+const cDay=()=>S.cycle?daysBetween(S.cycle.start,dayKey())+1:0;
+const score=(t,a)=>{const v=t?.a||{};const x=[v[a+'0'],v[a+'1']].filter(Boolean);return x.length?Math.round((x.reduce((p,q)=>p+q,0)/x.length-1)/4*100):null};
+const level=n=>n==null?'—':n<35?'bassa':n<65?'media':'alta';
+const isSunday=()=>new Date(Date.now()-4*3600e3).getDay()===0;
+const weekNo=()=>Math.min(4,Math.floor((cDay()-1)/7)+1);
+// cosa c'è da fare nel ciclo, oggi
+function cycleDue(){
+ const c=S.cycle;if(!c)return null;const n=cDay();
+ if(!c.goal)return{what:'goal',label:'Scegli l’obiettivo'};
+ if(c.tests.end?.done)return{what:'close',label:'Chiudi il ciclo'};
+ if(n>=28&&!c.tests.end?.done)return{what:'end',label:'Fai il test finale'};
+ if(n>=14&&n<28&&!c.tests.mid?.done)return{what:'mid',label:'Fai il test di metà ciclo'};
+ if(isSunday()&&n>1&&!c.reviews?.['w'+weekNo()])return{what:'review',label:'Revisione della settimana · 2 min'};
+ return null;
+}
+let cMode=null;
+app.addEventListener('input',e=>{const k=e.target.dataset.c;if(!k||!S.cycle)return;setP(S.cycle,k,e.target.value);save()});
+const C=(k,ph='',area=true)=>{const v=esc(getP(S.cycle||{},k)??'');return area?`<textarea data-c="${k}" placeholder="${esc(ph)}">${v}</textarea>`:`<input type="text" data-c="${k}" placeholder="${esc(ph)}" value="${v}">`};
+function cScale(path,lo,hi){const v=getP(S.cycle,path);return `<div class="scale5">${[1,2,3,4,5].map(n=>`<button data-cs="${path}=${n}" class="${v===n?'sel':''}" aria-label="${n}">${n}</button>`).join('')}</div><div class="ends"><span>${lo}</span><span>${hi}</span></div>`}
+app.addEventListener('click',e=>{const b=e.target.closest('[data-cs]');if(!b||!S.cycle)return;const[k,v]=b.dataset.cs.split('=');setP(S.cycle,k,isNaN(v)?v:Number(v));save();render()});
+
+function bars(c){
+ const cols=[['start','Inizio','var(--mute)'],['mid','Metà','#8a8d94'],['end','Fine','var(--acc)']].filter(([m])=>c.tests[m]?.done);
+ return `<div class="legend">${cols.map(([,l,col])=>`<span style="--c:${col}">${l}</span>`).join('')}<span class="mute">più corta è meglio</span></div>
+ <div class="cbars">${AK.map(a=>`<div class="cb"><div class="row sp"><span>${AREAS[a][0]}</span><span class="mute sm">${cols.map(([m])=>score(c.tests[m],a)).join(' → ')}</span></div>
+ ${cols.map(([m,,col])=>`<i style="width:${Math.max(3,score(c.tests[m],a)||0)}%;background:${col}"></i>`).join('')}</div>`).join('')}</div>`;
+}
+
+function ciclo(){
+ const c=S.cycle;
+ // nessun ciclo: presentazione
+ if(!c){
+  const past=(S.cycles||[]).slice().reverse();
+  app.innerHTML=`<p class="stepk">Ciclo di 4 settimane</p><h1>Dove stai andando?</h1>
+  <p class="mute" style="font-size:18px">I rituali ti accompagnano ogni giorno. Il ciclo dà loro una direzione.</p>
+  <div class="panel stack" style="margin-top:18px">
+   <div><h3>1 · Misura da dove parti</h3><p class="mute sm">Dodici affermazioni su sei aree: azione, attenzione, energia, perfezionismo, dire di no, giudizio su di sé. Tre minuti.</p></div>
+   <div><h3>2 · Scegli un obiettivo</h3><p class="mute sm">Uno solo, concreto, per 28 giorni. Lo vedrai ogni giorno nella schermata Oggi.</p></div>
+   <div><h3>3 · Rivedi e rimisura</h3><p class="mute sm">Due minuti ogni domenica. Lo stesso test al giorno 14 e al giorno 28, per vedere cosa è cambiato davvero.</p></div>
+  </div>
+  ${past.length?`<h2 style="margin-top:28px">Cicli passati</h2>${past.map(p=>`<details><summary><span>${fmt(p.start)}</span><span class="mute sm">${esc(AREAS[p.area]?.[0]||'')}${p.result?` · ${({si:'raggiunto',parte:'in parte',no:'non raggiunto'})[p.result]}`:''}</span></summary><p style="margin-top:10px">${esc(p.goal||'')}</p>${bars(p)}</details>`).join('')}`:''}`;
+  return footer(null,()=>{S.cycle={start:dayKey(),tests:{},reviews:{}};save();cMode='start';go('ciclo',0)},'Inizia il test',true);
+ }
+ if(!c.tests.start?.done&&!cMode)cMode='start';
+ // test (inizio, metà, fine): due affermazioni per schermata
+ if(cMode&&TESTS[cMode]){
+  const t=c.tests[cMode]||(c.tests[cMode]={a:{}});
+  if(step<AK.length){
+   const a=AK[step];
+   const prev=cMode!=='start'?score(c.tests.start,a):null;
+   app.innerHTML=`<div class="seg">${AK.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('')}</div><p class="stepk">${TESTS[cMode]} · ${step+1} di ${AK.length} · ${AREAS[a][0]}</p>
+   <p class="mute">Pensa alle ultime due settimane. Quanto ti descrive?</p>
+   ${[0,1].map(i=>`<p class="ask" style="font-size:20px;font-weight:400;line-height:1.35">${esc(AREAS[a][i+1])}</p>${cScale(`tests.${cMode}.a.${a}${i}`,'Per niente','Del tutto')}`).join('<div style="height:10px"></div>')}`;
+   return footer(()=>step?go('ciclo',step-1):(cMode=null,c.tests.start?.done||(S.cycle=null,save()),go('ciclo')),()=>{if(!t.a[a+'0']||!t.a[a+'1'])return toast('Rispondi a entrambe');go('ciclo',step+1)},'Avanti');
+  }
+  t.done=dayKey();save();
+  const top=AK.slice().sort((x,y)=>score(t,y)-score(t,x))[0];
+  app.innerHTML=`<p class="stepk">${TESTS[cMode]} · fatto</p><h1>${cMode==='start'?'Da qui parti.':cMode==='mid'?'A metà strada.':'Com’è andata.'}</h1>
+  <p class="mute">Ogni barra è la difficoltà in quell’area, da 0 a 100. Non è una diagnosi: è una fotografia di come ti vedi oggi, utile per confrontarla con le prossime.</p>
+  ${bars(c)}
+  ${cMode==='start'?`<p class="ask" style="font-weight:400">L’area più faticosa adesso è <b>${AREAS[top][0].toLowerCase()}</b> (${level(score(t,top))}). Potrebbe essere un buon obiettivo per questo ciclo.</p>`:''}`;
+  const m=cMode;
+  return footer(()=>{cMode=null;m==='start'?go('ciclo',100):go('oggi')},()=>{cMode=null;if(m==='start'){c.area=c.area||top;save();go('ciclo',100)}else if(m==='end'){go('ciclo',200)}else go('oggi')},m==='start'?'Scegli l’obiettivo':m==='end'?'Chiudi il ciclo':'Torna a oggi',true);
+ }
+ // obiettivo
+ if(step===100||!c.goal){
+  app.innerHTML=`<p class="stepk">Il tuo obiettivo</p><h1>Una cosa sola, per 28 giorni.</h1>
+  <label>In quale area?</label><div class="opts" style="grid-template-columns:repeat(2,minmax(0,1fr))">${AK.map(a=>`<button data-cs="area=${a}" class="${c.area===a?'sel':''}">${AREAS[a][0]}</button>`).join('')}</div>
+  <label>Il tuo obiettivo, con un comportamento che si può vedere</label>${C('goalDraft',GOALHINT[c.area]||GOALHINT.azione)}
+  <label>Come ti accorgerai che sta funzionando?</label>${C('sign','Es. A fine settimana ho fatto almeno 5 sessioni su 7.',false)}
+  <p class="mute sm" style="margin-top:12px">Un buon obiettivo dipende da te (Epitteto), è piccolo abbastanza da farlo anche nei giorni storti e dice quando e dove.</p>`;
+  return footer(()=>go('oggi'),()=>{const g=(c.goalDraft||'').trim();if(!g)return toast('Scrivi l’obiettivo');c.goal=g;save();toast('Ciclo iniziato');go('oggi')},'Inizia il ciclo',true);
+ }
+ // revisione della domenica
+ if(cMode==='review'){
+  const w='w'+weekNo();c.reviews=c.reviews||{};const r=c.reviews[w]||(c.reviews[w]={});
+  app.innerHTML=`<p class="stepk">Revisione · settimana ${weekNo()} di 4</p><h1>Due minuti sulla settimana.</h1>
+  <div class="panel sm"><p class="by">Il tuo obiettivo</p><p style="margin:0">${esc(c.goal)}</p></div>
+  <label>Quanto lo hai rispettato, questa settimana?</label>${cScale(`reviews.${w}.score`,'Per niente','Sempre')}
+  <label>Cosa ha funzionato?</label>${C(`reviews.${w}.ok`,'')}
+  <label>Cosa cambi la prossima settimana?</label>${C(`reviews.${w}.next`,'Una sola cosa, piccola')}`;
+  return footer(()=>{cMode=null;delete c.reviews[w];save();go('oggi')},()=>{if(!r.score)return toast('Scegli un valore');r.done=dayKey();save();cMode=null;toast('Revisione salvata');go('oggi')},'Salva',true);
+ }
+ // chiusura del ciclo
+ if(step===200){
+  app.innerHTML=`<p class="stepk">Fine del ciclo</p><h1>Ventotto giorni.</h1>
+  <div class="panel sm"><p class="by">Il tuo obiettivo</p><p style="margin:0">${esc(c.goal)}</p></div>
+  <label>L’hai raggiunto?</label><div class="opts">${[['si','Sì'],['parte','In parte'],['no','No']].map(([k,l])=>`<button data-cs="result=${k}" class="${c.result===k?'sel':''}">${l}</button>`).join('')}</div>
+  <label>Cosa porti con te nel prossimo ciclo?</label>${C('lesson','Quello che hai imparato su di te')}`;
+  return footer(()=>go('ciclo'),()=>{if(!c.result)return toast('Scegli una risposta');S.cycles=(S.cycles||[]).concat([Object.assign({},c,{closed:dayKey()})]);S.cycle=null;save();toast('Ciclo archiviato');go('ciclo')},'Archivia e chiudi',true);
+ }
+ // panoramica del ciclo in corso
+ const n=cDay(),due=cycleDue(),rev=Object.entries(c.reviews||{}).filter(([,r])=>r.done);
+ app.innerHTML=`<p class="stepk">Ciclo · giorno ${Math.min(n,28)} di 28</p><h1>${esc(c.goal)}</h1>
+ ${c.sign?`<p class="mute">Segnale: ${esc(c.sign)}</p>`:''}
+ <div class="tbar" style="margin:16px 0 6px"><i style="width:${Math.min(100,n/28*100)}%"></i></div>
+ <div class="row sp mute sm"><span>${fmt(c.start)}</span><span>Metà · giorno 14</span><span>Fine · giorno 28</span></div>
+ ${due?`<div class="row" style="margin-top:18px"><button class="btn acc" id="cdue">${due.label}</button></div>`:''}
+ <h2 style="margin-top:28px">Le sei aree</h2>${bars(c)}
+ ${rev.length?`<h2 style="margin-top:28px">Revisioni</h2>${rev.map(([w,r])=>`<details><summary><span>Settimana ${w.slice(1)}</span><span class="mute sm">${r.score}/5</span></summary><dl>${r.ok?`<dt>Ha funzionato</dt><dd>${esc(r.ok)}</dd>`:''}${r.next?`<dt>Cambio</dt><dd>${esc(r.next)}</dd>`:''}</dl></details>`).join('')}`:''}
+ <div class="row" style="margin-top:22px"><button class="btn ghost" id="crev">Revisione ora</button><button class="btn ghost" id="cedit">Cambia obiettivo</button></div>
+ <p class="mute sm" style="margin-top:22px"><button class="linkb" id="cstop">Interrompi il ciclo</button></p>`;
+ const dd=document.getElementById('cdue');if(dd)dd.onclick=()=>startDue(due);
+ document.getElementById('crev').onclick=()=>{cMode='review';go('ciclo')};
+ document.getElementById('cedit').onclick=()=>{c.goalDraft=c.goal;save();go('ciclo',100)};
+ let armed=false;document.getElementById('cstop').onclick=e=>{if(!armed){armed=true;e.target.textContent='Tocca ancora: il ciclo verrà archiviato com’è';return}S.cycles=(S.cycles||[]).concat([Object.assign({},c,{closed:dayKey(),stopped:true})]);S.cycle=null;save();go('ciclo')};
+}
+function startDue(due){if(!due)return go('ciclo');if(due.what==='goal')return go('ciclo',100);if(due.what==='close')return go('ciclo',200);if(due.what==='review'){cMode='review';return go('ciclo')}cMode=due.what;go('ciclo',0)}
+
+/* ---------- come funziona ---------- */
+function guida(){
+ app.innerHTML=`<p class="stepk">Come funziona</p><h1>Limitless in un minuto.</h1>
+ <p class="mute" style="font-size:18px">Un allenamento quotidiano per la mente, ispirato alla filosofia e alla psicologia. Circa 25 minuti al giorno, divisi in tre momenti.</p>
+ <div class="panel stack" style="margin-top:18px">
+  <div><h3>1 · Mattino · 7 minuti</h3><p class="mute sm">Come hai dormito e come stai, un pensiero di un filosofo con una domanda, il momento difficile della giornata (la premeditazione degli stoici) e le tre priorità.</p></div>
+  <div><h3>2 · Pausa · 10 minuti</h3><p class="mute sm">A metà mattina o pomeriggio, una lezione: prima rispondi a una domanda con la tua testa, poi leggi, poi la spieghi con parole tue. Alla fine puoi copiare una richiesta e continuare il dialogo con Claude.</p></div>
+  <div><h3>3 · Sera · 8 minuti</h3><p class="mute sm">L’esame della giornata di Seneca, la risposta alla domanda del mattino, tre cose andate bene e la lista per domani, così la testa si svuota prima di dormire.</p></div>
+ </div>
+ <h2 style="margin-top:26px">Quando serve</h2>
+ <p><b>Turbo</b> · Se non riesci a partire: primo passo di due minuti e un timer. Se non ti è chiaro qualcosa: fatti, interpretazioni e la lente del pensatore giusto.</p>
+ <p><b>Ciclo di 4 settimane</b> · Un test sulle sei aree all’inizio, a metà e alla fine, un obiettivo da seguire e due minuti di revisione ogni domenica.</p>
+ <h2 style="margin-top:26px">Da sapere</h2>
+ <p class="mute">I dati restano solo su questo telefono: nessun account, nessuno li vede. Fai ogni tanto «Copia i dati» in Impostazioni.</p>
+ <p class="mute">Sull’iPhone: apri il link in Safari, Condividi → Aggiungi alla schermata Home. Se hai già iniziato in Safari, usa «Riprendi i tuoi dati».</p>
+ <p class="mute">Limitless è allenamento, non terapia. Se stai attraversando un periodo difficile, parlane con un professionista.</p>`;
+ return footer(null,()=>go('oggi'),'Ho capito',true);
+}
+
 /* ---------- diario ---------- */
 function diario(){
  const keys=Object.keys(S.days).filter(k=>S.days[k].m?.done||S.days[k].e?.done||S.days[k].p?.done||S.days[k].t?.some(x=>x.done)).sort().reverse();
@@ -587,6 +753,7 @@ function diario(){
 /* ---------- impostazioni ---------- */
 function impostazioni(){
  app.innerHTML=`<h1>Impostazioni</h1>
+ <p><button class="linkb" id="sg">Come funziona Limitless</button></p>
  <label for="nm">Nome</label><input type="text" id="nm" value="${esc(S.name)}">
  <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label for="tm">Mattino</label><input type="time" id="tm" value="${S.morning}"></div><div style="flex:1"><label for="tp">Pausa</label><input type="time" id="tp" value="${S.pause}"></div><div style="flex:1"><label for="te">Sera</label><input type="time" id="te" value="${S.evening}"></div></div>
  <h2 style="margin-top:30px">Promemoria sull’iPhone</h2>
@@ -602,6 +769,7 @@ function impostazioni(){
  <p class="mute">Safari e l’app sulla schermata Home tengono i dati separati. Per portarli qui: nella versione vecchia tocca «Copia i dati», poi incollali in questo riquadro e tocca «Carica».</p>
  ${importBox()}`;
  const bind=(id,f)=>document.getElementById(id).onchange=e=>{S[f]=e.target.value.trim()||S[f];save();toast('Salvato')};
+ document.getElementById('sg').onclick=()=>go('guida');
  bind('nm','name');bind('tm','morning');bind('tp','pause');bind('te','evening');
  document.getElementById('cp').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));toast('Copiati')}catch(e){toast('Copia non riuscita')}};
  document.getElementById('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='limitless-'+dayKey()+'.json';a.click()};
