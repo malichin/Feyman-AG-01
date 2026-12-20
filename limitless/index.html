@@ -145,6 +145,11 @@ details dd{margin:0}
 .ptoday{border-top:1px solid var(--line);margin-top:14px;padding-top:12px;cursor:default}
 .pweek{border-top:1px solid var(--line);padding:14px 0 4px}
 .pweek.on{border-top:2px solid var(--acc)}
+.chk p{margin:0;padding:8px 0 8px 28px;border-top:1px solid var(--line);position:relative;font-size:15px}
+.chk p::before{position:absolute;left:2px;top:7px;font-weight:600}
+.chk p.ok::before{content:"✓";color:#2f8f4e}
+.chk p.no::before{content:"!";color:var(--acc);left:7px}
+mark{background:color-mix(in srgb,var(--acc) 22%,transparent);color:inherit;border-radius:4px;padding:0 2px}
 .linkb{background:none;border:0;padding:0;color:var(--mute);text-decoration:underline;cursor:pointer;font:inherit}
 .hdrb{background:none;border:0;padding:0;color:var(--mute);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .moon{width:120px;height:120px;border-radius:50%;box-shadow:inset -26px -6px 0 0 #ececee;margin:30px 0 24px;transform:rotate(-20deg)}
@@ -576,6 +581,41 @@ const DIRE=['A chi','Cosa pensi','Cosa vuoi','Il messaggio','La reazione'];
 const VIA={persona:'Di persona',telefono:'Al telefono',scritto:'Per messaggio o email'};
 const TONE={fermo:'Fermo',calmo:'Calmo',caldo:'Caloroso',diretto:'Diretto'};
 const dotx=x=>/[.!?…»”]$/.test(x)?x:x+'.';
+// controllo del messaggio con regole semplici: l'app non ha un'IA dentro, ma può segnalare gli errori più comuni
+function checkMsg(t){
+ const p1=clean(t.p1),p3=clean(t.p3),all=msgOf(t),low=' '+all.toLowerCase().replace(/[’']/g,"'")+' ';
+ const words=x=>x.split(/\s+/).filter(Boolean).length;
+ const found=(list)=>list.filter(w=>low.includes(' '+w+' ')||low.includes(' '+w+',')||low.includes(' '+w+'.')||low.includes(' '+w+'?')||low.includes(' '+w+'!'));
+ const abs=found(['sempre','mai','ogni volta','tutti','nessuno','colpa tua','tu sei','tu non','tu fai','tu devi']);
+ const hedge=found(['forse','magari',"un po'",'scusa','scusami','scusate','se non disturbo','volevo solo','non so se','in realtà','tipo','piccola cosa']);
+ const when=/\b(entro|oggi|domani|stasera|lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica|settimana|mese|ore|giorni|subito|prima di)\b|\d/i.test(p3);
+ const R=[];
+ R.push(words(p1)<=20?[1,'Il punto è breve: si capisce subito dove vai.']:[0,`Il punto ha ${words(p1)} parole: prova a dirlo in meno di 20.`]);
+ R.push(!p3?[0,'Manca la richiesta: cosa chiedi, concretamente, all’altro?']:/\[giorno\]/.test(p3)?[0,'Completa [giorno] nella richiesta.']:when?[1,'La richiesta è concreta e dice quando.']:[0,'La richiesta non dice quando: aggiungi «entro…».']);
+ R.push(abs.length?[0,`Parole che suonano come un’accusa: «${abs.join('», «')}». Parla dei fatti e di te.`]:[1,'Nessuna parola assoluta o d’accusa.']);
+ R.push(hedge.length?[0,`Parole che tolgono forza: «${hedge.join('», «')}». Prova senza.${t.tone==='fermo'||t.tone==='diretto'?' Con un tono fermo, pesano ancora di più.':''}`]:[1,'Nessuna parola che toglie forza.']);
+ if(words(all)>90)R.push([0,`Il messaggio ha ${words(all)} parole: per ${t.via==='scritto'?'un messaggio':'parlare'} è lungo, prova a tagliare.`]);
+ return R;
+}
+// una versione suggerita: toglie le parole che indeboliscono e completa la richiesta; le accuse le spiega, non le riscrive
+function suggestMsg(t){
+ const ch=[];
+ const fix=x=>{let y=' '+(x||'')+' ';const before=y;
+  const R=[[/\b(scusa|scusami|scusate)( se [^,.?!]*)?,?\s*/gi,'«scusa…»'],[/\bse non disturbo,?\s*/gi,'«se non disturbo»'],[/\b(forse|magari)\s+/gi,'«forse», «magari»'],[/\bun po['’]\s*/gi,'«un po’»'],[/\bnon so se\s+/gi,'«non so se»'],[/\bin realtà,?\s*/gi,'«in realtà»']];
+  R.forEach(([re,lab])=>{if(re.test(y)){y=y.replace(re,'');const m='Tolto '+lab+': toglie forza a quello che chiedi.';if(!ch.includes(m))ch.push(m)}});
+  if(/\bvolevo solo\b/i.test(y)){y=y.replace(/\bvolevo solo\b/gi,'vorrei');const m='«Volevo solo» → «vorrei»: più diretto.';if(!ch.includes(m))ch.push(m)}
+  y=y.replace(/\s{2,}/g,' ').replace(/\s+([,.?!])/g,'$1').replace(/^[\s,]+/,'').trim();
+  return y?y.charAt(0).toUpperCase()+y.slice(1):y};
+ let p1=fix(clean(t.p1)),p2=fix(clean(t.p2)),p3=fix(clean(t.p3));
+ const when=/\b(entro|oggi|domani|stasera|lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica|settimana|mese|ore|giorni|subito|prima di)\b|\d/i;
+ if(!p3){p3='Mi fai sapere entro [giorno] cosa ne pensi?';ch.push('Aggiunta una richiesta: senza, l’altro non sa cosa fare.')}
+ else if(!when.test(p3)){p3=/\?$/.test(p3)?p3.replace(/\?$/,' entro [giorno]?'):p3+' Mi rispondi entro [giorno]?';ch.push('Aggiunto il quando: completa [giorno].')}
+ const low=' '+[p1,p2,p3].join(' ').toLowerCase()+' ';
+ if(/ (tu sei|tu non|tu fai|tu devi|colpa tua)\b/.test(low)||/\b(sempre|mai|ogni volta)\b/.test(low))ch.push('Le frasi come «tu sei sempre…» le devi riscrivere tu, con un fatto preciso. Invece di «sei sempre in ritardo» prova «martedì e giovedì la consegna è arrivata dopo le 18, e mi ha bloccato il lavoro».');
+ if(p1.split(/\s+/).length>20)ch.push('Il punto è ancora lungo: tieni solo la conclusione, i dettagli vanno nei motivi.');
+ const cap=x=>x&&!/[.!?…»”]$/.test(x)?x+'.':x;
+ return {p1,p2,p3,text:[p1,p2,p3].filter(Boolean).map(cap).join(' '),changes:ch};
+}
 const msgOf=t=>[clean(t.p1),clean(t.p2),clean(t.p3)].filter(Boolean).map(x=>/[!?…»”]$/.test(x)?x:x+'.').join(' ');
 function dire(t,P){
  if(step===0){
@@ -599,7 +639,7 @@ function dire(t,P){
   <label>2 · Perché: due o tre motivi, solo fatti</label>${T(P+'p2','Es. Le date del cantiere sono fisse e i prezzi dei fornitori scadono a fine mese')}
   <label>3 · La richiesta: cosa chiedi, concreto</label>${T(P+'p3','Es. Mi dici entro giovedì se procediamo, o cosa ti frena?',false)}
   <p class="mute sm" style="margin-top:12px">Parla di fatti e di te («ho bisogno», «mi serve»), non di lui («tu sei sempre…»). Se è per iscritto, rileggilo ad alta voce.</p>`;
-  return footer(()=>go('turbo',2),()=>{if(!clean(t.p1))return toast('Scrivi almeno il punto');go('turbo',4)},'Avanti');
+  return footer(()=>go('turbo',2),()=>{if(!clean(t.p1))return toast('Scrivi almeno il punto');go('turbo',t.done?5:4)},t.done?'Ricontrolla':'Avanti');
  }
  if(step===4&&!t.done){
   app.innerHTML=steps(DIRE,4)+`<h2>Come potrebbe reagire?</h2><p class="mute">Prepararsi alla reazione che temi è la premeditazione degli stoici: toglie forza alla sorpresa.</p>
@@ -607,15 +647,22 @@ function dire(t,P){
   <label>Come risponderesti, con calma?</label>${T(P+'reply','Es. Capisco. Cosa ti servirebbe per decidere?')}`;
   return footer(()=>go('turbo',3),()=>{t.done=new Date().toISOString();save();go('turbo',5)},'Concludi',true);
  }
- const msg=msgOf(t);
- const prompt=`Fammi da allenatore di comunicazione. Devo parlare con ${clean(t.who)||'una persona'} (${VIA[t.via]?.toLowerCase()||'di persona'}). La situazione: ${dotx(clean(t.topic)||'—')} Cosa penso davvero: ${dotx(clean(t.think)||'—')} Cosa voglio ottenere: ${dotx(clean(t.want)||'—')} Tono che voglio: ${TONE[t.tone]?.toLowerCase()||'calmo'}. Il mio messaggio: «${msg||'—'}». La reazione che temo: ${clean(t.fear)||'—'}; risponderei così: ${dotx(clean(t.reply)||'—')} Prima dimmi in breve se il messaggio è chiaro e coerente con quello che penso e voglio, e proponimi una versione migliore. Poi fai la parte dell’altra persona, in modo realistico, e allenami: una battuta alla volta, e dopo ogni mia risposta un consiglio breve.`;
+ const msg=msgOf(t),sug=suggestMsg(t),chk=checkMsg(t),issues=chk.filter(x=>!x[0]).map(x=>x[1]);
+ const prompt=`Fammi da allenatore di comunicazione. Devo parlare con ${clean(t.who)||'una persona'} (${VIA[t.via]?.toLowerCase()||'di persona'}). La situazione: ${dotx(clean(t.topic)||'—')} Cosa penso davvero: ${dotx(clean(t.think)||'—')} Cosa voglio ottenere: ${dotx(clean(t.want)||'—')} Tono che voglio: ${TONE[t.tone]?.toLowerCase()||'calmo'}. Il mio messaggio: «${msg||'—'}». ${issues.length?`Un controllo automatico ha segnalato: ${issues.join(' ')} `:''}La reazione che temo: ${clean(t.fear)||'—'}; risponderei così: ${dotx(clean(t.reply)||'—')} Fai così, in quest’ordine. 1) Riscrivi il mio messaggio corretto, pronto da mandare, tra virgolette: chiaro, breve, coerente con quello che penso e voglio, nel tono che ho scelto, con la mia voce e non con frasi da manuale. 2) Spiegami in tre punti brevi cosa hai cambiato e perché. 3) Chiedimi se voglio provarlo: se dico sì, fai la parte dell’altra persona in modo realistico, una battuta alla volta, e dopo ogni mia risposta dammi un consiglio breve.`;
  app.innerHTML=`<p class="stepk">Turbo · pronto</p><h1>Ecco come lo dici.</h1>
  <div class="panel"><p class="by">A ${esc(t.who||'—')}${VIA[t.via]?' · '+VIA[t.via].toLowerCase():''}${TONE[t.tone]?' · tono '+TONE[t.tone].toLowerCase():''}</p><p class="quote" style="font-size:21px;margin:6px 0 0">«${esc(msg||'—')}»</p></div>
- <div class="row" style="margin-top:10px"><button class="btn ghost" id="cpm">Copia il messaggio</button></div>
+ <div class="row" style="margin-top:10px"><button class="btn ghost" id="cpm">Copia il messaggio</button><button class="btn ghost" id="cfix">Correggilo</button></div>
+ ${sug.changes.length?`<section class="panel" style="margin-top:18px;border-color:var(--acc)"><p class="stepk">Versione suggerita</p><p class="quote" style="font-size:19px;margin:4px 0 10px">«${esc(sug.text).replace(/\[giorno\]/g,'<mark>[giorno]</mark>')}»</p>
+ <ul class="sm mute" style="padding-left:18px;margin:0 0 12px">${sug.changes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+ <div class="row"><button class="btn acc" id="suse" style="min-height:44px">Usa questa versione</button><button class="btn ghost" id="scp" style="min-height:44px">Copia</button></div></section>`:''}
+ <h3 style="margin-top:22px">Controllo del messaggio</h3><div class="chk">${chk.map(([ok,x])=>`<p class="${ok?'ok':'no'}">${esc(x)}</p>`).join('')}</div>
+ ${issues.length?`<p class="mute sm">Puoi correggerlo tu con «Correggilo», o farlo riscrivere a Claude con la richiesta qui sotto.</p>`:`<p class="mute sm">Il messaggio passa il controllo. Per una prova vera, usa la richiesta qui sotto.</p>`}
  <div class="panel stack" style="margin-top:16px">${t.want?`<div><p class="by">Vuoi ottenere</p><p>${esc(t.want)}</p></div>`:''}${t.fear?`<div><p class="by">Se reagisce così</p><p>${esc(t.fear)}</p></div>`:''}${t.reply?`<div><p class="by">Rispondi</p><p>${esc(t.reply)}</p></div>`:''}</div>
- <h3 style="margin-top:24px">Vuoi provarlo prima?</h3><p class="mute">Copia questa richiesta e incollala in Claude: ti dà un riscontro sul messaggio e poi fa la parte dell’altra persona, così ti alleni a dirlo.</p>
+ <h3 style="margin-top:24px">Vuoi approfondire o provarlo?</h3><p class="mute">Copia questa richiesta e incollala in Claude: ti riscrive il messaggio corretto, ti spiega cosa ha cambiato e poi, se vuoi, fa la parte dell’altra persona, così ti alleni a dirlo.</p>
  <div class="panel sm" style="margin-bottom:10px">${esc(prompt)}</div><button class="btn ghost" id="cp">Copia la richiesta</button>`;
  copyBtn('cp',prompt);copyBtn('cpm',msg);
+ document.getElementById('cfix').onclick=()=>go('turbo',3);
+ const su=document.getElementById('suse');if(su){su.onclick=()=>{t.p1=sug.p1;t.p2=sug.p2;t.p3=sug.p3;save();toast(/\[giorno\]/.test(sug.text)?'Fatto: completa [giorno]':'Versione aggiornata');/\[giorno\]/.test(sug.text)?go('turbo',3):render()};copyBtn('scp',sug.text)}
  return footer(()=>go('turbo',3),()=>{tI=null;go('oggi')},'Torna a oggi',true);
 }
 
@@ -942,7 +989,7 @@ function diario(){
 /* ---------- impostazioni ---------- */
 function impostazioni(){
  app.innerHTML=`<h1>Impostazioni</h1>
- <p class="row sp"><button class="linkb" id="sg">Come funziona Limitless</button><span class="mute sm">Versione 20.12 · piano</span></p>
+ <p class="row sp"><button class="linkb" id="sg">Come funziona Limitless</button><span class="mute sm">Versione 20.12 · controllo</span></p>
  <label for="nm">Nome</label><input type="text" id="nm" value="${esc(S.name)}">
  <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label for="tm">Mattino</label><input type="time" id="tm" value="${S.morning}"></div><div style="flex:1"><label for="tp">Pausa</label><input type="time" id="tp" value="${S.pause}"></div><div style="flex:1"><label for="te">Sera</label><input type="time" id="te" value="${S.evening}"></div></div>
  <h2 style="margin-top:30px">Promemoria sull’iPhone</h2>
