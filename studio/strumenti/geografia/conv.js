@@ -1,0 +1,13 @@
+const fs=require('fs'),tc=require('topojson-client'),ts=require('topojson-simplify');
+let topo=JSON.parse(fs.readFileSync('pkg/package/2023/ch-combined.json'));
+topo=ts.presimplify(topo); topo=ts.simplify(topo, ts.quantile(topo, 0.12));
+const K=Math.cos(46.8*Math.PI/180), X0=5.95, Y1=47.81, S=1000/((10.50-5.95)*K);
+const P=([lon,lat])=>[((lon-X0)*K*S),((Y1-lat)*S)];
+const path=g=>{const polys=g.type==='Polygon'?[g.coordinates]:g.coordinates;let d='';for(const p of polys)for(const r of p){let last='';r.forEach((c,i)=>{const [x,y]=P(c).map(v=>Math.round(v*10)/10);const s=(i?'L':'M')+x+' '+y;if(s.slice(1)!==last){d+=s;last=s.slice(1);}});d+='Z';}return d;};
+const cant=tc.feature(topo,topo.objects.cantons).features.map(f=>[f.id,path(f.geometry)]);
+const lakes=tc.feature(topo,topo.objects.lakes).features.map(f=>path(f.geometry)).filter(d=>d.length>90);
+const country=path(tc.merge(topo,topo.objects.cantons.geometries));
+const H=Math.round((Y1-45.80)*S);
+fs.writeFileSync('map.json',JSON.stringify({W:1000,H,cant,lakes,country}));
+console.log('H',H,'size',fs.statSync('map.json').size,'lakes',lakes.length);
+const pt=(lon,lat)=>P([lon,lat]).map(v=>Math.round(v));console.log('Berna',pt(7.447,46.948),'Lugano',pt(8.951,46.004));
