@@ -135,6 +135,13 @@ details dd{margin:0}
 .lchips button.sug{border-color:var(--acc)}
 .lchips button.done::after{content:" ✓";color:var(--acc)}
 .lchips button.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.gwrap{display:flex;flex-direction:column;align-items:flex-end;gap:12px;text-align:right;align-self:flex-end}
+.goal{background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--acc);font:inherit}
+.goal svg{border-radius:50%;display:block}
+.goal.pulse svg{animation:gp 1.6s ease-in-out infinite}
+.gcap{font-size:12px;font-weight:500;white-space:nowrap}
+@keyframes gp{0%,100%{box-shadow:0 0 0 0 rgba(255,79,0,.5);opacity:1}50%{box-shadow:0 0 0 12px rgba(255,79,0,0);opacity:.55}}
+@media (prefers-reduced-motion:reduce){.goal.pulse svg{animation:none}}
 .linkb{background:none;border:0;padding:0;color:var(--mute);text-decoration:underline;cursor:pointer;font:inherit}
 .hdrb{background:none;border:0;padding:0;color:var(--mute);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .moon{width:120px;height:120px;border-radius:50%;box-shadow:inset -26px -6px 0 0 #ececee;margin:30px 0 24px;transform:rotate(-20deg)}
@@ -282,7 +289,7 @@ function oggi(){
  const prios=(d.m?.prios||[]).filter(p=>p&&p.t);
  app.innerHTML=`
  <div class="row sp"><span class="mute">${now.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})}</span><button class="hdrb" id="hg">Come funziona</button></div>
- <div class="readout"><b id="clock">${pad(now.getHours())}:${pad(now.getMinutes())}</b><span style="text-align:right">${saluto},<br><b style="font-size:20px;font-weight:500;letter-spacing:0">${esc(S.name)}</b></span></div>
+ <div class="readout"><b id="clock">${pad(now.getHours())}:${pad(now.getMinutes())}</b><span class="gwrap">${goalBadge()}<span>${saluto},<br><b style="font-size:20px;font-weight:500;letter-spacing:0">${esc(S.name)}</b></span></span></div>
  <div class="scale" aria-hidden="true">
   ${ticks.join('')}
   <div class="win ${mDone?'done':''}" style="left:${pos(mM)}%;width:${pos(mM+60)-pos(mM)}%"><span>Mattino<small>${mDone?'fatto':S.morning}</small></span></div>
@@ -308,6 +315,7 @@ function oggi(){
  document.getElementById('bm').onclick=()=>go('mattino',mDone?MORNING.length:0);
  document.getElementById('bp').onclick=()=>go('pausa',pDone?PAUSE.length:0);
  document.getElementById('hg').onclick=()=>go('guida');
+ document.getElementById('hgoal').onclick=()=>{if(!S.cycle)return go('ciclo');const due=cycleDue();cMode=null;due?startDue(due):go('ciclo')};
  const cp0=document.getElementById('cyc');if(cp0)cp0.onclick=e=>{const due=cycleDue();if(e.target.id==='cycdue'&&due){cMode=null;startDue(due)}else go('ciclo')};
  document.getElementById('bt').onclick=()=>{const ts=d.t||[];const run=ts.findIndex(x=>x.kind==='parti'&&!x.done&&x.end>Date.now());if(run>=0){tI=run;go('turbo',2)}else{tI=null;go('turbo')}};
  document.getElementById('be').onclick=()=>go('sera',eDone?EVENING.length-1:0);
@@ -316,6 +324,20 @@ function oggi(){
  pl&&pl.querySelectorAll('input').forEach(c=>c.onchange=()=>{d.m.prios[c.dataset.i].done=c.checked;save();render()});
 }
 const count=r=>Object.values(S.days).filter(d=>d[r]?.done).length;
+// il bersaglio GOAL: anello di avanzamento sui 28 giorni, lampeggia quando c'è qualcosa da fare
+function goalBadge(){
+ const c=S.cycle,due=cycleDue(),n=c?Math.min(cDay(),28):0;
+ const pulse=!c||!!due;
+ const L=2*Math.PI*33,prog=c?n/28:0;
+ const cap=!c?'Fissa l’obiettivo':due?({goal:'Scegli l’obiettivo',start:'Test',mid:'Test di metà',end:'Check-up',review:'Revisione',close:'Chiudi il ciclo'})[due.what]:`giorno ${n}/28`;
+ return `<button class="goal ${pulse?'pulse':''}" id="hgoal" aria-label="Obiettivo: ${esc(cap)}"><svg viewBox="0 0 72 72" width="72" height="72" aria-hidden="true">
+  <circle cx="36" cy="36" r="33" fill="none" stroke="var(--line)" stroke-width="3"/>
+  <circle cx="36" cy="36" r="33" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" stroke-dasharray="${(c?prog:1)*L} ${L}" transform="rotate(-90 36 36)"/>
+  <circle cx="36" cy="36" r="25" fill="none" stroke="var(--acc)" stroke-width="2"/>
+  <circle cx="36" cy="36" r="18" fill="var(--acc)"/>
+  <text x="36" y="40" text-anchor="middle" font-size="10.5" font-weight="700" letter-spacing=".06em" fill="#fff" font-family="Geist,system-ui,sans-serif">GOAL</text>
+ </svg><span class="gcap">${esc(cap)}</span></button>`;
+}
 function cyclePanel(){
  const c=S.cycle;
  if(!c)return `<button class="tbtn" id="cyc" style="border-color:var(--line);margin-top:22px"><span><b style="color:var(--ink)">Ciclo di 4 settimane</b><span class="mute sm">Misura da dove parti e scegli un obiettivo.</span></span><span class="go">→</span></button>`;
@@ -772,7 +794,7 @@ function diario(){
 /* ---------- impostazioni ---------- */
 function impostazioni(){
  app.innerHTML=`<h1>Impostazioni</h1>
- <p><button class="linkb" id="sg">Come funziona Limitless</button></p>
+ <p class="row sp"><button class="linkb" id="sg">Come funziona Limitless</button><span class="mute sm">Versione 20.12 · goal</span></p>
  <label for="nm">Nome</label><input type="text" id="nm" value="${esc(S.name)}">
  <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label for="tm">Mattino</label><input type="time" id="tm" value="${S.morning}"></div><div style="flex:1"><label for="tp">Pausa</label><input type="time" id="tp" value="${S.pause}"></div><div style="flex:1"><label for="te">Sera</label><input type="time" id="te" value="${S.evening}"></div></div>
  <h2 style="margin-top:30px">Promemoria sull’iPhone</h2>
