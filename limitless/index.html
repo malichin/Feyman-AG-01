@@ -129,6 +129,12 @@ details dd{margin:0}
 .cbars{display:grid;gap:14px}
 .cb{display:grid;gap:3px;font-size:15px}
 .cb i{display:block;height:6px;border-radius:3px}
+.lchips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;margin:6px -18px 0;padding-left:18px;padding-right:18px;scrollbar-width:none}
+.lchips::-webkit-scrollbar{display:none}
+.lchips button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font:inherit;font-size:14px;color:inherit;cursor:pointer;white-space:nowrap}
+.lchips button.sug{border-color:var(--acc)}
+.lchips button.done::after{content:" ✓";color:var(--acc)}
+.lchips button.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .linkb{background:none;border:0;padding:0;color:var(--mute);text-decoration:underline;cursor:pointer;font:inherit}
 .hdrb{background:none;border:0;padding:0;color:var(--mute);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .moon{width:120px;height:120px;border-radius:50%;box-shadow:inset -26px -6px 0 0 #ececee;margin:30px 0 24px;transform:rotate(-20deg)}
@@ -433,7 +439,8 @@ const KIND={
  controllo:['Una preoccupazione','Qualcosa che ti agita e che non controlli del tutto'],
  me:['Un dubbio su di me','Non mi sento all’altezza, mi critico, mi paragono'],
  rabbia:['Rabbia o frustrazione','Qualcosa ti ha fatto arrabbiare e ci torni sopra'],
- idea:['Un’idea da capire','Un problema di lavoro o un concetto che non è ancora chiaro']
+ idea:['Un’idea da capire','Un problema di lavoro o un concetto che non è ancora chiaro'],
+ altro:['Altro, o non so','Non sta in nessuna di queste, o non sai ancora di che si tratta']
 };
 // le lenti: pensatori e strumenti già presenti nelle lezioni di Limitless
 const LENS={
@@ -465,7 +472,8 @@ const ORDER={
  controllo:['epitteto','freccia','marco','camus','laozi'],
  me:['socrate','bias','nietzsche','diogene','sartre'],
  rabbia:['seneca','freccia','epitteto','marco','carita'],
- idea:['socrate','cartesio','principi','popper','contrario']
+ idea:['socrate','cartesio','principi','popper','contrario'],
+ altro:['epitteto','socrate','bias','contrario','marco']
 };
 const lensList=kind=>{const a=ORDER[kind]||ORDER.idea;return a.concat(Object.keys(LENS).filter(x=>!a.includes(x)))};
 const PARTI=['Il compito','Il primo passo','Via'];
@@ -548,40 +556,51 @@ function chiaro(t,P){
   ${clean(t.facts)?`<div class="panel sm" style="margin-top:16px"><p class="by">I fatti erano</p><p style="margin:0">${esc(t.facts)}</p></div>`:''}`;
   return footer(()=>go('turbo',1),()=>go('turbo',3),'Avanti');
  }
+ if(t.ans&&t.lens&&!t.answers){t.answers={[t.lens]:t.ans};save()}
+ const used=()=>Object.entries(t.answers||{}).filter(([k,v])=>LENS[k]&&clean(v));
  if(step===3){
-  const list=lensList(t.type);
+  const list=lensList(t.type),nSug=(ORDER[t.type]||ORDER.idea).length;
   if(!t.lens||!LENS[t.lens]){t.lens=list[0];save()}
   const [who,idea,q1,q2]=LENS[t.lens];
   const pos=list.indexOf(t.lens);
-  app.innerHTML=steps(CHIARO,3)+`<p class="by">La lente · ${pos+1} di ${list.length}</p><h2>${esc(who)}</h2><p class="stepk" style="color:var(--mute)">${esc(idea)}</p>
+  app.innerHTML=steps(CHIARO,3)+`<p class="by">Scegli la lente · le prime ${nSug} sono le più adatte a «${esc(KIND[t.type][0].toLowerCase())}»</p>
+  <div class="lchips" id="lch">${list.map((k,i)=>`<button data-l="${k}" class="${k===t.lens?'sel':''} ${i<nSug?'sug':''} ${clean(t.answers?.[k])?'done':''}">${esc(LENS[k][0])}</button>`).join('')}</div>
+  <h2 style="margin-top:18px">${esc(who)}</h2><p class="stepk" style="color:var(--mute)">${esc(idea)}</p>
   <p class="ask" style="font-size:20px;font-weight:400;line-height:1.35">${esc(q1)}</p><p style="font-size:17px">${esc(q2)}</p>
-  <label>La tua risposta</label>${T(P+'ans','Con calma, anche solo due righe')}
-  <div class="row" style="margin-top:12px"><button class="btn ghost" id="lnext">Un’altra lente</button></div>
-  <p class="mute sm" style="margin-top:8px">Le prime lenti sono quelle più adatte a «${esc(KIND[t.type][0].toLowerCase())}». Le altre sono tutti i pensatori di Limitless.</p>`;
-  document.getElementById('lnext').onclick=()=>{t.lens=list[(pos+1)%list.length];t.tried=(t.tried||[]).concat(t.lens);save();render()};
-  return footer(()=>go('turbo',2),()=>go('turbo',4),'Avanti');
+  <label>La tua risposta con questa lente</label>${T(P+'answers.'+t.lens,'Con calma, anche solo due righe')}
+  <div class="row sp" style="margin-top:12px;flex-wrap:nowrap"><button class="btn ghost" id="lprev" style="min-height:44px;padding:0 16px">← Prima</button><span class="mute sm">${pos+1} di ${list.length}</span><button class="btn ghost" id="lnext" style="min-height:44px;padding:0 16px">Dopo →</button></div>
+  ${used().length?`<p class="mute sm" style="margin-top:10px">Lenti con una risposta: ${used().map(([k])=>esc(LENS[k][0])).join(', ')}. Le terrai tutte.</p>`:''}`;
+  const pick=k=>{t.lens=k;save();render()};
+  document.getElementById('lch').onclick=e=>{const b=e.target.closest('[data-l]');if(b)pick(b.dataset.l)};
+  document.getElementById('lprev').onclick=()=>pick(list[(pos-1+list.length)%list.length]);
+  document.getElementById('lnext').onclick=()=>pick(list[(pos+1)%list.length]);
+  const sel=document.querySelector('#lch .sel');if(sel)document.getElementById('lch').scrollLeft=sel.offsetLeft-20;
+  return footer(()=>go('turbo',2),()=>go('turbo',t.done?5:4),'Avanti');
  }
  if(step===4&&!t.done){
-  app.innerHTML=steps(CHIARO,4)+`<h2>Adesso.</h2><p class="mute">Riguarda i fatti e la tua risposta. Cosa vedi, più chiaro di prima?</p>${T(P+'clear','Il punto vero è…')}
+  app.innerHTML=steps(CHIARO,4)+`<h2>Adesso.</h2><p class="mute">Riguarda i fatti e le tue risposte. Cosa vedi, più chiaro di prima?</p>${T(P+'clear','Il punto vero è…')}
   <label>Quanto credi adesso all’interpretazione di prima?</label>${scale5(P+'b2','Poco','Del tutto')}
   <label>Il prossimo passo concreto, anche piccolo</label>${T(P+'next','Es. telefonargli domani alle 10 e chiedere cosa lo frena',false)}`;
-  return footer(()=>go('turbo',3),()=>{t.done=new Date().toISOString();save();render()},'Concludi',true);
+  return footer(()=>go('turbo',3),()=>{t.done=new Date().toISOString();save();go('turbo',5)},'Concludi',true);
  }
- const [who]=LENS[t.lens]||['—'];
- const prompt=`Aiutami a fare chiarezza su un problema con il metodo socratico. Il problema: ${clean(t.prob)}. I fatti: ${clean(t.facts)||'non ancora separati'}. Le mie interpretazioni: ${clean(t.interp)||'—'}. Ho usato la lente di ${who} («${LENS[t.lens]?.[2]||''}») e ho risposto: ${clean(t.ans)||'—'}. Adesso vedo questo: ${clean(t.clear)||'—'}. Fammi domande, una alla volta. Aiutami a distinguere i fatti dalle interpretazioni e, quando serve, usa il pensatore più adatto (stoici, Socrate, Popper, Machiavelli, gli esistenzialisti, il Tao…). Alla fine aiutami a scegliere un passo concreto.`;
+ const U=used();
+ const lensTxt=U.length?U.map(([k,v])=>`con la lente di ${LENS[k][0]} («${LENS[k][2]}») ho risposto: ${clean(v)}`).join('; '):'non ho ancora usato una lente';
+ const prompt=`Aiutami a fare chiarezza su un problema con il metodo socratico. Il problema: ${clean(t.prob)}. I fatti: ${clean(t.facts)||'non ancora separati'}. Le mie interpretazioni: ${clean(t.interp)||'—'}. ${lensTxt.charAt(0).toUpperCase()+lensTxt.slice(1)}. Adesso vedo questo: ${clean(t.clear)||'—'}. Fammi domande, una alla volta. Aiutami a distinguere i fatti dalle interpretazioni e, quando serve, usa il pensatore più adatto (stoici, Socrate, Popper, Machiavelli, gli esistenzialisti, il Tao…). Alla fine aiutami a scegliere un passo concreto.`;
  const delta=t.b1&&t.b2?t.b1-t.b2:null;
  app.innerHTML=`<p class="stepk">Turbo · fatto</p><h1>Più chiaro.</h1>
  ${delta>0?`<p class="mute" style="font-size:18px">L’interpretazione di prima è scesa da ${t.b1} a ${t.b2} su 5.</p>`:''}
  <div class="panel stack"><div><p class="by">Il problema</p><p>${esc(t.prob)}</p></div>
  ${t.facts?`<div><p class="by">Fatti</p><p>${esc(t.facts)}</p></div>`:''}${t.interp?`<div><p class="by">Interpretazioni</p><p>${esc(t.interp)}</p></div>`:''}
- <div><p class="by">Lente: ${esc(who)}</p><p>${esc(t.ans||'—')}</p></div>${t.clear?`<div><p class="by">Adesso vedo</p><p>${esc(t.clear)}</p></div>`:''}
+ ${U.map(([k,v])=>`<div><p class="by">Lente: ${esc(LENS[k][0])}</p><p>${esc(v)}</p></div>`).join('')}${t.clear?`<div><p class="by">Adesso vedo</p><p>${esc(t.clear)}</p></div>`:''}
  ${t.next?`<div><p class="by">Prossimo passo</p><p>${esc(t.next)}</p></div>`:''}</div>
  ${t.next?`<div class="row" style="margin-top:14px"><button class="btn" id="tgo">Fai il passo con il timer</button></div>`:''}
+ <div class="row" style="margin-top:10px"><button class="btn ghost" id="tlens">Prova un’altra lente</button></div>
  <h3 style="margin-top:24px">Vuoi andare più a fondo?</h3><p class="mute">Copia questa richiesta e incollala in Claude: partirà un dialogo socratico sul tuo problema.</p>
  <div class="panel sm" style="margin-bottom:10px">${esc(prompt)}</div><button class="btn ghost" id="cp">Copia la richiesta</button>`;
  copyBtn('cp',prompt);
+ document.getElementById('tlens').onclick=()=>go('turbo',3);
  const g=document.getElementById('tgo');if(g)g.onclick=()=>{const d=day(dayKey());d.t.push({kind:'parti',at:new Date().toISOString(),task:clean(t.prob).slice(0,120),step:t.next,dur:10});tI=d.t.length-1;save();go('turbo',1)};
- return footer(()=>{tI=null;go('turbo')},()=>{tI=null;go('oggi')},'Torna a oggi',true);
+ return footer(()=>go('turbo',3),()=>{tI=null;go('oggi')},'Torna a oggi',true);
 }
 
 /* ---------- ciclo di 4 settimane ---------- */
