@@ -636,6 +636,14 @@ const AREAS={
  giudizio:['Giudizio su di sé','Mi critico duramente quando non rendo come vorrei.','Sento di essere lontano da quello che potrei essere.']
 };
 const AK=Object.keys(AREAS);
+const GROWTH={
+ azione:['Diventare una persona che passa all’azione senza aspettare di sentirsi pronta.','Mi accorgo che inizio prima, anche quando ho dubbi.'],
+ attenzione:['Diventare padrone della mia attenzione, invece di inseguire ogni distrazione.','Riesco a restare su una cosa più a lungo, e mi sento meno disperso.'],
+ energia:['Diventare una persona che si prende cura della propria energia e non vive in tensione.','Arrivo a sera meno svuotato, e reagisco con più calma.'],
+ controllo:['Diventare una persona che accetta il «buono abbastanza» e va avanti.','Chiudo le cose senza rimuginarci sopra per giorni.'],
+ confini:['Diventare una persona che sa dire di no con calma, senza sensi di colpa.','Dico quello che penso, e mi sento rispettato invece che usato.'],
+ giudizio:['Diventare per me stesso un alleato, non un giudice.','Quando sbaglio mi parlo come parlerei a un amico.']
+};
 const GOALHINT={
  azione:'Es. Ogni giorno lavoro 25 minuti sulla cosa più importante, prima di aprire la posta.',
  attenzione:'Es. Al mattino, per la prima ora di lavoro, il telefono resta in un’altra stanza.',
@@ -683,7 +691,7 @@ function ciclo(){
   <p class="mute" style="font-size:18px">I rituali ti accompagnano ogni giorno. Il ciclo dà loro una direzione.</p>
   <div class="panel stack" style="margin-top:18px">
    <div><h3>1 · Misura da dove parti</h3><p class="mute sm">Dodici affermazioni su sei aree: azione, attenzione, energia, perfezionismo, dire di no, giudizio su di sé. Tre minuti.</p></div>
-   <div><h3>2 · Scegli un obiettivo</h3><p class="mute sm">Uno solo, concreto, per 28 giorni. Lo vedrai ogni giorno nella schermata Oggi.</p></div>
+   <div><h3>2 · Scegli chi vuoi diventare</h3><p class="mute sm">Un obiettivo di crescita personale per 28 giorni, non un compito. Lo vedrai ogni giorno accanto a GOAL.</p></div>
    <div><h3>3 · Rivedi e rimisura</h3><p class="mute sm">Due minuti ogni domenica. Lo stesso test al giorno 14 e al giorno 28, per vedere cosa è cambiato davvero.</p></div>
   </div>
   ${past.length?`<h2 style="margin-top:28px">Cicli passati</h2>${past.map(p=>`<details><summary><span>${fmt(p.start)}</span><span class="mute sm">${esc(AREAS[p.area]?.[0]||'')}${p.result?` · ${({si:'raggiunto',parte:'in parte',no:'non raggiunto'})[p.result]}`:''}</span></summary><p style="margin-top:10px">${esc(p.goal||'')}</p>${bars(p)}</details>`).join('')}`:''}`;
@@ -712,20 +720,25 @@ function ciclo(){
  }
  // obiettivo
  if(step===100||!c.goal){
-  app.innerHTML=`<p class="stepk">Il tuo obiettivo</p><h1>Una cosa sola, per 28 giorni.</h1>
+  const ex=GROWTH[c.area]||GROWTH.azione;
+  app.innerHTML=`<p class="stepk">Il tuo obiettivo di crescita</p><h1>Chi vuoi diventare in 28 giorni?</h1>
+  <p class="mute">Non un compito da spuntare: il tipo di persona che vuoi allenare. «Diventiamo coraggiosi compiendo azioni coraggiose» (Aristotele).</p>
   <label>In quale area?</label><div class="opts" style="grid-template-columns:repeat(2,minmax(0,1fr))">${AK.map(a=>`<button data-cs="area=${a}" class="${c.area===a?'sel':''}">${AREAS[a][0]}</button>`).join('')}</div>
-  <label>Il tuo obiettivo, con un comportamento che si può vedere</label>${C('goalDraft',GOALHINT[c.area]||GOALHINT.azione)}
-  <label>Come ti accorgerai che sta funzionando?</label>${C('sign','Es. A fine settimana ho fatto almeno 5 sessioni su 7.',false)}
-  <p class="mute sm" style="margin-top:12px">Un buon obiettivo dipende da te (Epitteto), è piccolo abbastanza da farlo anche nei giorni storti e dice quando e dove.</p>`;
-  return footer(()=>go('oggi'),()=>{const g=(c.goalDraft||'').trim();if(!g)return toast('Scrivi l’obiettivo');c.goal=g;save();toast('Ciclo iniziato');go('oggi')},'Inizia il ciclo',true);
+  <label>Il tuo obiettivo di crescita</label>${C('goalDraft','Es. '+ex[0])}
+  <div class="row" style="margin-top:8px"><button class="linkb" id="gex">Parti da questo esempio</button></div>
+  <label>Come lo allenerai? Un piccolo gesto che lo mette in pratica (facoltativo)</label>${C('practice',GOALHINT[c.area]||GOALHINT.azione)}
+  <label>Come ti accorgerai che stai cambiando?</label>${C('sign','Es. '+ex[1])}
+  <p class="mute sm" style="margin-top:12px">Un buon obiettivo di crescita dipende da te (Epitteto) e parla di come vuoi essere, non di quanto vuoi fare.</p>`;
+  document.getElementById('gex').onclick=()=>{c.goalDraft=ex[0];if(!c.sign)c.sign=ex[1];save();render()};
+  return footer(()=>go('oggi'),()=>{const g=(c.goalDraft||'').trim();if(!g)return toast('Scrivi l’obiettivo');const first=!c.goal;c.goal=g;save();toast(first?'Ciclo iniziato':'Obiettivo aggiornato');go('oggi')},c.goal?'Salva':'Inizia il ciclo',true);
  }
  // revisione della domenica
  if(cMode==='review'){
   const w='w'+weekNo();c.reviews=c.reviews||{};const r=c.reviews[w]||(c.reviews[w]={});
   app.innerHTML=`<p class="stepk">Revisione · settimana ${weekNo()} di 4</p><h1>Due minuti sulla settimana.</h1>
   <div class="panel sm"><p class="by">Il tuo obiettivo</p><p style="margin:0">${esc(c.goal)}</p></div>
-  <label>Quanto lo hai rispettato, questa settimana?</label>${cScale(`reviews.${w}.score`,'Per niente','Sempre')}
-  <label>Cosa ha funzionato?</label>${C(`reviews.${w}.ok`,'')}
+  <label>Quanto sei stato, questa settimana, la persona che vuoi diventare?</label>${cScale(`reviews.${w}.score`,'Per niente','Del tutto')}
+  <label>Un momento in cui ci sei riuscito</label>${C(`reviews.${w}.ok`,'')}
   <label>Cosa cambi la prossima settimana?</label>${C(`reviews.${w}.next`,'Una sola cosa, piccola')}`;
   return footer(()=>{cMode=null;delete c.reviews[w];save();go('oggi')},()=>{if(!r.score)return toast('Scegli un valore');r.done=dayKey();save();cMode=null;toast('Revisione salvata');go('oggi')},'Salva',true);
  }
@@ -733,19 +746,20 @@ function ciclo(){
  if(step===200){
   app.innerHTML=`<p class="stepk">Fine del ciclo</p><h1>Ventotto giorni.</h1>
   <div class="panel sm"><p class="by">Il tuo obiettivo</p><p style="margin:0">${esc(c.goal)}</p></div>
-  <label>L’hai raggiunto?</label><div class="opts">${[['si','Sì'],['parte','In parte'],['no','No']].map(([k,l])=>`<button data-cs="result=${k}" class="${c.result===k?'sel':''}">${l}</button>`).join('')}</div>
+  <label>Sei cresciuto in questa direzione?</label><div class="opts">${[['si','Sì'],['parte','In parte'],['no','No']].map(([k,l])=>`<button data-cs="result=${k}" class="${c.result===k?'sel':''}">${l}</button>`).join('')}</div>
   <label>Cosa porti con te nel prossimo ciclo?</label>${C('lesson','Quello che hai imparato su di te')}`;
   return footer(()=>go('ciclo'),()=>{if(!c.result)return toast('Scegli una risposta');S.cycles=(S.cycles||[]).concat([Object.assign({},c,{closed:dayKey()})]);S.cycle=null;save();toast('Ciclo archiviato');go('ciclo')},'Archivia e chiudi',true);
  }
  // panoramica del ciclo in corso
  const n=cDay(),due=cycleDue(),rev=Object.entries(c.reviews||{}).filter(([,r])=>r.done);
- app.innerHTML=`<p class="stepk">Ciclo · giorno ${Math.min(n,28)} di 28</p><h1>${esc(c.goal)}</h1>
+ app.innerHTML=`<p class="stepk">Ciclo · giorno ${Math.min(n,28)} di 28 · chi vuoi diventare</p><h1 style="font-size:clamp(28px,7.5vw,40px)">${esc(c.goal)}</h1>
+ ${c.practice?`<p><span class="mute">Come lo alleni:</span> ${esc(c.practice)}</p>`:''}
  ${c.sign?`<p class="mute">Segnale: ${esc(c.sign)}</p>`:''}
  <div class="tbar" style="margin:16px 0 6px"><i style="width:${Math.min(100,n/28*100)}%"></i></div>
  <div class="row sp mute sm"><span>${fmt(c.start)}</span><span>Metà · giorno 14</span><span>Fine · giorno 28</span></div>
  ${due?`<div class="row" style="margin-top:18px"><button class="btn acc" id="cdue">${due.label}</button></div>`:''}
  <h2 style="margin-top:28px">Le sei aree</h2>${bars(c)}
- ${rev.length?`<h2 style="margin-top:28px">Revisioni</h2>${rev.map(([w,r])=>`<details><summary><span>Settimana ${w.slice(1)}</span><span class="mute sm">${r.score}/5</span></summary><dl>${r.ok?`<dt>Ha funzionato</dt><dd>${esc(r.ok)}</dd>`:''}${r.next?`<dt>Cambio</dt><dd>${esc(r.next)}</dd>`:''}</dl></details>`).join('')}`:''}
+ ${rev.length?`<h2 style="margin-top:28px">Revisioni</h2>${rev.map(([w,r])=>`<details><summary><span>Settimana ${w.slice(1)}</span><span class="mute sm">${r.score}/5</span></summary><dl>${r.ok?`<dt>Ci sono riuscito</dt><dd>${esc(r.ok)}</dd>`:''}${r.next?`<dt>Cambio</dt><dd>${esc(r.next)}</dd>`:''}</dl></details>`).join('')}`:''}
  <div class="row" style="margin-top:22px"><button class="btn ghost" id="crev">Revisione ora</button><button class="btn ghost" id="cedit">Cambia obiettivo</button></div>
  <p class="mute sm" style="margin-top:22px"><button class="linkb" id="cstop">Interrompi il ciclo</button></p>`;
  const dd=document.getElementById('cdue');if(dd)dd.onclick=()=>startDue(due);
@@ -766,7 +780,7 @@ function guida(){
  </div>
  <h2 style="margin-top:26px">Quando serve</h2>
  <p><b>Turbo</b> · Se non riesci a partire: primo passo di due minuti e un timer. Se non ti è chiaro qualcosa: fatti, interpretazioni e la lente del pensatore giusto.</p>
- <p><b>Ciclo di 4 settimane</b> · Un test sulle sei aree all’inizio, a metà e alla fine, un obiettivo da seguire e due minuti di revisione ogni domenica.</p>
+ <p><b>Ciclo di 4 settimane</b> · Un test sulle sei aree all’inizio, a metà e alla fine, un obiettivo di crescita personale e due minuti di revisione ogni domenica.</p>
  <h2 style="margin-top:26px">Da sapere</h2>
  <p class="mute">I dati restano solo su questo telefono: nessun account, nessuno li vede. Fai ogni tanto «Copia i dati» in Impostazioni.</p>
  <p class="mute">Sull’iPhone: apri il link in Safari, Condividi → Aggiungi alla schermata Home. Se hai già iniziato in Safari, usa «Riprendi i tuoi dati».</p>
@@ -794,7 +808,7 @@ function diario(){
 /* ---------- impostazioni ---------- */
 function impostazioni(){
  app.innerHTML=`<h1>Impostazioni</h1>
- <p class="row sp"><button class="linkb" id="sg">Come funziona Limitless</button><span class="mute sm">Versione 20.12 · goal</span></p>
+ <p class="row sp"><button class="linkb" id="sg">Come funziona Limitless</button><span class="mute sm">Versione 20.12 · crescita</span></p>
  <label for="nm">Nome</label><input type="text" id="nm" value="${esc(S.name)}">
  <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label for="tm">Mattino</label><input type="time" id="tm" value="${S.morning}"></div><div style="flex:1"><label for="tp">Pausa</label><input type="time" id="tp" value="${S.pause}"></div><div style="flex:1"><label for="te">Sera</label><input type="time" id="te" value="${S.evening}"></div></div>
  <h2 style="margin-top:30px">Promemoria sull’iPhone</h2>
