@@ -115,6 +115,8 @@ details dd{margin:0}
 /* turbo */
 .tbtn{width:100%;margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border-radius:18px;border:1px solid var(--acc);background:transparent;color:inherit;text-align:left;cursor:pointer;font:inherit}
 .tbtn b{display:block;font-size:21px;font-weight:500;color:var(--acc)}
+.tpills{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.tpills i{font-style:normal;font-size:12px;font-weight:500;color:var(--acc);border:1px solid var(--acc);border-radius:999px;padding:2px 10px}
 .tbtn .go{font-size:22px;color:var(--acc)}
 .tchoice{display:flex;flex-direction:column;gap:4px;text-align:left;width:100%;cursor:pointer;font:inherit;color:inherit}
 .tchoice .t{font-size:22px;font-weight:500}
@@ -313,7 +315,7 @@ function oggi(){
   <button id="be" class="${next==='sera'?'on':''}"><span class="mute sm">${S.evening} · 8 min</span><span class="t">Sera</span><span class="mute sm">${eDone?'Fatto':'Esame e domani'}</span><span class="go">${eDone?'Rivedi':'Inizia'} →</span></button>
  </div>
  ${cyclePanel()}
- <button class="tbtn" id="bt"><span><b>Turbo</b><span class="mute sm">Bloccato o confuso? Riparti in pochi minuti.</span></span><span class="go">→</span></button>
+ <button class="tbtn" id="bt"><span><b>Turbo</b><span class="mute sm">Non riesci a partire, non ti è chiaro qualcosa o devi dirlo bene a qualcuno.</span><span class="tpills"><i>Partire</i><i>Capire</i><i>Dirlo bene</i></span></span><span class="go">→</span></button>
  <section style="margin-top:28px">
   <p class="stepk">Pensiero del giorno</p>
   <p class="quote">«${esc(q[0])}»</p><p class="by">${esc(q[1])} · ${esc(q[2])}</p>
@@ -991,7 +993,7 @@ function diario(){
 /* ---------- impostazioni ---------- */
 function impostazioni(){
  app.innerHTML=`<h1>Impostazioni</h1>
- <p class="row sp"><button class="linkb" id="sg">Come funziona Limitless</button><span class="mute sm">Versione 20.12 · percorso</span></p>
+ <p class="row sp"><button class="linkb" id="sg">Come funziona Limitless</button><span class="mute sm">Versione 20.12 · dirlo bene 2</span></p>
  <label for="nm">Nome</label><input type="text" id="nm" value="${esc(S.name)}">
  <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label for="tm">Mattino</label><input type="time" id="tm" value="${S.morning}"></div><div style="flex:1"><label for="tp">Pausa</label><input type="time" id="tp" value="${S.pause}"></div><div style="flex:1"><label for="te">Sera</label><input type="time" id="te" value="${S.evening}"></div></div>
  <h2 style="margin-top:30px">Promemoria sull’iPhone</h2>
