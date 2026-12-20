@@ -177,6 +177,13 @@ p{margin:0 0 12px;max-width:68ch}
 .pc .a{display:none}.pc.open .a{display:block}.pc.open .q{display:none}.pc .q{font:800 26px "Baloo 2",sans-serif;color:var(--c)}.pc.open{background:color-mix(in srgb,var(--ok) 12%,var(--bg));border-color:var(--ok)}
 .gq .qq{font:700 20px "Baloo 2",sans-serif;margin:6px 0}.opt2.okb{background:var(--ok);color:#fff}.opt2.nob{background:var(--red);color:#fff}
 @keyframes pop{50%{opacity:.6}}
+.pex{background:var(--card);border-radius:18px;padding:14px 16px;margin:16px 0;max-width:900px}.pex h3{margin:6px 0 8px}
+.pf{display:grid;gap:10px;margin:10px 0}.pf label{font-size:17px;line-height:1.6}.pf select,.pf input,.pta{font:inherit;font-size:16px;padding:6px 8px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
+.pta{width:100%;margin:6px 0}.okb{border-color:var(--ok)!important;background:color-mix(in srgb,var(--ok) 15%,var(--bg))!important}.nob{border-color:var(--red)!important;background:color-mix(in srgb,var(--red) 12%,var(--bg))!important}
+.sol{color:var(--ok)}.osol{background:var(--bg);border-radius:12px;padding:10px 14px;margin:8px 0}
+.pin circle{fill:#d93a2f;stroke:#fff;stroke-width:3}.pin text{font:800 20px "Baloo 2",sans-serif;fill:#d93a2f;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.truth circle{fill:#14213d;stroke:#fff;stroke-width:2}.truth.g circle{fill:#1f9d55}.truth text{font:800 18px "Baloo 2",sans-serif;fill:#14213d;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.pv{border:0}.pbody .dot text{font-size:26px}
 
 .tb{border-collapse:collapse;margin:12px 0;font-size:16px;max-width:68ch;width:100%;background:var(--card);border-radius:12px;overflow:hidden}.tb th,.tb td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}.tb th{background:color-mix(in srgb,var(--c) 14%,var(--card))}
 .ohw{position:relative;max-width:900px;margin:10px 0;border-radius:14px;overflow:hidden;border:2px solid var(--line);background:#fff}
@@ -591,7 +598,7 @@ const vTotal = c => c.vocab.reduce((n, s) => n + s[1].length, 0);
 const allWords = (filter) => CH.filter(c => !filter || filter === 'all' || c.id === filter).flatMap(c => c.vocab.flatMap(s => s[1].map(([w, m]) => ({ w, m, c: c.id }))));
 
 /* tabs */
-const TABS = [['home', 'Inizio'], ...CH.map(c => [c.id, `Cap. ${c.n}`]), ['cartina', 'Cartina'], ['giochi', 'Giochi'], ['verifica', 'Verifica']];
+const TABS = [['home', 'Inizio'], ...CH.map(c => [c.id, `Cap. ${c.n}`]), ['cartina', 'Cartina'], ['giochi', 'Giochi'], ['prova', 'Prova'], ['verifica', 'Verifica']];
 $('#tabs').innerHTML = TABS.map(([id, t]) => `<a class="tab" href="#${id}" data-id="${id}">${t}</a>`).join('');
 let sub = 'riassunto';
 
@@ -601,7 +608,7 @@ function route() {
   document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-current', t.dataset.id === id ? 'page' : 'false'));
   const ch = CH.find(c => c.id === id);
   document.documentElement.style.setProperty('--c', ch ? ch.c : '#e07b00');
-  if (id === 'home') home(); else if (id === 'cartina') cartina(); else if (id === 'giochi') games(); else if (id === 'verifica') verifica(); else chapter(ch);
+  if (id === 'home') home(); else if (id === 'cartina') cartina(); else if (id === 'prova') prova(); else if (id === 'giochi') games(); else if (id === 'verifica') verifica(); else chapter(ch);
   window.scrollTo(0, 0);
 }
 addEventListener('hashchange', () => { sub = 'riassunto'; route(); });
@@ -618,6 +625,7 @@ function home() {
   }).join('')}
   <a class="ccard" href="#cartina" style="--c:#d93a2f"><span class="n">Da toccare</span><h3>La cartina</h3><p>I 26 cantoni con capitali e sigle, e le 33 località con le regioni naturali.</p></a>
   <a class="ccard" href="#giochi" style="--c:#f5b301"><span class="n">Alla fine</span><h3>Giochi e quiz</h3><p>Dov’è il cantone, capitali, sigle, città, bussola, abbina, memory e il quiz finale.</p></a>
+  <a class="ccard" href="#prova" style="--c:#2a5fd0"><span class="n">Come alla verifica</span><h3>Prova di verifica</h3><p>La verifica dell’anno scorso e 4 varianti, con le cartine da completare e il punteggio.</p></a>
   <a class="ccard" href="#verifica" style="--c:#1f9d55"><span class="n">Prima della verifica</span><h3>Verifica con le flash card</h3><p>${VER.length} domande di verifica e le flash card di tutte le ${allWords('all').length} parole.</p></a></div>
   <h2>Come si studia</h2>
   <ol class="sec" style="border:0"><li>Leggi il <b>riassunto</b> di un capitolo, una parte alla volta, e prova la <b>cartina</b>.</li><li>Nel <b>vocabolario</b> tocca solo le parole che non conosci.</li><li>In <b>Spiegalo tu</b> rispondi a voce, con parole tue.</li><li>Fai il <b>quiz</b> del capitolo, poi i <b>giochi</b>: soprattutto «Dov’è il cantone?» e «Le capitali».</li><li>Alla fine prova la <b>verifica</b> con le flash card.</li></ol>
@@ -967,10 +975,11 @@ function dove(st) {
     svg.onclick = e => { const p = e.target.closest('.cn'); if (!p || svg.dataset.lock === '1') return; const id = +p.dataset.id;
       if (id === c.id) { p.classList.add('good'); svg.dataset.lock = '1'; setTimeout(() => svg.dataset.lock = '0', 1300); q.innerHTML = `<div class="qq">✅ Giusto: <b>${c.n}</b>, capitale ${c.cap}.</div>`; done(tries === 0); }
       else { tries++; p.classList.add('bad'); setTimeout(() => p.classList.remove('bad'), 600); SFX('no');
-        if (tries >= 2) { svg.dataset.lock = '1'; setTimeout(() => svg.dataset.lock = '0', 1300); svg.querySelector(`.cn[data-id="${c.id}"]`).classList.add('good'); q.innerHTML = `<div class="qq">Eccolo: <b>${c.n}</b> è quello verde.</div>`; done(false); }
+        if (tries >= 2) { svg.dataset.lock = '1'; setTimeout(() => svg.dataset.lock = '0', 1300); svg.querySelector(`.cn[data-id="${c.id}"]`).classList.add('good'); q.innerHTML = `<div class="qq">Eccolo: <b>${c.n}</b> è quello verde.</div>`; i_dummy(); done(false); }
         else q.innerHTML = `<div class="qq">No, quello è ${CTi(id).n}. Riprova: dov’è <b>${c.n}</b>?</div>`; } };
   });
 }
+const i_dummy = () => {};
 function capitali(st) {
   mapRounds(st, 'Le capitali', 'Guarda il cantone colorato e scegli la sua capitale.', ({ c, svg, q, done }) => { svg.onclick = null; svg.querySelector(`.cn[data-id="${c.id}"]`).classList.add('on'); choices(q, c, `Qual è la capitale di <b>${c.n}</b>?`, 'cap', done); });
 }
@@ -979,6 +988,177 @@ function sigle(st) {
 }
 function citta(st) { st.innerHTML = '<h2>Le città</h2><div id="wc"></div>'; WID.localita.run(st.querySelector('#wc')); st.querySelector('#lgame').click(); }
 function bussolaG(st) { st.innerHTML = '<h2>La bussola</h2><div id="wb"></div>'; WID.bussola.run(st.querySelector('#wb')); st.querySelector('#cgame').click(); }
+
+/* prova di verifica: la verifica dell'anno scorso e 4 varianti */
+const LN = n => LOC.find(l => l.n === n);
+const CN = n => CT.find(c => c.n === n);
+const norm = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+const PRIM = ['Uri', 'Svitto', 'Obvaldo', 'Nidvaldo'];
+const PRIM_OPEN = ['Perché si chiama «Svizzera primitiva»?', 'È la prima Svizzera, quella delle origini: nel 1291 i 3 cantoni Uri, Svitto e Untervaldo (oggi Obvaldo e Nidvaldo) si allearono, e da lì è nata la Confederazione.', ['le origini, la prima alleanza', '1291', 'Uri, Svitto, Untervaldo']];
+const PROVE = [
+{ t: 'La verifica dell’anno scorso', d: 'Le domande della verifica di geografia dell’anno scorso (Verifica 2), con le risposte giuste. Ci sono anche le lingue, che quest’anno non sono nella lista degli argomenti.', ex: [
+  { k: 'place', q: 'Inserisci nella carta le seguenti località: tocca il nome, poi il punto giusto sulla cartina.', items: ['Ginevra', 'Lugano', 'Losanna', 'Zurigo', 'Friborgo', 'Basilea'] },
+  { k: 'name', q: 'Quali città corrispondono ai numeri seguenti?', items: ['Sion', 'Bienne', 'Lucerna', 'Zugo', 'Neuchâtel', 'San Gallo'] },
+  { k: 'region', q: 'Quale fascia è occupata dall’Altipiano? E le altre?' },
+  { k: 'open', q: 'Quali sono gli elementi che favoriscono l’insediamento di una città? Come mai?', a: 'Le regioni pianeggianti (l’Altipiano) e la vicinanza di laghi e fiumi. La pianura è più facile da sfruttare per agricoltura e industria, ha un clima più mite e spazio per le vie di comunicazione. Laghi e fiumi servivano per pesca, trasporto delle merci ed energia; oggi attirano i turisti.', key: ['pianura (Altipiano)', 'laghi e fiumi', 'perché: agricoltura e industria, clima mite', 'perché: pesca, trasporti, turismo'], p: 5 },
+  { k: 'fill', items: [['Quale importante città svizzera si trova sulla Limmat?', ['zurigo', 'zurich']], ['Indica una capitale bagnata dal Reno.', ['basilea', 'basel', 'sciaffusa', 'schaffhausen', 'coira', 'chur']], ['Indica un’altra capitale bagnata dal Reno.', ['basilea', 'basel', 'sciaffusa', 'schaffhausen', 'coira', 'chur']]], note: 'Capitali sul Reno: Basilea, Sciaffusa (e Coira, vicino al Reno).' },
+  { k: 'mc', items: [['Lingua più parlata in Svizzera (circa 62%)', ['Tedesco', 'Francese', 'Italiano'], 0], ['Il francese è parlato da circa…', ['22,8%', '8%', '62,3%'], 0], ['L’italiano è parlato da circa…', ['0,5%', '8%', '22,8%'], 1], ['Il romancio è parlato da circa…', ['0,5%', '5%', '8%'], 0], ['L’unico cantone con solo l’italiano come lingua ufficiale è…', ['Grigioni', 'Ticino', 'Vallese'], 1], ['In quale cantone si parlano tre lingue?', ['Grigioni', 'Berna', 'Friborgo'], 0], ['L’unica città ufficialmente bilingue è…', ['Bienne/Biel', 'Lugano', 'Ginevra'], 0]] },
+  { k: 'semi' },
+  { k: 'cant', q: 'Posiziona i cantoni sulla cartina e indica la capitale.', items: ['Vaud', 'Giura', 'Zurigo', 'Ginevra', 'Glarona', 'Zugo', 'Appenzello Esterno', 'Basilea Città'] },
+  { k: 'tap', q: 'Tocca i cantoni in cui si parla più di una lingua ufficiale.', ids: ['Berna', 'Friborgo', 'Vallese', 'Grigioni'] },
+  { k: 'tap', q: 'Colora la Svizzera primitiva: tocca i suoi cantoni (di oggi).', ids: PRIM, fill: [['In che anno?', ['1291']]], open: PRIM_OPEN }
+] },
+{ t: 'Variante 1', d: 'Città, regioni, fattori, punti cardinali, cantoni e Svizzera primitiva.', ex: [
+  { k: 'place', q: 'Inserisci nella carta le seguenti località.', items: ['Berna', 'Lucerna', 'Bellinzona', 'Sion', 'San Gallo', 'Neuchâtel'] },
+  { k: 'name', q: 'Quali città corrispondono ai numeri seguenti?', items: ['Coira', 'Thun', 'Olten', 'Yverdon-les-Bains', 'Locarno', 'Aarau'] },
+  { k: 'region', q: 'Indica per ogni fascia la regione naturale.' },
+  { k: 'open', q: 'Perché la maggior parte delle città svizzere si trova sull’Altipiano, vicino all’acqua?', a: 'Perché la pianura è più facile da sfruttare per agricoltura e industria, ha un clima più mite e spazio per case e vie di comunicazione. Laghi e fiumi erano fondamentali per pesca, trasporti ed energia, e oggi per il turismo.', key: ['pianura facile da sfruttare', 'clima mite', 'acqua: pesca e trasporti', 'oggi turismo'], p: 4 },
+  { k: 'syn', items: ['Levante', 'Meridione', 'Ponente', 'Settentrione', 'Mezzogiorno', 'Occidente'] },
+  { k: 'cant', q: 'Posiziona i cantoni e indica la capitale.', items: ['Ticino', 'Grigioni', 'Vallese', 'Berna', 'Argovia', 'Appenzello Interno'] },
+  { k: 'tap', q: 'Colora la Svizzera primitiva: tocca i suoi cantoni (di oggi).', ids: PRIM, fill: [['In che anno?', ['1291']]], open: PRIM_OPEN },
+  { k: 'mc', items: [['La Svizzera moderna nasce nel…', ['1291', '1848', '1979'], 1], ['CH vuol dire…', ['Confoederatio Helvetica', 'Cantoni Helvetici', 'Confederazione Hispanica'], 0], ['Il Consiglio federale ha…', ['5 membri', '7 membri', '46 membri'], 1], ['Il potere esecutivo…', ['Fa le leggi', 'Governa', 'Giudica'], 1]] },
+  { k: 'open', q: 'Che cosa significa che la Svizzera è uno Stato federale?', a: 'Che il potere è diviso tra un’autorità centrale (la Confederazione, a Berna), i Cantoni (es. Bellinzona) e i Comuni (es. Mendrisio).', key: ['Confederazione (Berna)', 'Cantoni', 'Comuni'], p: 3 }
+] },
+{ t: 'Variante 2', d: 'Altre città e cantoni, la cronologia e i tre poteri.', ex: [
+  { k: 'place', q: 'Inserisci nella carta le seguenti località.', items: ['Coira', 'Locarno', 'Delémont', 'Lucerna', 'Ginevra', 'Sciaffusa'] },
+  { k: 'name', q: 'Quali città corrispondono ai numeri seguenti?', items: ['Losanna', 'Zurigo', 'Interlaken', 'Altdorf', 'La Chaux-de-Fonds', 'Kreuzlingen'] },
+  { k: 'mc', items: [['La Chaux-de-Fonds si trova…', ['Nel Giura, lontano dall’acqua', 'Sulle Alpi', 'Sull’Altipiano, su un lago'], 0], ['Interlaken si trova…', ['Nel Giura', 'Sulle Alpi, tra due laghi', 'Sull’Altipiano, lontano dall’acqua'], 1], ['Che cosa sono i fattori di insediamento?', ['Le qualità naturali che favoriscono l’insediamento', 'Le leggi dei cantoni', 'Le imposte comunali'], 0]] },
+  { k: 'syn', items: ['Oriente', 'Mezzanotte', 'Occidente', 'Mezzogiorno', 'Levante', 'Settentrione'] },
+  { k: 'cant', q: 'Posiziona i cantoni e indica la capitale.', items: ['Uri', 'Turgovia', 'Neuchâtel', 'Friborgo', 'Basilea Campagna', 'Obvaldo'] },
+  { k: 'tap', q: 'Tocca i 6 cantoni entrati nella Confederazione nel 1803.', ids: ['San Gallo', 'Argovia', 'Turgovia', 'Ticino', 'Vaud', 'Grigioni'] },
+  { k: 'fill', items: [['In che anno è entrato il Giura?', ['1979']], ['In che anno sono entrati Vallese, Neuchâtel e Ginevra?', ['1815']], ['Quanti sono oggi i cantoni?', ['26', 'ventisei']]] },
+  { k: 'open', q: 'Quali sono i tre poteri? Chi li ha nella Confederazione?', a: 'Legislativo (fa le leggi): Assemblea federale = Consiglio nazionale (200) + Consiglio degli Stati (46). Esecutivo (governa): Consiglio federale (7). Giudiziario (giudica): Tribunale federale di Losanna.', key: ['legislativo: Assemblea federale', 'esecutivo: Consiglio federale (7)', 'giudiziario: Tribunale federale, Losanna'], p: 6 }
+] },
+{ t: 'Variante 3', d: 'Città, cantoni grandi e piccoli, semicantoni e la nascita della Svizzera.', ex: [
+  { k: 'place', q: 'Inserisci nella carta le seguenti località.', items: ['Zugo', 'Bienne', 'Losanna', 'Lugano', 'Coira', 'Winterthur'] },
+  { k: 'name', q: 'Quali città corrispondono ai numeri seguenti?', items: ['Berna', 'Basilea', 'Sierre', 'Morges', 'Bellinzona', 'Baden'] },
+  { k: 'region', q: 'Indica per ogni fascia la regione naturale.' },
+  { k: 'cant', q: 'Posiziona i cantoni e indica la capitale.', items: ['Svitto', 'Nidvaldo', 'Soletta', 'Lucerna', 'Sciaffusa', 'San Gallo'] },
+  { k: 'semi' },
+  { k: 'mc', items: [['Il cantone più grande è…', ['Berna', 'Grigioni', 'Vallese'], 1], ['Il cantone più piccolo è…', ['Zugo', 'Basilea Città', 'Ginevra'], 1], ['Una grande superficie vuol dire sempre tanti abitanti?', ['Sì', 'No'], 1]] },
+  { k: 'open', q: 'Che cosa è cambiato con la Costituzione del 1848?', a: 'Prima la Svizzera era una libera alleanza di cantoni autonomi, che potevano staccarsi. Con la Costituzione del 1848 diventa uno Stato federale con un’autorità centrale: gli affari esteri sono suoi e i cantoni non possono più staccarsi.', key: ['prima: libera alleanza', 'Stato federale', 'autorità centrale', 'i cantoni non possono staccarsi'], p: 4 },
+  { k: 'open', q: 'Da dove vengono la sigla CH e il nome Svizzera?', a: 'CH = Confoederatio Helvetica: Helvetica viene dagli Elvezi, un popolo celtico. Il nome Svizzera viene da Svitto, uno dei 3 cantoni fondatori.', key: ['Confoederatio Helvetica', 'Elvezi', 'Svitto'], p: 3 }
+] },
+{ t: 'Variante 4', d: 'Ripasso generale di tutti e quattro gli argomenti.', ex: [
+  { k: 'place', q: 'Inserisci nella carta le seguenti località.', items: ['Basilea', 'Thun', 'Sion', 'Friborgo', 'Bellinzona', 'Zurigo'] },
+  { k: 'name', q: 'Quali città corrispondono ai numeri seguenti?', items: ['Ginevra', 'Lugano', 'San Gallo', 'Neuchâtel', 'Coira', 'Delémont'] },
+  { k: 'syn', items: ['Ponente', 'Settentrione', 'Oriente', 'Meridione', 'Mezzanotte', 'Levante'] },
+  { k: 'open', q: 'Che cosa sono i fattori di insediamento? Quali hai studiato?', a: 'Sono le qualità naturali del territorio che hanno favorito l’insediamento delle persone. Abbiamo visto le regioni pianeggianti (Altipiano) e la vicinanza di laghi e fiumi.', key: ['qualità naturali del territorio', 'pianura', 'laghi e fiumi'], p: 3 },
+  { k: 'cant', q: 'Posiziona i cantoni e indica la capitale.', items: ['Ticino', 'Vaud', 'Giura', 'Glarona', 'Appenzello Esterno', 'Basilea Città'] },
+  { k: 'tap', q: 'Colora la Svizzera primitiva: tocca i suoi cantoni (di oggi).', ids: PRIM, fill: [['In che anno?', ['1291']]], open: PRIM_OPEN },
+  { k: 'mc', items: [['Le relazioni con l’estero sono compito…', ['Della Confederazione', 'Dei Cantoni', 'Dei Comuni'], 0], ['Le scuole e la polizia sono compito…', ['Della Confederazione', 'Dei Cantoni', 'Del Tribunale federale'], 1], ['I pompieri sono compito…', ['Dei Comuni', 'Della Confederazione', 'Del Consiglio degli Stati'], 0], ['Il Gran Consiglio ticinese ha…', ['90 membri', '5 membri', '200 membri'], 0]] },
+  { k: 'open', q: 'Che cosa permette alla Svizzera di esistere come Stato unitario, con quattro culture linguistiche?', a: 'Il federalismo: il potere è ripartito tra Confederazione, Cantoni e Comuni, che hanno molta libertà nei loro compiti.', key: ['federalismo', 'potere ripartito', 'Confederazione, Cantoni, Comuni'], p: 3 }
+] }
+];
+const SEMI = [['Appenzello', ['Appenzello Esterno', 'Appenzello Interno']], ['Basilea', ['Basilea Città', 'Basilea Campagna']], ['Untervaldo', ['Obvaldo', 'Nidvaldo']]];
+const SYN = { Settentrione: 'Nord', Mezzanotte: 'Nord', Meridione: 'Sud', Mezzogiorno: 'Sud', Oriente: 'Est', Levante: 'Est', Occidente: 'Ovest', Ponente: 'Ovest' };
+const svgPt = (svg, e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
+const selOpts = (list, ph = 'scegli…') => `<option value="">${ph}</option>` + list.map(x => `<option>${x}</option>`).join('');
+
+function prova() {
+  S.prova = S.prova || {};
+  app.innerHTML = `<h1>Prova di verifica</h1><p class="lead">Verifiche come quelle della maestra, con cartine da completare e domande aperte. Fai un esercizio alla volta e premi <b>Controlla</b>: alla fine vedi i punti.</p>
+  <p class="dub"><b>⚠ Nota</b> Le varianti 1–4 le abbiamo preparate noi sul modello della verifica dell’anno scorso, con gli argomenti di quest’anno. Le domande aperte le correggi tu: leggi la risposta giusta e segna quanti punti meriti, onestamente.</p>
+  <div class="home">${PROVE.map((v, k) => `<button type="button" class="ccard pv" data-k="${k}" style="--c:${k ? '#2a5fd0' : '#d93a2f'};text-align:left;cursor:pointer;font:inherit"><span class="n">${k ? 'Variante ' + k : 'Anno scorso'}</span><h3>${v.t}</h3><p>${v.d}</p>${S.prova[k] ? `<small>Ultimo risultato: ${S.prova[k]}</small>` : ''}</button>`).join('')}</div><div id="pbox"></div>`;
+  app.querySelector('.home').addEventListener('click', e => { const b = e.target.closest('.pv'); if (b) runProva(+b.dataset.k); });
+}
+function runProva(k) {
+  const V = PROVE[k], box = $('#pbox'); let i = 0, tot = 0, max = 0;
+  const next = () => {
+    if (i >= V.ex.length) {
+      const voto = Math.round((tot / max * 5 + 1) * 10) / 10;
+      S.prova[k] = `${tot} su ${max} punti`; save();
+      box.innerHTML = `<div class="qcard"><div class="qq">${V.t}: ${tot} punti su ${max}</div><p>Voto indicativo: <b>${String(voto).replace('.', ',')}</b> (scala da 1 a 6). ${voto >= 5.5 ? 'Bravissimo!' : voto >= 4 ? 'Sufficiente: ripassa gli esercizi dove hai perso punti.' : 'Ripassa i capitoli e la cartina, poi riprova.'}</p><p class="row"><button type="button" class="btn pri" id="pr">Rifai questa prova</button><button type="button" class="btn" id="pl">Scegli un’altra prova</button></p></div>`;
+      box.querySelector('#pr').addEventListener('click', () => runProva(k)); box.querySelector('#pl').addEventListener('click', () => { prova(); window.scrollTo(0, 0); });
+      if (voto >= 5.5) SFX('ding'); box.scrollIntoView({ behavior: 'smooth' }); return;
+    }
+    const ex = V.ex[i];
+    box.innerHTML = `<div class="pex"><div class="qn">${V.t} · esercizio ${i + 1} di ${V.ex.length} · punti finora: ${tot}/${max}</div><div class="pbody"></div><div class="fb" aria-live="polite"></div><p class="row"><button type="button" class="btn pri" id="pc">Controlla</button><button type="button" class="btn" id="pn" hidden>Avanti →</button></p></div>`;
+    const body = box.querySelector('.pbody'), fb = box.querySelector('.fb'), pc = box.querySelector('#pc'), pn = box.querySelector('#pn');
+    const check = EX[ex.k](body, ex, i + 1);
+    pc.addEventListener('click', () => { const r = check(fb); if (!r) return; tot += r[0]; max += r[1]; fb.innerHTML = `<b>${r[0]} punti su ${r[1]}.</b> ` + (r[2] || ''); SFX(r[0] === r[1] ? 'ok' : r[0] ? 'pop' : 'no'); pc.hidden = true; pn.hidden = false; pn.focus(); });
+    pn.addEventListener('click', () => { i++; next(); box.scrollIntoView({ behavior: 'smooth' }); });
+    box.scrollIntoView({ behavior: 'smooth' });
+  };
+  next();
+}
+const EX = {
+  place(body, ex, n) {
+    const put = {}; let cur = ex.items[0];
+    body.innerHTML = `<h3>${n}. ${ex.q}</h3><div class="ohn">${ex.items.map(c => `<button type="button" class="tile${c === cur ? ' sel' : ''}" data-c="${c}">${c}</button>`).join('')}</div>${mapBox(mapSVG({ label: 'Cartina muta della Svizzera' }))}`;
+    zoomable(body);
+    const svg = body.querySelector('svg'), fx = svg.querySelector('.fx');
+    body.querySelector('.ohn').addEventListener('click', e => { const t = e.target.closest('.tile'); if (!t) return; cur = t.dataset.c; body.querySelectorAll('.ohn .tile').forEach(x => x.classList.toggle('sel', x === t)); });
+    const draw = () => { fx.innerHTML = Object.entries(put).map(([c, [x, y]]) => `<g class="pin"><circle cx="${x}" cy="${y}" r="9"/><text x="${x + 12}" y="${y - 10}">${c}</text></g>`).join(''); };
+    svg.addEventListener('click', e => { if (!cur) return; const p = svgPt(svg, e); put[cur] = [Math.round(p.x), Math.round(p.y)]; draw(); SFX('tick'); body.querySelector(`.tile[data-c="${cur}"]`).classList.add('ok'); const nx = ex.items.find(c => !put[c]); if (nx) { cur = nx; body.querySelectorAll('.ohn .tile').forEach(x => x.classList.toggle('sel', x.dataset.c === nx)); } });
+    return () => { let ok = 0; fx.innerHTML += ex.items.map(c => { const l = LN(c), q = put[c], good = q && Math.hypot(q[0] - l.xy[0], q[1] - l.xy[1]) < 45; if (good) ok++; return `<g class="truth${good ? ' g' : ''}"><circle cx="${l.xy[0]}" cy="${l.xy[1]}" r="8"/>${good ? '' : `<text x="${l.xy[0] + 10}" y="${l.xy[1] + 22}">${c}</text>`}</g>`; }).join(''); return [ok, ex.items.length, 'I punti verdi/neri sono le posizioni giuste.']; };
+  },
+  name(body, ex, n) {
+    const names = LOC.map(l => l.n).sort((a, b) => a.localeCompare(b));
+    body.innerHTML = `<h3>${n}. ${ex.q}</h3>${mapBox(mapSVG({ dots: ex.items.map((c, k) => ({ i: k + 1, xy: LN(c).xy, t: k + 1, r: 22, ty: 9 })), label: 'Cartina con le città numerate' }))}<div class="pf">${ex.items.map((c, k) => `<label>${k + 1}) <select data-k="${k}">${selOpts(names)}</select></label>`).join('')}</div>`;
+    zoomable(body);
+    return () => { let ok = 0; body.querySelectorAll('select').forEach(s => { const g = s.value === ex.items[+s.dataset.k]; if (g) ok++; s.classList.add(g ? 'okb' : 'nob'); if (!g) s.insertAdjacentHTML('afterend', ` <b class="sol">${ex.items[+s.dataset.k]}</b>`); }); return [ok, ex.items.length]; };
+  },
+  region(body, ex, n) {
+    body.innerHTML = `<h3>${n}. ${ex.q}</h3><div class="gwrap"><div class="gsc"><svg class="gsvg" viewBox="-12 -12 1024 670"><defs><clipPath id="rcp"><path d="${MAP.country}"/></clipPath><pattern id="hh" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#fff"/><path d="M0 0V14" stroke="#9aa3b5" stroke-width="5"/></pattern></defs><g clip-path="url(#rcp)"><path d="${MAP.country}" fill="#eef1f7"/><path d="${polyJ()}" fill="url(#hh)"/><path d="${polyA()}" fill="#d6dbe6"/></g><path d="${MAP.country}" fill="none" stroke="#14213d" stroke-width="4"/>${MAP.lakes.map(d => `<path d="${d}" fill="#5aa9e6"/>`).join('')}${[[1, P(47.25, 7.0)], [2, P(47.1, 8.0)], [3, P(46.5, 9.3)]].map(([k, [x, y]]) => `<g class="dot"><circle cx="${x}" cy="${y}" r="22"/><text x="${x}" y="${y + 8}" style="font-size:24px">${k}</text></g>`).join('')}</svg></div></div>
+    <div class="pf">${[1, 2, 3].map(k => `<label>Fascia ${k}: <select data-k="${k}">${selOpts(['Giura', 'Altipiano', 'Alpi'])}</select></label>`).join('')}</div>`;
+    const sol = { 1: 'Giura', 2: 'Altipiano', 3: 'Alpi' };
+    return () => { let ok = 0; body.querySelectorAll('select').forEach(s => { const g = s.value === sol[s.dataset.k]; if (g) ok++; s.classList.add(g ? 'okb' : 'nob'); if (!g) s.insertAdjacentHTML('afterend', ` <b class="sol">${sol[s.dataset.k]}</b>`); }); return [ok, 3, 'L’Altipiano è la fascia in mezzo, tra il Giura e le Alpi.']; };
+  },
+  open(body, ex, n) { return openQ(body, `${n}. ${ex.q}`, ex.a, ex.key, ex.p); },
+  fill(body, ex, n) {
+    body.innerHTML = `<h3>${n}. Rispondi.</h3><div class="pf">${ex.items.map(([q], k) => `<label>${q} <input type="text" data-k="${k}" autocomplete="off"></label>`).join('')}</div>`;
+    return () => { let ok = 0; const used = new Set(); body.querySelectorAll('input').forEach(inp => { const [, acc] = ex.items[+inp.dataset.k], v = norm(inp.value); const g = v && acc.includes(v) && !used.has(v); if (g) { ok++; used.add(v); } inp.classList.add(g ? 'okb' : 'nob'); if (!g) inp.insertAdjacentHTML('afterend', ` <b class="sol">${acc[0][0].toUpperCase() + acc[0].slice(1)}</b>`); }); return [ok, ex.items.length, ex.note || '']; };
+  },
+  mc(body, ex, n) {
+    body.innerHTML = `<h3>${n}. Scegli la risposta giusta.</h3><div class="pf">${ex.items.map(([q, o], k) => `<label>${q} <select data-k="${k}">${selOpts(o)}</select></label>`).join('')}</div>`;
+    return () => { let ok = 0; body.querySelectorAll('select').forEach(s => { const [, o, r] = ex.items[+s.dataset.k], g = s.value === o[r]; if (g) ok++; s.classList.add(g ? 'okb' : 'nob'); if (!g) s.insertAdjacentHTML('afterend', ` <b class="sol">${o[r]}</b>`); }); return [ok, ex.items.length]; };
+  },
+  syn(body, ex, n) {
+    body.innerHTML = `<h3>${n}. Scrivi il punto cardinale che corrisponde a ogni sinonimo.</h3><div class="pf">${ex.items.map((w, k) => `<label><b>${w}</b> = <select data-k="${k}">${selOpts(['Nord', 'Sud', 'Est', 'Ovest'])}</select></label>`).join('')}</div>`;
+    return () => { let ok = 0; body.querySelectorAll('select').forEach(s => { const r = SYN[ex.items[+s.dataset.k]], g = s.value === r; if (g) ok++; s.classList.add(g ? 'okb' : 'nob'); if (!g) s.insertAdjacentHTML('afterend', ` <b class="sol">${r}</b>`); }); return [ok, ex.items.length]; };
+  },
+  cant(body, ex, n) {
+    const caps = CT.map(c => c.cap).sort((a, b) => a.localeCompare(b)); const put = {}; let cur = ex.items[0];
+    body.innerHTML = `<h3>${n}. ${ex.q}</h3><p class="tip">Tocca il nome, poi il cantone sulla cartina. Poi scegli la capitale.</p><div class="ohn">${ex.items.map((c, k) => `<button type="button" class="tile${c === cur ? ' sel' : ''}" data-c="${c}">${k + 1}) ${c}</button>`).join('')}</div>${mapBox(mapSVG({ label: 'Cartina muta dei cantoni' }))}
+    <div class="pf">${ex.items.map((c, k) => `<label>${k + 1}) ${c} – capitale: <select data-k="${k}">${selOpts(caps)}</select></label>`).join('')}</div>`;
+    zoomable(body);
+    const svg = body.querySelector('svg'), fx = svg.querySelector('.fx');
+    body.querySelector('.ohn').addEventListener('click', e => { const t = e.target.closest('.tile'); if (!t) return; cur = t.dataset.c; body.querySelectorAll('.ohn .tile').forEach(x => x.classList.toggle('sel', x === t)); });
+    const draw = () => { fx.innerHTML = Object.entries(put).map(([c, [x, y]]) => `<g class="pin"><circle cx="${x}" cy="${y}" r="13"/><text x="${x}" y="${y + 5}" text-anchor="middle" style="fill:#fff">${ex.items.indexOf(c) + 1}</text></g>`).join(''); };
+    svg.addEventListener('click', e => { const p = e.target.closest('.cn'); if (!p || !cur) return; const q = svgPt(svg, e); put[cur] = [Math.round(q.x), Math.round(q.y), +p.dataset.id]; draw(); SFX('tick'); body.querySelector(`.tile[data-c="${cur}"]`).classList.add('ok'); const nx = ex.items.find(c => !put[c]); if (nx) { cur = nx; body.querySelectorAll('.ohn .tile').forEach(x => x.classList.toggle('sel', x.dataset.c === nx)); } });
+    return () => { let pos = 0, cap = 0; ex.items.forEach(c => { const ct = CN(c), g = put[c] && put[c][2] === ct.id; if (g) pos++; svg.querySelector(`.cn[data-id="${ct.id}"]`).classList.add(g ? 'good' : 'bad'); });
+      body.querySelectorAll('select').forEach(s => { const r = CN(ex.items[+s.dataset.k]).cap, g = s.value === r; if (g) cap++; s.classList.add(g ? 'okb' : 'nob'); if (!g) s.insertAdjacentHTML('afterend', ` <b class="sol">${r}</b>`); });
+      return [pos + cap, ex.items.length * 2, `Posizioni giuste: ${pos} su ${ex.items.length} (in verde quelle giuste, in rosso quelle sbagliate o mancanti). Capitali giuste: ${cap} su ${ex.items.length}.`]; };
+  },
+  tap(body, ex, n) {
+    const on = new Set();
+    body.innerHTML = `<h3>${n}. ${ex.q}</h3>${mapBox(mapSVG({ label: 'Cartina muta dei cantoni' }))}${ex.fill ? `<div class="pf">${ex.fill.map(([q], k) => `<label>${q} <input type="text" data-k="${k}" autocomplete="off"></label>`).join('')}</div>` : ''}<div class="pop2"></div>`;
+    zoomable(body);
+    const svg = body.querySelector('svg');
+    svg.addEventListener('click', e => { const p = e.target.closest('.cn'); if (!p) return; const id = +p.dataset.id; on.has(id) ? on.delete(id) : on.add(id); p.classList.toggle('on', on.has(id)); SFX('tick'); });
+    const oc = ex.open ? openQ(body.querySelector('.pop2'), ex.open[0], ex.open[1], ex.open[2], 2, true) : null;
+    let base = null;
+    return fb => { if (!base) base = tapBase(); let [pts, mx, msg] = base;
+      if (oc) { const r = oc(fb); if (!r) return null; pts += r[0]; mx += r[1]; }
+      return [pts, mx, msg]; };
+    function tapBase() { const want = new Set(ex.ids.map(x => CN(x).id)); let ok = 0; svg.querySelectorAll('.cn').forEach(p => { const id = +p.dataset.id; p.classList.remove('on'); if (want.has(id) && on.has(id)) { ok++; p.classList.add('good'); } else if (want.has(id)) p.classList.add('bad'); else if (on.has(id)) { ok--; p.classList.add('bad'); } }); ok = Math.max(0, ok);
+      let pts = ok, mx = want.size, msg = `Cantoni giusti: ${ex.ids.join(', ')} (in rosso quelli sbagliati o mancanti). `;
+      if (ex.fill) body.querySelectorAll('.pf input').forEach(inp => { const acc = ex.fill[+inp.dataset.k][1], g = acc.includes(norm(inp.value)); mx++; if (g) pts++; inp.classList.add(g ? 'okb' : 'nob'); if (!g) inp.insertAdjacentHTML('afterend', ` <b class="sol">${acc[0]}</b>`); });
+      return [pts, mx, msg]; }
+  },
+  semi(body, ex, n) {
+    const all = CT.map(c => c.n).sort((a, b) => a.localeCompare(b));
+    body.innerHTML = `<h3>${n}. Tre dei cantoni svizzeri si suddividono in semicantoni. Quali?</h3><div class="pf">${[0, 1, 2].map(k => `<label>${k + 1}) cantone: <select data-r="${k}" class="sc0">${selOpts(['Appenzello', 'Basilea', 'Untervaldo', 'Vaud', 'Neuchâtel', 'Ticino'])}</select> → <select data-r="${k}" class="sc1">${selOpts(all)}</select> e <select data-r="${k}" class="sc2">${selOpts(all)}</select></label>`).join('')}</div>`;
+    return () => { let ok = 0; const used = new Set(); body.querySelectorAll('.sc0').forEach(s => { const k = s.dataset.r, row = SEMI.find(x => x[0] === s.value); const a = body.querySelector(`.sc1[data-r="${k}"]`).value, b = body.querySelector(`.sc2[data-r="${k}"]`).value; const g = row && !used.has(row[0]) && [a, b].sort().join() === row[1].slice().sort().join(); if (row) used.add(row[0]); if (g) ok++; [s, body.querySelector(`.sc1[data-r="${k}"]`), body.querySelector(`.sc2[data-r="${k}"]`)].forEach(x => x.classList.add(g ? 'okb' : 'nob')); }); return [ok * 2, 6, 'Appenzello → Esterno e Interno; Basilea → Città e Campagna; Untervaldo → Obvaldo e Nidvaldo.']; };
+  }
+};
+function openQ(box, q, a, key, p, inner) {
+  box.insertAdjacentHTML('beforeend', `<h3>${q}</h3><textarea rows="4" class="pta" placeholder="Scrivi qui la tua risposta (oppure rispondi a voce)"></textarea><div class="osol" hidden><p><b>Risposta giusta:</b> ${a}</p><p><b>Punti da dire:</b> ${key.join(' · ')}</p><p>Quanti punti meriti?</p><div class="row oscore">${Array.from({ length: p + 1 }, (_, k) => `<button type="button" class="btn" data-p="${k}">${k}</button>`).join('')}</div></div>`);
+  let shown = false, got = null;
+  box.querySelector('.oscore').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; got = +b.dataset.p; box.querySelectorAll('.oscore .btn').forEach(x => x.classList.toggle('pri', x === b)); if (!inner) box.closest('.pex').querySelector('#pc').click(); });
+  return fb => { if (!shown) { shown = true; box.querySelector('.osol').hidden = false; fb.innerHTML = 'Confronta con la risposta giusta e scegli quanti punti meriti.'; box.querySelector('.osol').scrollIntoView({ behavior: 'smooth', block: 'center' }); return null; } if (got === null) { fb.innerHTML = 'Scegli prima quanti punti meriti.'; return null; } return [got, p]; };
+}
 
 /* verifica */
 const VER = [ ['cap1', 'Quali sono i quattro punti cardinali? Dove sono su una carta geografica?', 'Nord, Est, Sud e Ovest. Di solito il Nord è in alto, il Sud in basso, l’Est a destra e l’Ovest a sinistra.', ['Nord, Est, Sud, Ovest', 'Nord in alto']], ['cap1', 'Scrivi i sinonimi di Nord e di Sud.', 'Nord: Settentrione, Mezzanotte (settentrionale). Sud: Meridione, Mezzogiorno (meridionale).', ['Settentrione', 'Mezzanotte', 'Meridione', 'Mezzogiorno']], ['cap1', 'Scrivi i sinonimi di Est e di Ovest.', 'Est: Oriente, Levante (orientale). Ovest: Occidente, Ponente (occidentale).', ['Oriente', 'Levante', 'Occidente', 'Ponente']], ['cap1', 'Perché l’Est si chiama Levante e l’Ovest Ponente?', 'A Est il sole si leva (sorge), a Ovest si pone (tramonta).', ['sorge', 'tramonta']], ['cap2', 'Che cosa sono i fattori di insediamento (o di localizzazione)?', 'Sono le qualità naturali del territorio che hanno favorito l’insediamento delle persone: rispondono alla domanda «perché proprio lì e non altrove?».', ['qualità naturali', 'insediamento']], ['cap2', 'Quali sono le tre regioni naturali della Svizzera?', 'Il Giura (colline, a Nord-Ovest), l’Altipiano (pianura, al centro) e le Alpi (montagne, a Sud e a Est).', ['Giura', 'Altipiano', 'Alpi']], ['cap2', 'Dove si trova la maggior parte delle città svizzere? Quali fattori lo spiegano?', 'Sull’Altipiano, vicino a un lago o a un fiume. I fattori sono le regioni pianeggianti e la vicinanza di laghi e fiumi.', ['Altipiano', 'laghi e fiumi']], ['cap2', 'Perché la pianura favorisce l’insediamento?', 'Perché è più facile da sfruttare per l’agricoltura e per l’industria, offre spazio per case e vie di comunicazione e di solito ha un clima più mite.', ['agricoltura e industria', 'clima mite']], ['cap2', 'Perché laghi e fiumi erano importanti? E oggi?', 'In passato per la pesca, il trasporto delle merci, l’agricoltura e l’energia. Oggi sono anche un’importante attrazione turistica.', ['pesca', 'trasporto', 'turismo']], ['cap2', 'Classifica Lugano, Berna e La Chaux-de-Fonds: regione e vicinanza all’acqua.', 'Lugano: Alpi, vicino a un lago. Berna: Altipiano, vicino a un fiume. La Chaux-de-Fonds: Giura, lontano da fiumi e laghi.', ['C1', 'A1', 'B2']], ['cap3', 'Quanti sono i cantoni svizzeri? In che senso ogni cantone è un piccolo Stato sovrano?', 'Sono 26. Ogni cantone ha la sua Costituzione ed elegge le sue autorità, ha le sue risorse finanziarie (le imposte) e si occupa delle scuole.', ['26', 'Costituzione', 'imposte', 'scuole']], ['cap3', 'Scrivi la capitale di: Ticino, Grigioni, Vallese, Vaud, Giura, Uri.', 'Bellinzona, Coira, Sion, Losanna, Delémont, Altdorf.', ['Bellinzona', 'Coira', 'Sion', 'Losanna', 'Delémont', 'Altdorf']], ['cap3', 'Scrivi la capitale di: Appenzello Esterno, Appenzello Interno, Basilea Campagna, Turgovia, Argovia, Obvaldo, Nidvaldo.', 'Herisau, Appenzello, Liestal, Frauenfeld, Aarau, Sarnen, Stans.', ['Herisau', 'Liestal', 'Frauenfeld', 'Sarnen', 'Stans']], ['cap3', 'Qual è il cantone più grande e quale il più piccolo? Superficie e abitanti vanno sempre insieme?', 'Il più grande è il Grigioni (7100 km²), il più piccolo Basilea Città (37 km²). No: Basilea Città è piccolissima ma ha circa tanti abitanti quanto i Grigioni.', ['Grigioni', 'Basilea Città', 'no']], ['cap3', 'Quali sono i cantoni della Svizzera primitiva del 1291?', 'Uri, Svitto e Untervaldo (poi diviso in Nidvaldo e Obvaldo).', ['Uri', 'Svitto', 'Untervaldo']], ['cap3', 'Quando sono entrati nella Confederazione il Ticino, il Vallese e il Giura?', 'Il Ticino nel 1803, il Vallese nel 1815, il Giura nel 1979 (prima era parte del cantone di Berna).', ['1803', '1815', '1979']], ['cap4', 'Quando è nata la Svizzera moderna? Che cosa c’era prima?', 'Nel 1848, con la Costituzione. Prima c’era una libera alleanza di cantoni autonomi, che potevano anche staccarsi.', ['1848', 'libera alleanza']], ['cap4', 'Che cos’è la Costituzione? Che cosa è cambiato con quella del 1848?', 'È il testo con i principi e le leggi alla base di uno Stato. Nel 1848 la Svizzera è diventata uno Stato federale con un’autorità centrale: gli affari esteri sono suoi e i cantoni non possono più staccarsi.', ['principi e leggi', 'Stato federale', 'autorità centrale']], ['cap4', 'Che cosa vuol dire CH? Da dove vengono i nomi Helvetica e Svizzera?', 'CH = Confoederatio Helvetica. Helvetica viene dagli Elvezi, popolo celtico; Svizzera viene da Svitto, uno dei 3 cantoni fondatori.', ['Confoederatio Helvetica', 'Elvezi', 'Svitto']], ['cap4', 'Che differenza c’è tra confederazione e federazione?', 'La confederazione è un’alleanza di Stati autonomi; la federazione è un insieme di Stati uniti da un’autorità centrale. Dal 1848 la Svizzera è una federazione, anche se si chiama Confederazione.', ['alleanza', 'autorità centrale']], ['cap4', 'Che cosa permette alla Svizzera di esistere come Stato unitario, con quattro culture linguistiche?', 'Il federalismo: il potere è ripartito tra Confederazione, Cantoni e Comuni, che hanno molta libertà nei loro compiti.', ['federalismo', 'Confederazione, Cantoni, Comuni']], ['cap4', 'Che cosa significa che la Svizzera è uno Stato federale? Fai un esempio per ogni livello.', 'Che c’è un’autorità centrale (Confederazione, a Berna), le autorità dei cantoni (es. Bellinzona) e quelle dei Comuni (es. Mendrisio).', ['Berna', 'Bellinzona', 'Mendrisio']], ['cap4', 'Scrivi due compiti della Confederazione, due dei Cantoni e due dei Comuni.', 'Confederazione: estero, difesa, strade nazionali, energia nucleare. Cantoni: scuole, ospedali, cultura, polizia. Comuni: territorio, scuole, assistenza, pompieri.', ['estero, difesa', 'scuole, polizia', 'pompieri']], ['cap4', 'Quali sono i tre poteri? Chi li ha nella Confederazione?', 'Legislativo (fa le leggi): Assemblea federale. Esecutivo (governa): Consiglio federale, 7 membri. Giudiziario (giudica): Tribunale federale di Losanna.', ['legislativo', 'esecutivo', 'giudiziario']], ['cap4', 'Com’è formata l’Assemblea federale?', 'È un parlamento bicamerale: Consiglio nazionale (200 membri, divisi secondo la popolazione; il Ticino ne ha 8) e Consiglio degli Stati (46 membri: 2 per cantone e 1 per i 6 ex semicantoni).', ['200', '46', 'Ticino 8']], ['cap4', 'Chi ha i tre poteri nel Canton Ticino?', 'Legislativo: Gran Consiglio (90 membri). Esecutivo: Consiglio di Stato (5 membri). Giudiziario: Tribunale cantonale.', ['Gran Consiglio 90', 'Consiglio di Stato 5']] ].map(([c, q, a, k], i) => ({ i, c, q, a, k }));
