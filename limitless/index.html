@@ -510,19 +510,22 @@ function turbo(){
  if(!t){
   const past=(d.t||[]).filter(x=>x.done);
   app.innerHTML=`<p class="stepk">Turbo</p><h1>Cosa ti ferma?</h1>
-  <p class="mute">Due strade, pochi minuti. Una ti fa muovere, l’altra ti fa capire.</p>
+  <p class="mute">Tre strade, pochi minuti: muoverti, capire, dirlo bene.</p>
   <div class="stack" style="margin-top:20px">
    <button class="panel tchoice" id="ta"><span class="t">Non riesco a partire</span><span class="mute">So cosa dovrei fare, ma non comincio.</span><span class="go">Primo passo e timer →</span></button>
    <button class="panel tchoice" id="tb"><span class="t">Non mi è chiaro</span><span class="mute">Un problema, una decisione, un pensiero che gira.</span><span class="go">Fatti, interpretazioni e la lente giusta →</span></button>
+   <button class="panel tchoice" id="tc"><span class="t">Devo dirlo bene</span><span class="mute">Una conversazione o un messaggio difficile da affrontare.</span><span class="go">Il messaggio in tre parti, e la prova →</span></button>
   </div>
   ${past.length?`<p class="mute sm" style="margin-top:22px">Oggi hai già usato Turbo ${past.length} ${past.length===1?'volta':'volte'}.</p>`:''}`;
   const start=(kind,extra={})=>{d.t=d.t||[];d.t.push(Object.assign({kind,at:new Date().toISOString()},extra));tI=d.t.length-1;save();go('turbo',0)};
   document.getElementById('ta').onclick=()=>start('parti',{dur:10});
   document.getElementById('tb').onclick=()=>start('chiaro');
+  document.getElementById('tc').onclick=()=>start('dire');
   return footer(null,()=>go('oggi'),'Torna a oggi');
  }
  const P=`t.${tI}.`;
  if(t.kind==='parti')return parti(t,P);
+ if(t.kind==='dire')return dire(t,P);
  return chiaro(t,P);
 }
 
@@ -560,6 +563,54 @@ function parti(t,P){
  <div class="panel stack" style="margin-top:18px"><div><p class="by">Compito</p><p>${esc(t.task)}</p></div><div><p class="by">Primo passo</p><p>${esc(t.step)}</p></div><div><p class="by">Tempo</p><p>${t.mins||t.dur} min</p></div></div>
  <p class="quote" style="margin-top:26px">«Un viaggio di mille li comincia con un passo.»</p><p class="by">Laozi · Tao Te Ching, 64</p>`;
  return footer(()=>{tI=null;go('turbo')},()=>{tI=null;go('oggi')},'Torna a oggi',true);
+}
+
+// terza strada: dire bene quello che pensi (il messaggio in tre parti di Barbara Minto, più la prova con Claude)
+const DIRE=['A chi','Cosa pensi','Cosa vuoi','Il messaggio','La reazione'];
+const VIA={persona:'Di persona',telefono:'Al telefono',scritto:'Per messaggio o email'};
+const TONE={fermo:'Fermo',calmo:'Calmo',caldo:'Caloroso',diretto:'Diretto'};
+const dotx=x=>/[.!?…»”]$/.test(x)?x:x+'.';
+const msgOf=t=>[clean(t.p1),clean(t.p2),clean(t.p3)].filter(Boolean).map(x=>/[!?…»”]$/.test(x)?x:x+'.').join(' ');
+function dire(t,P){
+ if(step===0){
+  app.innerHTML=steps(DIRE,0)+`<h2>A chi devi dirlo?</h2>${T(P+'who','Es. il cliente, mio socio, mia moglie',false)}
+  <label>Come?</label><div class="opts">${Object.entries(VIA).map(([k,v])=>`<button data-set="${P}via=${k}" class="${t.via===k?'sel':''}">${v}</button>`).join('')}</div>
+  <label>Di cosa si tratta?</label>${T(P+'topic','In due righe: la situazione')}`;
+  return footer(()=>{tI=null;go('turbo')},()=>{if(!clean(t.who))return toast('Scrivi a chi');go('turbo',1)},'Avanti');
+ }
+ if(step===1){
+  app.innerHTML=steps(DIRE,1)+`<h2>Cosa pensi davvero?</h2><p class="mute">Senza filtri: cosa pensi e cosa senti. Qui puoi essere anche duro, questo serve a te, non all’altro. Un messaggio è coerente quando parte da qui.</p>${T(P+'think','Es. Sono stanco di rincorrerlo, mi sento poco rispettato, ma il cliente mi serve.')}`;
+  return footer(()=>go('turbo',0),()=>go('turbo',2),'Avanti');
+ }
+ if(step===2){
+  app.innerHTML=steps(DIRE,2)+`<h2>Cosa vuoi ottenere?</h2><p class="mute">Dopo che hai parlato, cosa vuoi che l’altro capisca, senta o faccia? Una cosa sola.</p>${T(P+'want','Es. Che mi dia una risposta chiara entro venerdì, e che il rapporto resti buono.')}
+  <label>Con che tono?</label><div class="opts" style="grid-template-columns:repeat(4,minmax(0,1fr))">${Object.entries(TONE).map(([k,v])=>`<button data-set="${P}tone=${k}" class="${t.tone===k?'sel':''}">${v}</button>`).join('')}</div>`;
+  return footer(()=>go('turbo',1),()=>{if(!clean(t.want))return toast('Scrivi cosa vuoi ottenere');go('turbo',3)},'Avanti');
+ }
+ if(step===3){
+  app.innerHTML=steps(DIRE,3)+`<h2>Il messaggio in tre parti.</h2><p class="mute">Prima la conclusione, poi i motivi, poi la richiesta. Chi ascolta capisce subito dove vai.</p>
+  <label>1 · Il punto, in una frase</label>${T(P+'p1','Es. Vorrei chiudere la proposta entro venerdì',false)}
+  <label>2 · Perché: due o tre motivi, solo fatti</label>${T(P+'p2','Es. Le date del cantiere sono fisse e i prezzi dei fornitori scadono a fine mese')}
+  <label>3 · La richiesta: cosa chiedi, concreto</label>${T(P+'p3','Es. Mi dici entro giovedì se procediamo, o cosa ti frena?',false)}
+  <p class="mute sm" style="margin-top:12px">Parla di fatti e di te («ho bisogno», «mi serve»), non di lui («tu sei sempre…»). Se è per iscritto, rileggilo ad alta voce.</p>`;
+  return footer(()=>go('turbo',2),()=>{if(!clean(t.p1))return toast('Scrivi almeno il punto');go('turbo',4)},'Avanti');
+ }
+ if(step===4&&!t.done){
+  app.innerHTML=steps(DIRE,4)+`<h2>Come potrebbe reagire?</h2><p class="mute">Prepararsi alla reazione che temi è la premeditazione degli stoici: toglie forza alla sorpresa.</p>
+  <label>La reazione che temi</label>${T(P+'fear','Es. Che si offenda o che dica che il prezzo è troppo alto')}
+  <label>Come risponderesti, con calma?</label>${T(P+'reply','Es. Capisco. Cosa ti servirebbe per decidere?')}`;
+  return footer(()=>go('turbo',3),()=>{t.done=new Date().toISOString();save();go('turbo',5)},'Concludi',true);
+ }
+ const msg=msgOf(t);
+ const prompt=`Fammi da allenatore di comunicazione. Devo parlare con ${clean(t.who)||'una persona'} (${VIA[t.via]?.toLowerCase()||'di persona'}). La situazione: ${dotx(clean(t.topic)||'—')} Cosa penso davvero: ${dotx(clean(t.think)||'—')} Cosa voglio ottenere: ${dotx(clean(t.want)||'—')} Tono che voglio: ${TONE[t.tone]?.toLowerCase()||'calmo'}. Il mio messaggio: «${msg||'—'}». La reazione che temo: ${clean(t.fear)||'—'}; risponderei così: ${dotx(clean(t.reply)||'—')} Prima dimmi in breve se il messaggio è chiaro e coerente con quello che penso e voglio, e proponimi una versione migliore. Poi fai la parte dell’altra persona, in modo realistico, e allenami: una battuta alla volta, e dopo ogni mia risposta un consiglio breve.`;
+ app.innerHTML=`<p class="stepk">Turbo · pronto</p><h1>Ecco come lo dici.</h1>
+ <div class="panel"><p class="by">A ${esc(t.who||'—')}${VIA[t.via]?' · '+VIA[t.via].toLowerCase():''}${TONE[t.tone]?' · tono '+TONE[t.tone].toLowerCase():''}</p><p class="quote" style="font-size:21px;margin:6px 0 0">«${esc(msg||'—')}»</p></div>
+ <div class="row" style="margin-top:10px"><button class="btn ghost" id="cpm">Copia il messaggio</button></div>
+ <div class="panel stack" style="margin-top:16px">${t.want?`<div><p class="by">Vuoi ottenere</p><p>${esc(t.want)}</p></div>`:''}${t.fear?`<div><p class="by">Se reagisce così</p><p>${esc(t.fear)}</p></div>`:''}${t.reply?`<div><p class="by">Rispondi</p><p>${esc(t.reply)}</p></div>`:''}</div>
+ <h3 style="margin-top:24px">Vuoi provarlo prima?</h3><p class="mute">Copia questa richiesta e incollala in Claude: ti dà un riscontro sul messaggio e poi fa la parte dell’altra persona, così ti alleni a dirlo.</p>
+ <div class="panel sm" style="margin-bottom:10px">${esc(prompt)}</div><button class="btn ghost" id="cp">Copia la richiesta</button>`;
+ copyBtn('cp',prompt);copyBtn('cpm',msg);
+ return footer(()=>go('turbo',3),()=>{tI=null;go('oggi')},'Torna a oggi',true);
 }
 
 function chiaro(t,P){
@@ -606,8 +657,8 @@ function chiaro(t,P){
   return footer(()=>go('turbo',3),()=>{t.done=new Date().toISOString();save();go('turbo',5)},'Concludi',true);
  }
  const U=used();
- const lensTxt=U.length?U.map(([k,v])=>`con la lente di ${LENS[k][0]} («${LENS[k][2]}») ho risposto: ${clean(v)}`).join('; '):'non ho ancora usato una lente';
- const prompt=`Aiutami a fare chiarezza su un problema con il metodo socratico. Il problema: ${clean(t.prob)}. I fatti: ${clean(t.facts)||'non ancora separati'}. Le mie interpretazioni: ${clean(t.interp)||'—'}. ${lensTxt.charAt(0).toUpperCase()+lensTxt.slice(1)}. Adesso vedo questo: ${clean(t.clear)||'—'}. Fammi domande, una alla volta. Aiutami a distinguere i fatti dalle interpretazioni e, quando serve, usa il pensatore più adatto (stoici, Socrate, Popper, Machiavelli, gli esistenzialisti, il Tao…). Alla fine aiutami a scegliere un passo concreto.`;
+ const lensTxt=U.length?U.map(([k,v])=>`con la lente «${LENS[k][0]}» (${LENS[k][2]}) ho risposto: ${clean(v)}`).join('; '):'non ho ancora usato una lente';
+ const prompt=`Aiutami a fare chiarezza su un problema con il metodo socratico. Il problema: ${clean(t.prob)}. I fatti: ${clean(t.facts)||'non ancora separati'}. Le mie interpretazioni: ${clean(t.interp)||'—'}. ${lensTxt.charAt(0).toUpperCase()+lensTxt.slice(1)}. Adesso vedo questo: ${dotx(clean(t.clear)||'—')} Fammi domande, una alla volta. Aiutami a distinguere i fatti dalle interpretazioni e, quando serve, usa il pensatore più adatto (stoici, Socrate, Popper, Machiavelli, gli esistenzialisti, il Tao…). Alla fine aiutami a scegliere un passo concreto.`;
  const delta=t.b1&&t.b2?t.b1-t.b2:null;
  app.innerHTML=`<p class="stepk">Turbo · fatto</p><h1>Più chiaro.</h1>
  ${delta>0?`<p class="mute" style="font-size:18px">L’interpretazione di prima è scesa da ${t.b1} a ${t.b2} su 5.</p>`:''}
@@ -617,10 +668,12 @@ function chiaro(t,P){
  ${t.next?`<div><p class="by">Prossimo passo</p><p>${esc(t.next)}</p></div>`:''}</div>
  ${t.next?`<div class="row" style="margin-top:14px"><button class="btn" id="tgo">Fai il passo con il timer</button></div>`:''}
  <div class="row" style="margin-top:10px"><button class="btn ghost" id="tlens">Prova un’altra lente</button></div>
+ <section class="panel" style="margin-top:22px;border-color:var(--acc)"><p class="stepk">E adesso?</p><h3>Vuoi provare a dirlo?</h3><p class="mute sm">Se c’è qualcuno con cui parlarne, trasformiamo quello che hai capito in un messaggio chiaro, e lo provi prima di dirlo.</p><button class="btn acc" id="tsay" style="margin-top:6px">Prepara come dirlo →</button></section>
  <h3 style="margin-top:24px">Vuoi andare più a fondo?</h3><p class="mute">Copia questa richiesta e incollala in Claude: partirà un dialogo socratico sul tuo problema.</p>
  <div class="panel sm" style="margin-bottom:10px">${esc(prompt)}</div><button class="btn ghost" id="cp">Copia la richiesta</button>`;
  copyBtn('cp',prompt);
  document.getElementById('tlens').onclick=()=>go('turbo',3);
+ document.getElementById('tsay').onclick=()=>{const d=day(dayKey());d.t.push({kind:'dire',at:new Date().toISOString(),topic:clean(t.prob),think:clean(t.clear)||clean(t.interp),want:clean(t.next),from:tI});tI=d.t.length-1;save();go('turbo',0)};
  const g=document.getElementById('tgo');if(g)g.onclick=()=>{const d=day(dayKey());d.t.push({kind:'parti',at:new Date().toISOString(),task:clean(t.prob).slice(0,120),step:t.next,dur:10});tI=d.t.length-1;save();go('turbo',1)};
  return footer(()=>go('turbo',3),()=>{tI=null;go('oggi')},'Torna a oggi',true);
 }
@@ -800,7 +853,7 @@ function guida(){
   <div><h3>3 · Sera · 8 minuti</h3><p class="mute sm">L’esame della giornata di Seneca, la risposta alla domanda del mattino, tre cose andate bene e la lista per domani, così la testa si svuota prima di dormire.</p></div>
  </div>
  <h2 style="margin-top:26px">Quando serve</h2>
- <p><b>Turbo</b> · Se non riesci a partire: primo passo di due minuti e un timer. Se non ti è chiaro qualcosa: fatti, interpretazioni e la lente del pensatore giusto.</p>
+ <p><b>Turbo</b> · Se non riesci a partire: primo passo di due minuti e un timer. Se non ti è chiaro qualcosa: fatti, interpretazioni e la lente del pensatore giusto. Se devi dire qualcosa di difficile: il messaggio in tre parti, e la prova con Claude.</p>
  <p><b>Ciclo di 21 giorni</b> · Un test sulle otto aree all’inizio, a metà e alla fine, un obiettivo di crescita personale e due minuti di revisione ogni domenica.</p>
  <h2 style="margin-top:26px">Da sapere</h2>
  <p class="mute">I dati restano solo su questo telefono: nessun account, nessuno li vede. Fai ogni tanto «Copia i dati» in Impostazioni.</p>
@@ -823,13 +876,13 @@ function diario(){
   return `<details><summary><span>${fmt(k)}</span><span class="mute sm">${[m.done&&'mattino',d.p?.done&&'pausa',e.done&&'sera',d.t?.some(x=>x.done)&&'turbo'].filter(Boolean).join(' · ')}</span></summary><dl>
   ${row('Domanda',m.q)}${row('Risposta della sera',e.answer)}${row('Missione',m.mission?m.mission+(e.mission?` — ${({si:'fatta',parte:'in parte',no:'non fatta'})[e.mission]}`:''):'')}
   ${row('Momento difficile',m.hard)}${row('Come volevo essere',m.how)}${row('Difetto curato',e.s1)}${row('Abitudine contrastata',e.s2)}${row('Migliore in',e.s3)}
-  ${d.p?.done?row('Pausa: '+(L.find(l=>l.id===d.p.id)?.t||''),d.p.feyn):''}${(d.t||[]).filter(x=>x.done).map(x=>x.kind==='parti'?row('Turbo · partito',x.task+' → '+x.step):row('Turbo · chiarezza',x.prob+(x.clear?' → '+x.clear:'')+(x.next?' · Passo: '+x.next:''))).join('')}${row('Tre cose andate bene',(e.good||[]).filter(Boolean).join(' · '))}${row('Nota',e.note)}</dl></details>`}).join(''):`<p class="mute">Qui compariranno le tue giornate dopo il primo rituale.</p>`}`;
+  ${d.p?.done?row('Pausa: '+(L.find(l=>l.id===d.p.id)?.t||''),d.p.feyn):''}${(d.t||[]).filter(x=>x.done).map(x=>x.kind==='parti'?row('Turbo · partito',x.task+' → '+x.step):x.kind==='dire'?row('Turbo · da dire a '+(x.who||'—'),msgOf(x)):row('Turbo · chiarezza',x.prob+(x.clear?' → '+x.clear:'')+(x.next?' · Passo: '+x.next:''))).join('')}${row('Tre cose andate bene',(e.good||[]).filter(Boolean).join(' · '))}${row('Nota',e.note)}</dl></details>`}).join(''):`<p class="mute">Qui compariranno le tue giornate dopo il primo rituale.</p>`}`;
 }
 
 /* ---------- impostazioni ---------- */
 function impostazioni(){
  app.innerHTML=`<h1>Impostazioni</h1>
- <p class="row sp"><button class="linkb" id="sg">Come funziona Limitless</button><span class="mute sm">Versione 20.12 · 21 giorni</span></p>
+ <p class="row sp"><button class="linkb" id="sg">Come funziona Limitless</button><span class="mute sm">Versione 20.12 · dirlo bene</span></p>
  <label for="nm">Nome</label><input type="text" id="nm" value="${esc(S.name)}">
  <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label for="tm">Mattino</label><input type="time" id="tm" value="${S.morning}"></div><div style="flex:1"><label for="tp">Pausa</label><input type="time" id="tp" value="${S.pause}"></div><div style="flex:1"><label for="te">Sera</label><input type="time" id="te" value="${S.evening}"></div></div>
  <h2 style="margin-top:30px">Promemoria sull’iPhone</h2>
