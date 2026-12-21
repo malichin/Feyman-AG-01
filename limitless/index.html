@@ -152,6 +152,9 @@ details dd{margin:0}
 .chk p.ok::before{content:"✓";color:#2f8f4e}
 .chk p.no::before{content:"!";color:var(--acc);left:7px}
 mark{background:color-mix(in srgb,var(--acc) 22%,transparent);color:inherit;border-radius:4px;padding:0 2px}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.lang button{border:0;background:none;font:inherit;font-size:12px;font-weight:600;letter-spacing:.04em;padding:5px 11px;color:var(--mute);cursor:pointer}
+.lang button.on{background:var(--ink);color:var(--bg)}
 .linkb{background:none;border:0;padding:0;color:var(--mute);text-decoration:underline;cursor:pointer;font:inherit}
 .hdrb{background:none;border:0;padding:0;color:var(--mute);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .moon{width:120px;height:120px;border-radius:50%;box-shadow:inset -26px -6px 0 0 #ececee;margin:30px 0 24px;transform:rotate(-20deg)}
@@ -166,6 +169,11 @@ mark{background:color-mix(in srgb,var(--acc) 22%,transparent);color:inherit;bord
  <button data-v="diario">Diario</button>
  <button data-v="impostazioni">Impostazioni</button>
 </nav>
+<script src="es/data.js"></script>
+<script src="es/l1.js"></script>
+<script src="es/l2.js"></script>
+<script src="es/plans.js"></script>
+<script src="es/ui.js"></script>
 <script>
 {
 /* ---------- dati ---------- */
@@ -180,8 +188,15 @@ const keyOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const dayKey=(off=0)=>{const d=new Date(Date.now()-4*3600e3);d.setDate(d.getDate()+off);return keyOf(d)};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const day=k=>(S.days[k]||(S.days[k]={}));
-const fmt=k=>new Date(k+'T12:00').toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'});
-const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2000)};
+// lingua: parte sempre in italiano; lo spagnolo si sceglie con il pulsante IT / ES
+const LANG=(()=>{try{return localStorage.getItem('limitless.lang')==='es'&&window.LES?'es':'it'}catch(e){return 'it'}})();
+const LOC=LANG==='es'?'es-ES':'it-IT',PH=LANG==='es'?'[día]':'[giorno]';
+const L10=s=>{if(LANG!=='es'||!s)return s;const m=String(s).match(/^(\s*)([\s\S]*?)(\s*)$/);const raw=m[2];if(!raw)return s;const x=raw.replace(/[ \t\n]+/g,' ');let y=LES.UI[raw]??LES.UI[x];if(y==null){for(const [re,r] of LES.RX){if(re.test(x)){y=x.replace(re,r);break}}}if(y==null)y=x;for(const [re,r] of LES.GSUB)y=y.replace(re,r);return y===x?s:m[1]+y+m[3]};
+const localize=root=>{if(LANG!=='es')return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const ns=[];let n;while(n=w.nextNode()){const pe=n.parentElement;if(pe&&!pe.closest('textarea,script,style,.keep'))ns.push(n)}ns.forEach(n=>{const v=L10(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v});root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(e=>['placeholder','aria-label','title'].forEach(a=>{const v=e.getAttribute(a);if(v){const t=L10(v);if(t!==v)e.setAttribute(a,t)}}))};
+const langSwitch=()=>`<span class="lang"><button data-lang="it" class="${LANG==='it'?'on':''}">IT</button><button data-lang="es" class="${LANG==='es'?'on':''}">ES</button></span>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b||b.dataset.lang===LANG)return;try{localStorage.setItem('limitless.lang',b.dataset.lang)}catch(_){}location.reload()});
+const fmt=k=>new Date(k+'T12:00').toLocaleDateString(LOC,{weekday:'short',day:'numeric',month:'short'});
+const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=L10(m);document.body.append(t);setTimeout(()=>t.remove(),2000)};
 const mins=t=>{const[a,b]=t.split(':').map(Number);return a*60+b};
 
 /* ---------- pensieri (citazioni verificate, con opera) ---------- */
@@ -254,11 +269,12 @@ function render(){
  document.body.classList.toggle('night',night);
  document.documentElement.classList.toggle('night',night);
  foot.innerHTML='';clearInterval(tTimer);
- if(!S.name&&view!=='guida'){tabs.hidden=true;return welcome()}
+ if(!S.name&&view!=='guida'){tabs.hidden=true;welcome();localize(document.body);return}
  tabs.hidden=!S.name||['mattino','pausa','sera','turbo'].includes(view)||(view==='ciclo'&&(cMode||step));
  tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
  if(S.pause==null)S.pause='10:30';if(!S.lessons)S.lessons={};
  ({oggi,mattino,pausa,sera,turbo,ciclo,guida,diario,impostazioni})[view]();
+ localize(document.body);
 }
 
 /* ---------- riprendi i dati ---------- */
@@ -268,7 +284,7 @@ function bindImport(){document.getElementById('ld').onclick=()=>{const t=documen
 
 /* ---------- benvenuto ---------- */
 function welcome(){
- app.innerHTML=`<div class="stack" style="padding-top:8vh">
+ app.innerHTML=`<div class="row" style="justify-content:flex-end">${langSwitch()}</div><div class="stack" style="padding-top:6vh">
  <h1>Limitless</h1>
  <p class="mute" style="font-size:18px">Ogni giorno si apre e si chiude con un rituale breve: al mattino per scegliere come vuoi essere, alla sera per guardare com’è andata. A metà giornata, dieci minuti per imparare a pensare.</p>
  <label for="nm">Come ti chiami?</label><input type="text" id="nm" autocomplete="given-name">
@@ -299,7 +315,7 @@ function oggi(){
  const ticks=[];for(let h=6;h<=24;h+=1)ticks.push(`<div class="tick ${h%3===0?'h':''}" style="left:${pos(h*60)}%">${h%3===0?`<span>${pad(h%24)}</span>`:''}</div>`);
  const prios=(d.m?.prios||[]).filter(p=>p&&p.t);
  app.innerHTML=`
- <div class="row sp"><span class="mute">${now.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})}</span><button class="hdrb" id="hg">Come funziona</button></div>
+ <div class="row sp"><span class="mute">${now.toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long'})}</span><span class="row" style="gap:10px;flex-wrap:nowrap">${langSwitch()}<button class="hdrb" id="hg">Come funziona</button></span></div>
  <div class="readout"><b id="clock">${pad(now.getHours())}:${pad(now.getMinutes())}</b><span class="gwrap">${goalBadge()}<span>${saluto},<br><b style="font-size:20px;font-weight:500;letter-spacing:0">${esc(S.name)}</b></span></span></div>
  <div class="scale" aria-hidden="true">
   ${ticks.join('')}
@@ -406,7 +422,8 @@ function pausa(){
  if(!d.p||!d.p.id){d.p={id:nextLesson().id};save()}
  const l=L.find(x=>x.id===d.p.id)||L[0];
  if(step>=PAUSE.length){
-  const prompt=`Dialogo socratico su «${l.t}». La mia spiegazione: ${(d.p.feyn||'non ancora scritta').trim().replace(/[.\s]+$/,'')}. Fammi domande, una alla volta, finché la mia comprensione diventa più chiara.`;
+  let prompt=`Dialogo socratico su «${l.t}». La mia spiegazione: ${(d.p.feyn||'non ancora scritta').trim().replace(/[.\s]+$/,'')}. Fammi domande, una alla volta, finché la mia comprensione diventa più chiara.`;
+  if(LANG==='es')prompt=`Diálogo socrático sobre «${l.t}». Mi explicación: ${(d.p.feyn||'todavía no escrita').trim().replace(/[.\s]+$/,'')}. Hazme preguntas, una a la vez, hasta que mi comprensión sea más clara.`;
   app.innerHTML=`<p class="stepk">Pausa · fatta</p><h1>${esc(l.t)}</h1>
   <div class="panel stack"><div><p class="by">La tua spiegazione</p><p>${esc(d.p.feyn||'—')}</p></div><div><p class="by">Esercizio di oggi</p><p>${esc(l.ex)}</p></div></div>
   <h3 style="margin-top:24px">Vuoi andare più a fondo?</h3><p class="mute">Copia questa richiesta e incollala in Claude: partirà un dialogo socratico sulla lezione.</p>
@@ -588,12 +605,12 @@ function checkMsg(t){
  const p1=clean(t.p1),p3=clean(t.p3),all=msgOf(t),low=' '+all.toLowerCase().replace(/[’']/g,"'")+' ';
  const words=x=>x.split(/\s+/).filter(Boolean).length;
  const found=(list)=>list.filter(w=>low.includes(' '+w+' ')||low.includes(' '+w+',')||low.includes(' '+w+'.')||low.includes(' '+w+'?')||low.includes(' '+w+'!'));
- const abs=found(['sempre','mai','ogni volta','tutti','nessuno','colpa tua','tu sei','tu non','tu fai','tu devi']);
- const hedge=found(['forse','magari',"un po'",'scusa','scusami','scusate','se non disturbo','volevo solo','non so se','in realtà','tipo','piccola cosa']);
- const when=/\b(entro|oggi|domani|stasera|lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica|settimana|mese|ore|giorni|subito|prima di)\b|\d/i.test(p3);
+ const abs=found(['sempre','mai','ogni volta','tutti','nessuno','colpa tua','tu sei','tu non','tu fai','tu devi','siempre','nunca','cada vez','todos','nadie','tu culpa','tú eres','tú no','tú siempre','tú nunca']);
+ const hedge=found(['forse','magari',"un po'",'scusa','scusami','scusate','se non disturbo','volevo solo','non so se','in realtà','tipo','piccola cosa','quizás','quizá','tal vez','perdón','perdona','disculpa','disculpe','lo siento','si no es molestia','solo quería','no sé si','en realidad','un poquito']);
+ const when=/\b(entro|oggi|domani|stasera|lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica|settimana|mese|ore|giorni|subito|prima di|antes de|hoy|mañana|esta noche|lunes|martes|miércoles|jueves|viernes|sábado|domingo|semana|mes|horas|días|ya)\b|\d/i.test(p3);
  const R=[];
  R.push(words(p1)<=20?[1,'Il punto è breve: si capisce subito dove vai.']:[0,`Il punto ha ${words(p1)} parole: prova a dirlo in meno di 20.`]);
- R.push(!p3?[0,'Manca la richiesta: cosa chiedi, concretamente, all’altro?']:/\[giorno\]/.test(p3)?[0,'Completa [giorno] nella richiesta.']:when?[1,'La richiesta è concreta e dice quando.']:[0,'La richiesta non dice quando: aggiungi «entro…».']);
+ R.push(!p3?[0,'Manca la richiesta: cosa chiedi, concretamente, all’altro?']:/\[(giorno|día)\]/.test(p3)?[0,`Completa ${PH} nella richiesta.`]:when?[1,'La richiesta è concreta e dice quando.']:[0,'La richiesta non dice quando: aggiungi «entro…».']);
  R.push(abs.length?[0,`Parole che suonano come un’accusa: «${abs.join('», «')}». Parla dei fatti e di te.`]:[1,'Nessuna parola assoluta o d’accusa.']);
  R.push(hedge.length?[0,`Parole che tolgono forza: «${hedge.join('», «')}». Prova senza.${t.tone==='fermo'||t.tone==='diretto'?' Con un tono fermo, pesano ancora di più.':''}`]:[1,'Nessuna parola che toglie forza.']);
  if(words(all)>90)R.push([0,`Il messaggio ha ${words(all)} parole: per ${t.via==='scritto'?'un messaggio':'parlare'} è lungo, prova a tagliare.`]);
@@ -603,17 +620,18 @@ function checkMsg(t){
 function suggestMsg(t){
  const ch=[];
  const fix=x=>{let y=' '+(x||'')+' ';const before=y;
-  const R=[[/\b(scusa|scusami|scusate)( se [^,.?!]*)?,?\s*/gi,'«scusa…»'],[/\bse non disturbo,?\s*/gi,'«se non disturbo»'],[/\b(forse|magari)\s+/gi,'«forse», «magari»'],[/\bun po['’]\s*/gi,'«un po’»'],[/\bnon so se\s+/gi,'«non so se»'],[/\bin realtà,?\s*/gi,'«in realtà»']];
-  R.forEach(([re,lab])=>{if(re.test(y)){y=y.replace(re,'');const m='Tolto '+lab+': toglie forza a quello che chiedi.';if(!ch.includes(m))ch.push(m)}});
+  const R=[[/\b(scusa|scusami|scusate)( se [^,.?!]*)?,?\s*/gi,'«scusa…»'],[/\bse non disturbo,?\s*/gi,'«se non disturbo»'],[/\b(forse|magari)\s+/gi,'«forse», «magari»'],[/\bun po['’]\s*/gi,'«un po’»'],[/\bnon so se\s+/gi,'«non so se»'],[/\bin realtà,?\s*/gi,'«in realtà»'],[/(^|\s)(perdón|perdona|perdone|disculpa|disculpe|lo siento)( si [^,.?!]*)?,?\s*/gi,'«perdona…»'],[/\bsi no es molestia,?\s*/gi,'«si no es molestia»'],[/(^|\s)(quizás|quizá|tal vez)\s+/gi,'«quizás», «tal vez»'],[/(^|\s)no sé si\s+/gi,'«no sé si»'],[/\ben realidad,?\s*/gi,'«en realidad»']];
+  R.forEach(([re,lab])=>{if(re.test(y)){y=y.replace(re,' ');const m='Tolto '+lab+': toglie forza a quello che chiedi.';if(!ch.includes(m))ch.push(m)}});
   if(/\bvolevo solo\b/i.test(y)){y=y.replace(/\bvolevo solo\b/gi,'vorrei');const m='«Volevo solo» → «vorrei»: più diretto.';if(!ch.includes(m))ch.push(m)}
+  if(/(^|\s)solo quería\b/i.test(y)){y=y.replace(/(^|\s)solo quería\b/gi,'$1quisiera');const m='«Volevo solo» → «vorrei»: più diretto.';if(!ch.includes(m))ch.push(m)}
   y=y.replace(/\s{2,}/g,' ').replace(/\s+([,.?!])/g,'$1').replace(/^[\s,]+/,'').trim();
   return y?y.charAt(0).toUpperCase()+y.slice(1):y};
  let p1=fix(clean(t.p1)),p2=fix(clean(t.p2)),p3=fix(clean(t.p3));
- const when=/\b(entro|oggi|domani|stasera|lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica|settimana|mese|ore|giorni|subito|prima di)\b|\d/i;
- if(!p3){p3='Mi fai sapere entro [giorno] cosa ne pensi?';ch.push('Aggiunta una richiesta: senza, l’altro non sa cosa fare.')}
- else if(!when.test(p3)){p3=/\?$/.test(p3)?p3.replace(/\?$/,' entro [giorno]?'):p3+' Mi rispondi entro [giorno]?';ch.push('Aggiunto il quando: completa [giorno].')}
+ const when=/\b(entro|oggi|domani|stasera|lunedì|martedì|mercoledì|giovedì|venerdì|sabato|domenica|settimana|mese|ore|giorni|subito|prima di|antes de|hoy|mañana|esta noche|lunes|martes|miércoles|jueves|viernes|sábado|domingo|semana|mes|horas|días|ya)\b|\d/i;
+ if(!p3){p3=LANG==='es'?'¿Me dices antes del [día] qué te parece?':'Mi fai sapere entro [giorno] cosa ne pensi?';ch.push('Aggiunta una richiesta: senza, l’altro non sa cosa fare.')}
+ else if(!when.test(p3)){p3=/\?$/.test(p3)?p3.replace(/\?$/,LANG==='es'?' antes del [día]?':' entro [giorno]?'):p3+(LANG==='es'?' ¿Me respondes antes del [día]?':' Mi rispondi entro [giorno]?');ch.push(`Aggiunto il quando: completa ${PH}.`)}
  const low=' '+[p1,p2,p3].join(' ').toLowerCase()+' ';
- if(/ (tu sei|tu non|tu fai|tu devi|colpa tua)\b/.test(low)||/\b(sempre|mai|ogni volta)\b/.test(low))ch.push('Le frasi come «tu sei sempre…» le devi riscrivere tu, con un fatto preciso. Invece di «sei sempre in ritardo» prova «martedì e giovedì la consegna è arrivata dopo le 18, e mi ha bloccato il lavoro».');
+ if(/ (tu sei|tu non|tu fai|tu devi|colpa tua|tú eres|tú no|tú siempre|tu culpa)\b/.test(low)||/\b(sempre|mai|ogni volta|siempre|nunca|cada vez)\b/.test(low))ch.push('Le frasi come «tu sei sempre…» le devi riscrivere tu, con un fatto preciso. Invece di «sei sempre in ritardo» prova «martedì e giovedì la consegna è arrivata dopo le 18, e mi ha bloccato il lavoro».');
  if(p1.split(/\s+/).length>20)ch.push('Il punto è ancora lungo: tieni solo la conclusione, i dettagli vanno nei motivi.');
  const cap=x=>x&&!/[.!?…»”]$/.test(x)?x+'.':x;
  return {p1,p2,p3,text:[p1,p2,p3].filter(Boolean).map(cap).join(' '),changes:ch};
@@ -650,11 +668,12 @@ function dire(t,P){
   return footer(()=>go('turbo',3),()=>{t.done=new Date().toISOString();save();go('turbo',5)},'Concludi',true);
  }
  const msg=msgOf(t),sug=suggestMsg(t),chk=checkMsg(t),issues=chk.filter(x=>!x[0]).map(x=>x[1]);
- const prompt=`Fammi da allenatore di comunicazione. Devo parlare con ${clean(t.who)||'una persona'} (${VIA[t.via]?.toLowerCase()||'di persona'}). La situazione: ${dotx(clean(t.topic)||'—')} Cosa penso davvero: ${dotx(clean(t.think)||'—')} Cosa voglio ottenere: ${dotx(clean(t.want)||'—')} Tono che voglio: ${TONE[t.tone]?.toLowerCase()||'calmo'}. Il mio messaggio: «${msg||'—'}». ${issues.length?`Un controllo automatico ha segnalato: ${issues.join(' ')} `:''}La reazione che temo: ${clean(t.fear)||'—'}; risponderei così: ${dotx(clean(t.reply)||'—')} Fai così, in quest’ordine. 1) Riscrivi il mio messaggio corretto, pronto da mandare, tra virgolette: chiaro, breve, coerente con quello che penso e voglio, nel tono che ho scelto, con la mia voce e non con frasi da manuale. 2) Spiegami in tre punti brevi cosa hai cambiato e perché. 3) Chiedimi se voglio provarlo: se dico sì, fai la parte dell’altra persona in modo realistico, una battuta alla volta, e dopo ogni mia risposta dammi un consiglio breve.`;
+ let prompt=`Fammi da allenatore di comunicazione. Devo parlare con ${clean(t.who)||'una persona'} (${VIA[t.via]?.toLowerCase()||'di persona'}). La situazione: ${dotx(clean(t.topic)||'—')} Cosa penso davvero: ${dotx(clean(t.think)||'—')} Cosa voglio ottenere: ${dotx(clean(t.want)||'—')} Tono che voglio: ${TONE[t.tone]?.toLowerCase()||'calmo'}. Il mio messaggio: «${msg||'—'}». ${issues.length?`Un controllo automatico ha segnalato: ${issues.join(' ')} `:''}La reazione che temo: ${clean(t.fear)||'—'}; risponderei così: ${dotx(clean(t.reply)||'—')} Fai così, in quest’ordine. 1) Riscrivi il mio messaggio corretto, pronto da mandare, tra virgolette: chiaro, breve, coerente con quello che penso e voglio, nel tono che ho scelto, con la mia voce e non con frasi da manuale. 2) Spiegami in tre punti brevi cosa hai cambiato e perché. 3) Chiedimi se voglio provarlo: se dico sì, fai la parte dell’altra persona in modo realistico, una battuta alla volta, e dopo ogni mia risposta dammi un consiglio breve.`;
+ if(LANG==='es')prompt=`Hazme de entrenador de comunicación. Tengo que hablar con ${clean(t.who)||'una persona'} (${VIA[t.via]?.toLowerCase()||'en persona'}). La situación: ${dotx(clean(t.topic)||'—')} Lo que pienso de verdad: ${dotx(clean(t.think)||'—')} Lo que quiero lograr: ${dotx(clean(t.want)||'—')} Tono que quiero: ${TONE[t.tone]?.toLowerCase()||'tranquilo'}. Mi mensaje: «${msg||'—'}». ${issues.length?`Una revisión automática señaló: ${issues.map(L10).join(' ')} `:''}La reacción que temo: ${clean(t.fear)||'—'}; respondería así: ${dotx(clean(t.reply)||'—')} Hazlo así, en este orden. 1) Reescribe mi mensaje corregido, listo para enviar, entre comillas: claro, breve, coherente con lo que pienso y quiero, en el tono que elegí, con mi voz y no con frases de manual. 2) Explícame en tres puntos breves qué cambiaste y por qué. 3) Pregúntame si quiero probarlo: si digo que sí, haz el papel de la otra persona de forma realista, una intervención a la vez, y después de cada respuesta mía dame un consejo breve.`;
  app.innerHTML=`<p class="stepk">Turbo · pronto</p><h1>Ecco come lo dici.</h1>
  <div class="panel"><p class="by">A ${esc(t.who||'—')}${VIA[t.via]?' · '+VIA[t.via].toLowerCase():''}${TONE[t.tone]?' · tono '+TONE[t.tone].toLowerCase():''}</p><p class="quote" style="font-size:21px;margin:6px 0 0">«${esc(msg||'—')}»</p></div>
  <div class="row" style="margin-top:10px"><button class="btn ghost" id="cpm">Copia il messaggio</button><button class="btn ghost" id="cfix">Correggilo</button></div>
- ${sug.changes.length?`<section class="panel" style="margin-top:18px;border-color:var(--acc)"><p class="stepk">Versione suggerita</p><p class="quote" style="font-size:19px;margin:4px 0 10px">«${esc(sug.text).replace(/\[giorno\]/g,'<mark>[giorno]</mark>')}»</p>
+ ${sug.changes.length?`<section class="panel" style="margin-top:18px;border-color:var(--acc)"><p class="stepk">Versione suggerita</p><p class="quote" style="font-size:19px;margin:4px 0 10px">«${esc(sug.text).replace(/\[(giorno|día)\]/g,x=>`<mark>${x}</mark>`)}»</p>
  <ul class="sm mute" style="padding-left:18px;margin:0 0 12px">${sug.changes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
  <div class="row"><button class="btn acc" id="suse" style="min-height:44px">Usa questa versione</button><button class="btn ghost" id="scp" style="min-height:44px">Copia</button></div></section>`:''}
  <h3 style="margin-top:22px">Controllo del messaggio</h3><div class="chk">${chk.map(([ok,x])=>`<p class="${ok?'ok':'no'}">${esc(x)}</p>`).join('')}</div>
@@ -664,7 +683,7 @@ function dire(t,P){
  <div class="panel sm" style="margin-bottom:10px">${esc(prompt)}</div><button class="btn ghost" id="cp">Copia la richiesta</button>`;
  copyBtn('cp',prompt);copyBtn('cpm',msg);
  document.getElementById('cfix').onclick=()=>go('turbo',3);
- const su=document.getElementById('suse');if(su){su.onclick=()=>{t.p1=sug.p1;t.p2=sug.p2;t.p3=sug.p3;save();toast(/\[giorno\]/.test(sug.text)?'Fatto: completa [giorno]':'Versione aggiornata');/\[giorno\]/.test(sug.text)?go('turbo',3):render()};copyBtn('scp',sug.text)}
+ const su=document.getElementById('suse');if(su){su.onclick=()=>{t.p1=sug.p1;t.p2=sug.p2;t.p3=sug.p3;save();toast(/\[(giorno|día)\]/.test(sug.text)?`Fatto: completa ${PH}`:'Versione aggiornata');/\[(giorno|día)\]/.test(sug.text)?go('turbo',3):render()};copyBtn('scp',sug.text)}
  return footer(()=>go('turbo',3),()=>{tI=null;go('oggi')},'Torna a oggi',true);
 }
 
@@ -713,7 +732,8 @@ function chiaro(t,P){
  }
  const U=used();
  const lensTxt=U.length?U.map(([k,v])=>`con la lente «${LENS[k][0]}» (${LENS[k][2]}) ho risposto: ${clean(v)}`).join('; '):'non ho ancora usato una lente';
- const prompt=`Aiutami a fare chiarezza su un problema con il metodo socratico. Il problema: ${clean(t.prob)}. I fatti: ${clean(t.facts)||'non ancora separati'}. Le mie interpretazioni: ${clean(t.interp)||'—'}. ${lensTxt.charAt(0).toUpperCase()+lensTxt.slice(1)}. Adesso vedo questo: ${dotx(clean(t.clear)||'—')} Fammi domande, una alla volta. Aiutami a distinguere i fatti dalle interpretazioni e, quando serve, usa il pensatore più adatto (stoici, Socrate, Popper, Machiavelli, gli esistenzialisti, il Tao…). Alla fine aiutami a scegliere un passo concreto.`;
+ let prompt=`Aiutami a fare chiarezza su un problema con il metodo socratico. Il problema: ${clean(t.prob)}. I fatti: ${clean(t.facts)||'non ancora separati'}. Le mie interpretazioni: ${clean(t.interp)||'—'}. ${lensTxt.charAt(0).toUpperCase()+lensTxt.slice(1)}. Adesso vedo questo: ${dotx(clean(t.clear)||'—')} Fammi domande, una alla volta. Aiutami a distinguere i fatti dalle interpretazioni e, quando serve, usa il pensatore più adatto (stoici, Socrate, Popper, Machiavelli, gli esistenzialisti, il Tao…). Alla fine aiutami a scegliere un passo concreto.`;
+ if(LANG==='es'){const lt=U.length?U.map(([k,v])=>`con la lente «${LENS[k][0]}» (${LENS[k][2]}) respondí: ${clean(v)}`).join('; '):'todavía no usé ninguna lente';prompt=`Ayúdame a aclarar un problema con el método socrático. El problema: ${clean(t.prob)}. Los hechos: ${clean(t.facts)||'todavía sin separar'}. Mis interpretaciones: ${clean(t.interp)||'—'}. ${lt.charAt(0).toUpperCase()+lt.slice(1)}. Ahora veo esto: ${dotx(clean(t.clear)||'—')} Hazme preguntas, una a la vez. Ayúdame a distinguir los hechos de las interpretaciones y, cuando haga falta, usa el pensador más adecuado (los estoicos, Sócrates, Popper, Maquiavelo, los existencialistas, el Tao…). Al final ayúdame a elegir un paso concreto.`}
  const delta=t.b1&&t.b2?t.b1-t.b2:null;
  app.innerHTML=`<p class="stepk">Turbo · fatto</p><h1>Più chiaro.</h1>
  ${delta>0?`<p class="mute" style="font-size:18px">L’interpretazione di prima è scesa da ${t.b1} a ${t.b2} su 5.</p>`:''}
@@ -751,7 +771,7 @@ const AK=Object.keys(AREAS);
 const OLDAREA={azione:'procrastinazione',attenzione:'concentrazione',energia:'energia',controllo:'perfezionismo',confini:'confini',giudizio:'fiducia'};
 const AIM={procrastinazione:'Vincere la procrastinazione',concentrazione:'Allenare la concentrazione',stress:'Gestire lo stress e il sovraccarico',energia:'Ritrovare energia e motivazione',perfezionismo:'Lasciar andare il perfezionismo',confini:'Imparare a dire di no',fiducia:'Costruire fiducia in me',relazioni:'Comunicare con più chiarezza e calma'};
 const FEEL={sicuro:['Più sicuro di me','più sicuro di me'],focus:['Concentrato','più concentrato'],calma:['Calmo','più calmo'],energia:['Con energia','con più energia'],realizzato:['Realizzato','più realizzato']};
-const composeGoal=c=>c.area&&AIM[c.area]?AIM[c.area]+(c.feel&&FEEL[c.feel]?`, per sentirmi ${FEEL[c.feel][1]}.`:'.'):'';
+const composeGoal=c=>c.area&&AIM[c.area]?AIM[c.area]+(c.feel&&FEEL[c.feel]?`${LANG==='es'?', para sentirme':', per sentirmi'} ${FEEL[c.feel][1]}.`:'.'):'';
 const GROWTH={
  procrastinazione:'Mi accorgo che inizio prima, anche quando ho dubbi.',
  concentrazione:'Riesco a restare su una cosa più a lungo, e mi sento meno disperso.',
@@ -928,7 +948,7 @@ function ciclo(){
  const dd=document.getElementById('cdue');if(dd)dd.onclick=()=>startDue(due);
  document.getElementById('crev').onclick=()=>{cMode='review';go('ciclo')};
  document.getElementById('cedit').onclick=()=>{c.goalDraft=c.goal;save();go('ciclo',100)};
- let armed=false;document.getElementById('cstop').onclick=e=>{if(!armed){armed=true;e.target.textContent='Tocca ancora: il ciclo verrà archiviato com’è';return}S.cycles=(S.cycles||[]).concat([Object.assign({},c,{closed:dayKey(),stopped:true})]);S.cycle=null;save();go('ciclo')};
+ let armed=false;document.getElementById('cstop').onclick=e=>{if(!armed){armed=true;e.target.textContent=L10('Tocca ancora: il ciclo verrà archiviato com’è');return}S.cycles=(S.cycles||[]).concat([Object.assign({},c,{closed:dayKey(),stopped:true})]);S.cycle=null;save();go('ciclo')};
 }
 function startDue(due){if(!due)return go('ciclo');if(due.what==='goal')return go('ciclo',100);if(due.what==='plan')return go('ciclo',150);if(due.what==='close')return go('ciclo',200);if(due.what==='review'){cMode='review';return go('ciclo')}cMode=due.what;go('ciclo',0)}
 
@@ -1090,8 +1110,8 @@ function diario(){
 
 /* ---------- impostazioni ---------- */
 function impostazioni(){
- app.innerHTML=`<h1>Impostazioni</h1>
- <p class="row sp"><button class="linkb" id="sg">Come funziona Limitless</button><span class="mute sm">Versione 20.12 · livelli</span></p>
+ app.innerHTML=`<div class="row sp"><h1 style="margin:0">Impostazioni</h1>${langSwitch()}</div>
+ <p class="row sp"><button class="linkb" id="sg">Come funziona Limitless</button><span class="mute sm">Versione 21.12 · español</span></p>
  <label for="nm">Nome</label><input type="text" id="nm" value="${esc(S.name)}">
  <div class="row" style="flex-wrap:nowrap"><div style="flex:1"><label for="tm">Mattino</label><input type="time" id="tm" value="${S.morning}"></div><div style="flex:1"><label for="tp">Pausa</label><input type="time" id="tp" value="${S.pause}"></div><div style="flex:1"><label for="te">Sera</label><input type="time" id="te" value="${S.evening}"></div></div>
  <h2 style="margin-top:30px">Promemoria sull’iPhone</h2>
@@ -1112,9 +1132,20 @@ function impostazioni(){
  document.getElementById('cp').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));toast('Copiati')}catch(e){toast('Copia non riuscita')}};
  document.getElementById('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));a.download='limitless-'+dayKey()+'.json';a.click()};
  bindImport();
- let armed=false;document.getElementById('rs').onclick=e=>{if(!armed){armed=true;e.target.textContent='Tocca ancora per confermare';return}try{localStorage.removeItem(KEY)}catch(_){}S=def();go('oggi')};
+ let armed=false;document.getElementById('rs').onclick=e=>{if(!armed){armed=true;e.target.textContent=L10('Tocca ancora per confermare');return}try{localStorage.removeItem(KEY)}catch(_){}S=def();go('oggi')};
 }
 
+// in spagnolo: sostituisci i contenuti con quelli dei file es/
+if(LANG==='es'){
+ const rep=(a,b)=>{if(!b)return;if(Array.isArray(a))a.splice(0,a.length,...b);else Object.keys(b).forEach(k=>{a[k]=b[k]})};
+ rep(Q,LES.Q);rep(NIGHT,LES.NIGHT);
+ (LES.L||[]).forEach(x=>{const o=L.find(l=>l.id===x.id);if(o)Object.assign(o,x)});
+ rep(MORNING,LES.MORNING);rep(PAUSE,LES.PAUSE);rep(EVENING,LES.EVENING);rep(PARTI,LES.PARTI);rep(CHIARO,LES.CHIARO);rep(DIRE,LES.DIRE);
+ rep(WHY,LES.WHY);rep(KIND,LES.KIND);rep(LENS,LES.LENS);rep(VIA,LES.VIA);rep(TONE,LES.TONE);rep(TESTS,LES.TESTS);rep(TOOL,LES.TOOL);
+ rep(AREAS,LES.AREAS);rep(AIM,LES.AIM);rep(FEEL,LES.FEEL);rep(GROWTH,LES.GROWTH);rep(GOALHINT,LES.GOALHINT);rep(LEVELS,LES.LEVELS);
+ [[PLAN,LES.PLAN],[PLAN2,LES.PLAN2],[PLAN3,LES.PLAN3]].forEach(([P,E])=>Object.keys(E||{}).forEach(a=>{P[a]=Object.assign({},P[a],E[a])}));
+ document.documentElement.lang='es';document.title='Limitless';
+}
 render();
 setInterval(()=>{if(view==='oggi'&&document.getElementById('clock')){const n=new Date(),t=pad(n.getHours())+':'+pad(n.getMinutes());if(document.getElementById('clock').textContent!==t)render()}},20000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&view==='oggi')render()});
