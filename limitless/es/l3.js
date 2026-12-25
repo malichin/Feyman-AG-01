@@ -26,3 +26,22 @@ Object.assign(LES.UI,{
  'Risposte pronte (tocca per aggiungerle)':'Respuestas preparadas (toca para agregarlas)',
  'Cosa vuole l’altro':'Qué quiere el otro','Cosa teme l’altro':'Qué teme el otro'
 });
+// Tony Robbins y el priming de la mañana
+LES.L=LES.L.concat([{"id":"robbins","tr":"Autocontrol","t":"Tony Robbins: el estado, las preguntas, los estándares","q":"Cuando estás desanimado, ¿qué hace tu cuerpo? ¿Y qué preguntas te haces en esos momentos?","b":["Tony Robbins (nacido en 1960) es el coach más famoso del mundo. Se formó con John Grinder, uno de los fundadores de la PNL, y volvió esas ideas prácticas y populares con libros como Poder sin límites (1986) y Despertando al gigante interior (1991). Su punto de partida: nuestras acciones dependen del estado en el que estamos, y el estado se puede cambiar.","Tres palancas. El cuerpo: «el movimiento crea la emoción», la respiración, la postura, el ritmo. El enfoque y las preguntas: «¿Por qué siempre me pasa a mí?» te lleva a un lugar, «¿Qué puedo aprender de esto?» a otro. Los estándares: no «debería», sino lo que ya no aceptas de ti mismo; la vida cambia cuando un debería se vuelve un tengo que. De ahí su priming de la mañana: unos minutos de respiración, gratitud e imagen de los propios objetivos, que ahora encuentras en la mañana de Limitless.","Qué está demostrado: moverse mejora el ánimo, y cambiar las preguntas se parece a la reevaluación cognitiva, que tiene pruebas sólidas; también la gratitud por escrito tiene efectos, modestos pero reales. Menos sólidos son sus «seis necesidades humanas», un modelo suyo, y los efectos hormonales de las «posturas de poder», que no resistieron las réplicas. Y una corrección útil: imaginar solo el éxito puede reducir el esfuerzo (Oettingen). Funciona mejor imaginar el objetivo y luego el obstáculo, y por eso en la mañana el priming va seguido de la premeditación."],"ex":"Hoy, cuando notes una pregunta que te hunde («¿por qué siempre a mí?»), cámbiala por una que te mueva («¿qué puedo hacer ahora?»). Y levántate: un minuto de movimiento antes de responder.","src":"Robbins, Poder sin límites, 1986; Despertando al gigante interior, 1991; Oettingen, Rethinking Positive Thinking, 2014"}]);
+LES.MORNING=['Check-in','Priming','Pensamiento del día','Premeditación','Intención'];
+Object.assign(LES.UI,{
+ 'Priming · 3 minuti':'Priming · 3 minutos',
+ 'Tre gesti per entrare nella giornata nello stato giusto, ispirati a Tony Robbins. Facoltativo: se vai di fretta, tocca Avanti.':'Tres gestos para entrar en el día en el estado adecuado, inspirados en Tony Robbins. Opcional: si vas con prisa, toca Siguiente.',
+ '1 · Respira, un minuto':'1 · Respira, un minuto',
+ 'Inspira 4 secondi, espira 6.':'Inhala 4 segundos, exhala 6.',
+ 'Inizia a respirare':'Empezar a respirar','Inspira':'Inhala','Espira':'Exhala',
+ '2 · Tre cose di cui sei grato':'2 · Tres cosas por las que estás agradecido',
+ 'Una persona':'Una persona','Una cosa di ieri':'Algo de ayer','Una cosa piccola, anche minima':'Algo pequeño, aunque sea mínimo',
+ '3 · Il tuo obiettivo, già raggiunto':'3 · Tu objetivo, ya logrado',
+ 'Immagina di averlo già raggiunto: cosa vedi, cosa fai di diverso, come ti senti?':'Imagina que ya lo lograste: ¿qué ves, qué haces distinto, cómo te sientes?',
+ 'Immagina la giornata di oggi riuscita: cosa vedi, cosa fai, come ti senti?':'Imagina el día de hoy logrado: ¿qué ves, qué haces, cómo te sientes?',
+ 'In poche righe, al presente':'En pocas líneas, en presente',
+ 'Poi alzati, spalle aperte, e muoviti un minuto: il movimento cambia lo stato. Nel passo dopo guarderai l’ostacolo: immaginare l’obiettivo e poi l’ostacolo funziona meglio che immaginare solo il successo.':'Luego levántate, con los hombros abiertos, y muévete un minuto: el movimiento cambia el estado. En el paso siguiente mirarás el obstáculo: imaginar el objetivo y luego el obstáculo funciona mejor que imaginar solo el éxito.',
+ 'Gratitudine':'Gratitud'
+});
+LES.RX.unshift([/^(Inspira|Espira) · (\d+)$/,(m,a,b)=>(a==='Inspira'?'Inhala':'Exhala')+' · '+b]);
